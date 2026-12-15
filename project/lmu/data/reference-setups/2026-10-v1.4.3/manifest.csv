@@ -1,0 +1,94 @@
+class,track,vehicle,file,template_vehicle,template_status,confidence,release,validation_status,update_scope,source_release
+GT3,Circuit de la Sarthe,Ford Mustang LMGT3,GT3/Circuit de la Sarthe/Ford Mustang LMGT3 - Circuit de la Sarthe - Stable.svm,Ford Mustang LMGT3,EXACT,B,1.4.3,REVIEW_V143,V1.4.3 BoP change; on-track review required,1.4.2
+GT3,Circuit de la Sarthe,McLaren 720S LMGT3 Evo,GT3/Circuit de la Sarthe/McLaren 720S LMGT3 Evo - Circuit de la Sarthe - Stable.svm,BMW M4 LMGT3 Evo,INFERRED_VALIDATE,B,1.4.3,REVIEW_V143,V1.4.3 BoP change; on-track review required,1.4.2
+GT3,Circuit de la Sarthe,Mercedes-AMG LMGT3,GT3/Circuit de la Sarthe/Mercedes-AMG LMGT3 - Circuit de la Sarthe - Stable.svm,BMW M4 LMGT3 Evo,INFERRED_VALIDATE,B,1.4.3,REVIEW_V143,V1.4.3 BoP change; on-track review required,1.4.2
+GT3,Circuit de la Sarthe,BMW M4 LMGT3 Evo,GT3/Circuit de la Sarthe/BMW M4 LMGT3 Evo - Circuit de la Sarthe - Stable.svm,BMW M4 LMGT3 Evo,EXACT,B,1.4.3,REVIEW_V143,V1.4.3 BoP change; on-track review required,1.4.2
+GT3,Circuit de la Sarthe,Aston Martin Vantage AMR LMGT3 Evo,GT3/Circuit de la Sarthe/Aston Martin Vantage AMR LMGT3 Evo - Circuit de la Sarthe - Stable.svm,Ford Mustang LMGT3,INFERRED_VALIDATE,B,1.4.3,REVIEW_V143,V1.4.3 BoP change; on-track review required,1.4.2
+GT3,Circuit de la Sarthe,Corvette Z06 LMGT3.R,GT3/Circuit de la Sarthe/Corvette Z06 LMGT3.R - Circuit de la Sarthe - Stable.svm,BMW M4 LMGT3 Evo,INFERRED_VALIDATE,B,1.4.3,REVIEW_V143,V1.4.3 BoP change; on-track review required,1.4.2
+GT3,Circuit de la Sarthe,Ferrari 296 LMGT3,GT3/Circuit de la Sarthe/Ferrari 296 LMGT3 - Circuit de la Sarthe - Stable.svm,BMW M4 LMGT3 Evo,INFERRED_VALIDATE,B,1.4.3,REVIEW_V143,V1.4.3 BoP change; on-track review required,1.4.2
+GT3,Circuit de la Sarthe,Lamborghini Huracán LMGT3 Evo2,GT3/Circuit de la Sarthe/Lamborghini Huracán LMGT3 Evo2 - Circuit de la Sarthe - Stable.svm,BMW M4 LMGT3 Evo,INFERRED_VALIDATE,B,1.4.3,REVIEW_V143,V1.4.3 BoP change; on-track review required,1.4.2
+GT3,Circuit de la Sarthe,Lexus RC F LMGT3,GT3/Circuit de la Sarthe/Lexus RC F LMGT3 - Circuit de la Sarthe - Stable.svm,Lexus RC F LMGT3,EXACT,B,1.4.3,REVIEW_V143,V1.4.3 BoP change; on-track review required,1.4.2
+GT3,Circuit de la Sarthe,Porsche 911 GT3 R LMGT3,GT3/Circuit de la Sarthe/Porsche 911 GT3 R LMGT3 - Circuit de la Sarthe - Stable.svm,Porsche 911 GT3 R LMGT3,EXACT,B,1.4.3,REVIEW_V143,V1.4.3 BoP change; on-track review required,1.4.2
+GT3,COTA,Ford Mustang LMGT3,GT3/COTA/Ford Mustang LMGT3 - COTA - Stable.svm,Ford Mustang LMGT3,EXACT,B,1.4.3,REVIEW_V143,V1.4.3 BoP change; on-track review required,1.4.2
+GT3,COTA,McLaren 720S LMGT3 Evo,GT3/COTA/McLaren 720S LMGT3 Evo - COTA - Stable.svm,BMW M4 LMGT3 Evo,INFERRED_VALIDATE,B,1.4.3,REVIEW_V143,V1.4.3 BoP change; on-track review required,1.4.2
+GT3,COTA,Mercedes-AMG LMGT3,GT3/COTA/Mercedes-AMG LMGT3 - COTA - Stable.svm,BMW M4 LMGT3 Evo,INFERRED_VALIDATE,B,1.4.3,REVIEW_V143,V1.4.3 BoP change; on-track review required,1.4.2
+GT3,COTA,BMW M4 LMGT3 Evo,GT3/COTA/BMW M4 LMGT3 Evo - COTA - Stable.svm,BMW M4 LMGT3 Evo,EXACT,B,1.4.3,REVIEW_V143,V1.4.3 BoP change; on-track review required,1.4.2
+GT3,COTA,Aston Martin Vantage AMR LMGT3 Evo,GT3/COTA/Aston Martin Vantage AMR LMGT3 Evo - COTA - Stable.svm,Ford Mustang LMGT3,INFERRED_VALIDATE,B,1.4.3,REVIEW_V143,V1.4.3 BoP change; on-track review required,1.4.2
+GT3,COTA,Corvette Z06 LMGT3.R,GT3/COTA/Corvette Z06 LMGT3.R - COTA - Stable.svm,BMW M4 LMGT3 Evo,INFERRED_VALIDATE,B,1.4.3,REVIEW_V143,V1.4.3 BoP change; on-track review required,1.4.2
+GT3,COTA,Ferrari 296 LMGT3,GT3/COTA/Ferrari 296 LMGT3 - COTA - Stable.svm,BMW M4 LMGT3 Evo,INFERRED_VALIDATE,B,1.4.3,REVIEW_V143,V1.4.3 BoP change; on-track review required,1.4.2
+GT3,COTA,Lamborghini Huracán LMGT3 Evo2,GT3/COTA/Lamborghini Huracán LMGT3 Evo2 - COTA - Stable.svm,BMW M4 LMGT3 Evo,INFERRED_VALIDATE,B,1.4.3,REVIEW_V143,V1.4.3 BoP change; on-track review required,1.4.2
+GT3,COTA,Lexus RC F LMGT3,GT3/COTA/Lexus RC F LMGT3 - COTA - Stable.svm,Lexus RC F LMGT3,EXACT,B,1.4.3,REVIEW_V143,V1.4.3 BoP change; on-track review required,1.4.2
+GT3,COTA,Porsche 911 GT3 R LMGT3,GT3/COTA/Porsche 911 GT3 R LMGT3 - COTA - Stable.svm,Porsche 911 GT3 R LMGT3,EXACT,B,1.4.3,REVIEW_V143,V1.4.3 BoP change; on-track review required,1.4.2
+GT3,Daytona,Ford Mustang LMGT3,GT3/Daytona/Ford Mustang LMGT3 - Daytona - Stable.svm,Ford Mustang LMGT3,EXACT,B,1.4.3,REVIEW_V143,V1.4.3 BoP change; on-track review required,1.4.2
+GT3,Daytona,McLaren 720S LMGT3 Evo,GT3/Daytona/McLaren 720S LMGT3 Evo - Daytona - Stable.svm,BMW M4 LMGT3 Evo,INFERRED_VALIDATE,B,1.4.3,REVIEW_V143,V1.4.3 BoP change; on-track review required,1.4.2
+GT3,Daytona,Mercedes-AMG LMGT3,GT3/Daytona/Mercedes-AMG LMGT3 - Daytona - Stable.svm,BMW M4 LMGT3 Evo,INFERRED_VALIDATE,B,1.4.3,REVIEW_V143,V1.4.3 BoP change; on-track review required,1.4.2
+GT3,Daytona,BMW M4 LMGT3 Evo,GT3/Daytona/BMW M4 LMGT3 Evo - Daytona - Stable.svm,BMW M4 LMGT3 Evo,EXACT,B,1.4.3,REVIEW_V143,V1.4.3 BoP change; on-track review required,1.4.2
+GT3,Daytona,Aston Martin Vantage AMR LMGT3 Evo,GT3/Daytona/Aston Martin Vantage AMR LMGT3 Evo - Daytona - Stable.svm,Ford Mustang LMGT3,INFERRED_VALIDATE,B,1.4.3,REVIEW_V143,V1.4.3 BoP change; on-track review required,1.4.2
+GT3,Daytona,Corvette Z06 LMGT3.R,GT3/Daytona/Corvette Z06 LMGT3.R - Daytona - Stable.svm,BMW M4 LMGT3 Evo,INFERRED_VALIDATE,B,1.4.3,REVIEW_V143,V1.4.3 BoP change; on-track review required,1.4.2
+GT3,Daytona,Ferrari 296 LMGT3,GT3/Daytona/Ferrari 296 LMGT3 - Daytona - Stable.svm,BMW M4 LMGT3 Evo,INFERRED_VALIDATE,B,1.4.3,REVIEW_V143,V1.4.3 BoP change; on-track review required,1.4.2
+GT3,Daytona,Lamborghini Huracán LMGT3 Evo2,GT3/Daytona/Lamborghini Huracán LMGT3 Evo2 - Daytona - Stable.svm,BMW M4 LMGT3 Evo,INFERRED_VALIDATE,B,1.4.3,REVIEW_V143,V1.4.3 BoP change; on-track review required,1.4.2
+GT3,Daytona,Lexus RC F LMGT3,GT3/Daytona/Lexus RC F LMGT3 - Daytona - Stable.svm,Lexus RC F LMGT3,EXACT,B,1.4.3,REVIEW_V143,V1.4.3 BoP change; on-track review required,1.4.2
+GT3,Daytona,Porsche 911 GT3 R LMGT3,GT3/Daytona/Porsche 911 GT3 R LMGT3 - Daytona - Stable.svm,Porsche 911 GT3 R LMGT3,EXACT,B,1.4.3,REVIEW_V143,V1.4.3 BoP change; on-track review required,1.4.2
+GT3,Interlagos,Ford Mustang LMGT3,GT3/Interlagos/Ford Mustang LMGT3 - Interlagos - Stable.svm,Ford Mustang LMGT3,EXACT,B,1.4.3,REVIEW_V143,V1.4.3 BoP change; on-track review required,1.4.2
+GT3,Monza,Ford Mustang LMGT3,GT3/Monza/Ford Mustang LMGT3 - Monza - Stable.svm,Ford Mustang LMGT3,EXACT,B,1.4.3,REVIEW_V143,V1.4.3 BoP change; on-track review required,1.4.2
+GT3,Monza,McLaren 720S LMGT3 Evo,GT3/Monza/McLaren 720S LMGT3 Evo - Monza - Stable.svm,BMW M4 LMGT3 Evo,INFERRED_VALIDATE,B,1.4.3,REVIEW_V143,V1.4.3 BoP change; on-track review required,1.4.2
+GT3,Monza,Mercedes-AMG LMGT3,GT3/Monza/Mercedes-AMG LMGT3 - Monza - Stable.svm,BMW M4 LMGT3 Evo,INFERRED_VALIDATE,B,1.4.3,REVIEW_V143,V1.4.3 BoP change; on-track review required,1.4.2
+GT3,Monza,BMW M4 LMGT3 Evo,GT3/Monza/BMW M4 LMGT3 Evo - Monza - Stable.svm,BMW M4 LMGT3 Evo,EXACT,B,1.4.3,REVIEW_V143,V1.4.3 BoP change; on-track review required,1.4.2
+GT3,Monza,Aston Martin Vantage AMR LMGT3 Evo,GT3/Monza/Aston Martin Vantage AMR LMGT3 Evo - Monza - Stable.svm,Ford Mustang LMGT3,INFERRED_VALIDATE,B,1.4.3,REVIEW_V143,V1.4.3 BoP change; on-track review required,1.4.2
+GT3,Monza,Corvette Z06 LMGT3.R,GT3/Monza/Corvette Z06 LMGT3.R - Monza - Stable.svm,BMW M4 LMGT3 Evo,INFERRED_VALIDATE,B,1.4.3,REVIEW_V143,V1.4.3 BoP change; on-track review required,1.4.2
+GT3,Monza,Ferrari 296 LMGT3,GT3/Monza/Ferrari 296 LMGT3 - Monza - Stable.svm,BMW M4 LMGT3 Evo,INFERRED_VALIDATE,B,1.4.3,REVIEW_V143,V1.4.3 BoP change; on-track review required,1.4.2
+GT3,Monza,Lamborghini Huracán LMGT3 Evo2,GT3/Monza/Lamborghini Huracán LMGT3 Evo2 - Monza - Stable.svm,BMW M4 LMGT3 Evo,INFERRED_VALIDATE,B,1.4.3,REVIEW_V143,V1.4.3 BoP change; on-track review required,1.4.2
+GT3,Monza,Lexus RC F LMGT3,GT3/Monza/Lexus RC F LMGT3 - Monza - Stable.svm,Lexus RC F LMGT3,EXACT,B,1.4.3,REVIEW_V143,V1.4.3 BoP change; on-track review required,1.4.2
+GT3,Monza,Porsche 911 GT3 R LMGT3,GT3/Monza/Porsche 911 GT3 R LMGT3 - Monza - Stable.svm,Porsche 911 GT3 R LMGT3,EXACT,B,1.4.3,REVIEW_V143,V1.4.3 BoP change; on-track review required,1.4.2
+Hypercar,Circuit de la Sarthe,Alpine A424,Hypercar/Circuit de la Sarthe/Alpine A424 - Circuit de la Sarthe - Stable.svm,Alpine A424,EXACT,B,1.4.3,REVIEW_V143,V1.4.3 BoP change; on-track review required,1.4.2
+Hypercar,Circuit de la Sarthe,Aston Martin Valkyrie AMR-LMH,Hypercar/Circuit de la Sarthe/Aston Martin Valkyrie AMR-LMH - Circuit de la Sarthe - Stable.svm,Isotta Fraschini Tipo 6,INFERRED_VALIDATE,B,1.4.3,REVIEW_V143,V1.4.3 BoP change; on-track review required,1.4.2
+Hypercar,Circuit de la Sarthe,BMW M Hybrid V8,Hypercar/Circuit de la Sarthe/BMW M Hybrid V8 - Circuit de la Sarthe - Stable.svm,Cadillac V-Series.R,INFERRED_VALIDATE,B,1.4.3,REVIEW_V143,V1.4.3 BoP change; on-track review required,1.4.2
+Hypercar,Circuit de la Sarthe,Cadillac V-Series.R,Hypercar/Circuit de la Sarthe/Cadillac V-Series.R - Circuit de la Sarthe - Stable.svm,Cadillac V-Series.R,EXACT,B,1.4.3,REVIEW_V143,V1.4.3 BoP change; on-track review required,1.4.2
+Hypercar,Circuit de la Sarthe,Ferrari 499P,Hypercar/Circuit de la Sarthe/Ferrari 499P - Circuit de la Sarthe - Stable.svm,Alpine A424,INFERRED_VALIDATE,B,1.4.3,REVIEW_V143,V1.4.3 BoP change; on-track review required,1.4.2
+Hypercar,Circuit de la Sarthe,Glickenhaus SCG 007,Hypercar/Circuit de la Sarthe/Glickenhaus SCG 007 - Circuit de la Sarthe - Stable.svm,Isotta Fraschini Tipo 6,INFERRED_VALIDATE,B,1.4.3,REVIEW_V143,V1.4.3 BoP change; on-track review required,1.4.2
+Hypercar,Circuit de la Sarthe,Isotta Fraschini Tipo 6,Hypercar/Circuit de la Sarthe/Isotta Fraschini Tipo 6 - Circuit de la Sarthe - Stable.svm,Isotta Fraschini Tipo 6,EXACT,B,1.4.3,REVIEW_V143,V1.4.3 BoP change; on-track review required,1.4.2
+Hypercar,Circuit de la Sarthe,Lamborghini SC63,Hypercar/Circuit de la Sarthe/Lamborghini SC63 - Circuit de la Sarthe - Stable.svm,Cadillac V-Series.R,INFERRED_VALIDATE,B,1.4.3,REVIEW_V143,V1.4.3 BoP change; on-track review required,1.4.2
+Hypercar,Circuit de la Sarthe,Peugeot 9X8,Hypercar/Circuit de la Sarthe/Peugeot 9X8 - Circuit de la Sarthe - Stable.svm,Alpine A424,INFERRED_VALIDATE,B,1.4.3,REVIEW_V143,V1.4.3 BoP change; on-track review required,1.4.2
+Hypercar,Circuit de la Sarthe,Peugeot 9X8 2024,Hypercar/Circuit de la Sarthe/Peugeot 9X8 2024 - Circuit de la Sarthe - Stable.svm,Alpine A424,INFERRED_VALIDATE,B,1.4.3,REVIEW_V143,V1.4.3 BoP change; on-track review required,1.4.2
+Hypercar,Circuit de la Sarthe,Porsche 963,Hypercar/Circuit de la Sarthe/Porsche 963 - Circuit de la Sarthe - Stable.svm,Cadillac V-Series.R,INFERRED_VALIDATE,B,1.4.3,REVIEW_V143,V1.4.3 BoP change; on-track review required,1.4.2
+Hypercar,Circuit de la Sarthe,Toyota GR010 Hybrid,Hypercar/Circuit de la Sarthe/Toyota GR010 Hybrid - Circuit de la Sarthe - Stable.svm,Alpine A424,INFERRED_VALIDATE,B,1.4.3,REVIEW_V143,V1.4.3 BoP change; on-track review required,1.4.2
+Hypercar,Circuit de la Sarthe,Vanwall Vandervell 680,Hypercar/Circuit de la Sarthe/Vanwall Vandervell 680 - Circuit de la Sarthe - Stable.svm,Isotta Fraschini Tipo 6,INFERRED_VALIDATE,B,1.4.3,REVIEW_V143,V1.4.3 BoP change; on-track review required,1.4.2
+Hypercar,COTA,Alpine A424,Hypercar/COTA/Alpine A424 - COTA - Stable.svm,Alpine A424,EXACT,B,1.4.3,REVIEW_V143,V1.4.3 BoP change; on-track review required,1.4.2
+Hypercar,COTA,Aston Martin Valkyrie AMR-LMH,Hypercar/COTA/Aston Martin Valkyrie AMR-LMH - COTA - Stable.svm,Isotta Fraschini Tipo 6,INFERRED_VALIDATE,B,1.4.3,REVIEW_V143,V1.4.3 BoP change; on-track review required,1.4.2
+Hypercar,COTA,BMW M Hybrid V8,Hypercar/COTA/BMW M Hybrid V8 - COTA - Stable.svm,Cadillac V-Series.R,INFERRED_VALIDATE,B,1.4.3,REVIEW_V143,V1.4.3 BoP change; on-track review required,1.4.2
+Hypercar,COTA,Cadillac V-Series.R,Hypercar/COTA/Cadillac V-Series.R - COTA - Stable.svm,Cadillac V-Series.R,EXACT,B,1.4.3,REVIEW_V143,V1.4.3 BoP change; on-track review required,1.4.2
+Hypercar,COTA,Ferrari 499P,Hypercar/COTA/Ferrari 499P - COTA - Stable.svm,Alpine A424,INFERRED_VALIDATE,B,1.4.3,REVIEW_V143,V1.4.3 BoP change; on-track review required,1.4.2
+Hypercar,COTA,Glickenhaus SCG 007,Hypercar/COTA/Glickenhaus SCG 007 - COTA - Stable.svm,Isotta Fraschini Tipo 6,INFERRED_VALIDATE,B,1.4.3,REVIEW_V143,V1.4.3 BoP change; on-track review required,1.4.2
+Hypercar,COTA,Isotta Fraschini Tipo 6,Hypercar/COTA/Isotta Fraschini Tipo 6 - COTA - Stable.svm,Isotta Fraschini Tipo 6,EXACT,B,1.4.3,REVIEW_V143,V1.4.3 BoP change; on-track review required,1.4.2
+Hypercar,COTA,Lamborghini SC63,Hypercar/COTA/Lamborghini SC63 - COTA - Stable.svm,Cadillac V-Series.R,INFERRED_VALIDATE,B,1.4.3,REVIEW_V143,V1.4.3 BoP change; on-track review required,1.4.2
+Hypercar,COTA,Peugeot 9X8,Hypercar/COTA/Peugeot 9X8 - COTA - Stable.svm,Alpine A424,INFERRED_VALIDATE,B,1.4.3,REVIEW_V143,V1.4.3 BoP change; on-track review required,1.4.2
+Hypercar,COTA,Peugeot 9X8 2024,Hypercar/COTA/Peugeot 9X8 2024 - COTA - Stable.svm,Alpine A424,INFERRED_VALIDATE,B,1.4.3,REVIEW_V143,V1.4.3 BoP change; on-track review required,1.4.2
+Hypercar,COTA,Porsche 963,Hypercar/COTA/Porsche 963 - COTA - Stable.svm,Cadillac V-Series.R,INFERRED_VALIDATE,B,1.4.3,REVIEW_V143,V1.4.3 BoP change; on-track review required,1.4.2
+Hypercar,COTA,Toyota GR010 Hybrid,Hypercar/COTA/Toyota GR010 Hybrid - COTA - Stable.svm,Alpine A424,INFERRED_VALIDATE,B,1.4.3,REVIEW_V143,V1.4.3 BoP change; on-track review required,1.4.2
+Hypercar,COTA,Vanwall Vandervell 680,Hypercar/COTA/Vanwall Vandervell 680 - COTA - Stable.svm,Isotta Fraschini Tipo 6,INFERRED_VALIDATE,B,1.4.3,REVIEW_V143,V1.4.3 BoP change; on-track review required,1.4.2
+Hypercar,Daytona,Alpine A424,Hypercar/Daytona/Alpine A424 - Daytona - Stable.svm,Alpine A424,EXACT,B,1.4.3,REVIEW_V143,V1.4.3 BoP change; on-track review required,1.4.2
+Hypercar,Daytona,Aston Martin Valkyrie AMR-LMH,Hypercar/Daytona/Aston Martin Valkyrie AMR-LMH - Daytona - Stable.svm,Isotta Fraschini Tipo 6,INFERRED_VALIDATE,B,1.4.3,REVIEW_V143,V1.4.3 BoP change; on-track review required,1.4.2
+Hypercar,Daytona,BMW M Hybrid V8,Hypercar/Daytona/BMW M Hybrid V8 - Daytona - Stable.svm,Cadillac V-Series.R,INFERRED_VALIDATE,B,1.4.3,REVIEW_V143,V1.4.3 BoP change; on-track review required,1.4.2
+Hypercar,Daytona,Cadillac V-Series.R,Hypercar/Daytona/Cadillac V-Series.R - Daytona - Stable.svm,Cadillac V-Series.R,EXACT,B,1.4.3,REVIEW_V143,V1.4.3 BoP change; on-track review required,1.4.2
+Hypercar,Daytona,Ferrari 499P,Hypercar/Daytona/Ferrari 499P - Daytona - Stable.svm,Alpine A424,INFERRED_VALIDATE,B,1.4.3,REVIEW_V143,V1.4.3 BoP change; on-track review required,1.4.2
+Hypercar,Daytona,Glickenhaus SCG 007,Hypercar/Daytona/Glickenhaus SCG 007 - Daytona - Stable.svm,Isotta Fraschini Tipo 6,INFERRED_VALIDATE,B,1.4.3,REVIEW_V143,V1.4.3 BoP change; on-track review required,1.4.2
+Hypercar,Daytona,Isotta Fraschini Tipo 6,Hypercar/Daytona/Isotta Fraschini Tipo 6 - Daytona - Stable.svm,Isotta Fraschini Tipo 6,EXACT,B,1.4.3,REVIEW_V143,V1.4.3 BoP change; on-track review required,1.4.2
+Hypercar,Daytona,Lamborghini SC63,Hypercar/Daytona/Lamborghini SC63 - Daytona - Stable.svm,Cadillac V-Series.R,INFERRED_VALIDATE,B,1.4.3,REVIEW_V143,V1.4.3 BoP change; on-track review required,1.4.2
+Hypercar,Daytona,Peugeot 9X8,Hypercar/Daytona/Peugeot 9X8 - Daytona - Stable.svm,Alpine A424,INFERRED_VALIDATE,B,1.4.3,REVIEW_V143,V1.4.3 BoP change; on-track review required,1.4.2
+Hypercar,Daytona,Peugeot 9X8 2024,Hypercar/Daytona/Peugeot 9X8 2024 - Daytona - Stable.svm,Alpine A424,INFERRED_VALIDATE,B,1.4.3,REVIEW_V143,V1.4.3 BoP change; on-track review required,1.4.2
+Hypercar,Daytona,Porsche 963,Hypercar/Daytona/Porsche 963 - Daytona - Stable.svm,Cadillac V-Series.R,INFERRED_VALIDATE,B,1.4.3,REVIEW_V143,V1.4.3 BoP change; on-track review required,1.4.2
+Hypercar,Daytona,Toyota GR010 Hybrid,Hypercar/Daytona/Toyota GR010 Hybrid - Daytona - Stable.svm,Alpine A424,INFERRED_VALIDATE,B,1.4.3,REVIEW_V143,V1.4.3 BoP change; on-track review required,1.4.2
+Hypercar,Daytona,Vanwall Vandervell 680,Hypercar/Daytona/Vanwall Vandervell 680 - Daytona - Stable.svm,Isotta Fraschini Tipo 6,INFERRED_VALIDATE,B,1.4.3,REVIEW_V143,V1.4.3 BoP change; on-track review required,1.4.2
+Hypercar,Monza,Alpine A424,Hypercar/Monza/Alpine A424 - Monza - Stable.svm,Alpine A424,EXACT,B,1.4.3,REVIEW_V143,V1.4.3 BoP change; on-track review required,1.4.2
+Hypercar,Monza,Aston Martin Valkyrie AMR-LMH,Hypercar/Monza/Aston Martin Valkyrie AMR-LMH - Monza - Stable.svm,Isotta Fraschini Tipo 6,INFERRED_VALIDATE,B,1.4.3,REVIEW_V143,V1.4.3 BoP change; on-track review required,1.4.2
+Hypercar,Monza,BMW M Hybrid V8,Hypercar/Monza/BMW M Hybrid V8 - Monza - Stable.svm,Cadillac V-Series.R,INFERRED_VALIDATE,B,1.4.3,REVIEW_V143,V1.4.3 BoP change; on-track review required,1.4.2
+Hypercar,Monza,Cadillac V-Series.R,Hypercar/Monza/Cadillac V-Series.R - Monza - Stable.svm,Cadillac V-Series.R,EXACT,B,1.4.3,REVIEW_V143,V1.4.3 BoP change; on-track review required,1.4.2
+Hypercar,Monza,Ferrari 499P,Hypercar/Monza/Ferrari 499P - Monza - Stable.svm,Alpine A424,INFERRED_VALIDATE,B,1.4.3,REVIEW_V143,V1.4.3 BoP change; on-track review required,1.4.2
+Hypercar,Monza,Glickenhaus SCG 007,Hypercar/Monza/Glickenhaus SCG 007 - Monza - Stable.svm,Isotta Fraschini Tipo 6,INFERRED_VALIDATE,B,1.4.3,REVIEW_V143,V1.4.3 BoP change; on-track review required,1.4.2
+Hypercar,Monza,Isotta Fraschini Tipo 6,Hypercar/Monza/Isotta Fraschini Tipo 6 - Monza - Stable.svm,Isotta Fraschini Tipo 6,EXACT,B,1.4.3,REVIEW_V143,V1.4.3 BoP change; on-track review required,1.4.2
+Hypercar,Monza,Lamborghini SC63,Hypercar/Monza/Lamborghini SC63 - Monza - Stable.svm,Cadillac V-Series.R,INFERRED_VALIDATE,B,1.4.3,REVIEW_V143,V1.4.3 BoP change; on-track review required,1.4.2
+Hypercar,Monza,Peugeot 9X8,Hypercar/Monza/Peugeot 9X8 - Monza - Stable.svm,Alpine A424,INFERRED_VALIDATE,B,1.4.3,REVIEW_V143,V1.4.3 BoP change; on-track review required,1.4.2
+Hypercar,Monza,Peugeot 9X8 2024,Hypercar/Monza/Peugeot 9X8 2024 - Monza - Stable.svm,Alpine A424,INFERRED_VALIDATE,B,1.4.3,REVIEW_V143,V1.4.3 BoP change; on-track review required,1.4.2
+Hypercar,Monza,Porsche 963,Hypercar/Monza/Porsche 963 - Monza - Stable.svm,Cadillac V-Series.R,INFERRED_VALIDATE,B,1.4.3,REVIEW_V143,V1.4.3 BoP change; on-track review required,1.4.2
+Hypercar,Monza,Toyota GR010 Hybrid,Hypercar/Monza/Toyota GR010 Hybrid - Monza - Stable.svm,Alpine A424,INFERRED_VALIDATE,B,1.4.3,REVIEW_V143,V1.4.3 BoP change; on-track review required,1.4.2
+Hypercar,Monza,Vanwall Vandervell 680,Hypercar/Monza/Vanwall Vandervell 680 - Monza - Stable.svm,Isotta Fraschini Tipo 6,INFERRED_VALIDATE,B,1.4.3,REVIEW_V143,V1.4.3 BoP change; on-track review required,1.4.2

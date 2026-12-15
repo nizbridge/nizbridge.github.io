@@ -1,0 +1,24 @@
+.skill-picker-trigger{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:44px;padding:10px 13px;border:1px solid #536562;border-radius:3px;background:#142022;color:var(--text);font-weight:700;text-align:left}
+.skill-picker-trigger:hover{border-color:var(--gold);color:var(--gold2)}
+.skill-picker-trigger span{font-size:20px;line-height:1;color:var(--gold)}
+.skill-modal-dialog{width:min(640px,100%);max-height:min(760px,calc(100dvh - 32px))}
+.skill-modal-help{margin:10px 0;color:var(--muted);font-size:12px}
+.skill-modal-list{flex:1;min-height:0;overflow-y:auto;border:1px solid var(--line);background:#152123}
+.skill-group{border-bottom:1px solid var(--line)}
+.skill-group>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;background:#223234;color:var(--gold2);font-size:13px;font-weight:800;cursor:pointer;list-style:none}
+.skill-group>summary::-webkit-details-marker{display:none}
+.skill-group>summary::before{content:'▸';font-size:11px;color:var(--gold);transition:transform .15s}
+.skill-group[open]>summary::before{transform:rotate(90deg)}
+.skill-group>summary span{margin-right:auto}
+.skill-group>summary small{color:var(--muted);font-size:11px;font-weight:600}
+.skill-group>summary:hover{background:#2b3d3e}
+.skill-modal-item{display:flex;align-items:center;gap:13px;min-height:56px;padding:10px 14px;border-bottom:1px solid var(--line);cursor:pointer}
+.skill-modal-item:hover,.skill-modal-item:has(input:checked){background:#2b3c3b}
+.skill-modal-item input{width:17px;height:17px;flex:none;accent-color:var(--gold)}
+.skill-modal-item span{min-width:0}
+.skill-modal-item strong{display:block;font-size:13px}
+.skill-modal-item small{display:block;margin-top:3px;color:var(--muted);font-size:11px}
+.skill-modal-empty{padding:18px;color:var(--muted)}
+.skill-modal-footer{display:flex;align-items:center;gap:9px;margin-top:14px}
+.skill-modal-footer span{margin-right:auto;color:var(--gold2);font-weight:700;font-size:12px}
+@media(max-width:520px){.skill-modal-dialog{padding:16px}.skill-modal-footer .outline-button,.skill-modal-footer .primary-button{padding:10px}}

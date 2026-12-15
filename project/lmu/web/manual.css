@@ -1,0 +1,5 @@
+.manual-settings { margin-top: auto; }
+.manual-settings summary { cursor: pointer; padding: 12px; background: var(--ink); color: var(--paper); font-size: 13px; }
+.manual-settings table { white-space: normal; font-size: 12px; }
+.manual-settings th, .manual-settings td { padding: 9px; }
+.manual-settings th { width: 60%; }

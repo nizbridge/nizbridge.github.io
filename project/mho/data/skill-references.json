@@ -1,0 +1,687 @@
+{
+  "checkedAt": "2026-11-02",
+  "equipmentCheckedAt": "2026-10-30",
+  "scope": "개별 장비의 부착 스킬과 효과. 무기종 액션·모험가 전투 스킬은 포함하지 않습니다.",
+  "sources": {
+    "gacha": {
+      "name": "gacha.gg",
+      "url": "https://www.gacha.gg/monster-hunter-outlanders/skills",
+      "basis": "공개 DB · 기존 자료보다 높은 레벨과 테스트용 항목도 포함되어 있어 수록 범위를 따로 표시"
+    },
+    "build": {
+      "name": "MHOutlandersBuild",
+      "url": "https://mhoutlandersbuild.com/skills",
+      "basis": "2026-10-28 갱신 · 3차 CBT 기준"
+    },
+    "wiki": {
+      "name": "MHO Wiki",
+      "url": "https://monster-hunter-outlanders.wiki/skills/",
+      "basis": "CBT 0.30.25 기준 · 현재 장비별 스킬로 합산하지 않음"
+    }
+  },
+  "skills": {
+    "health-boost": [
+      {
+        "source": "gacha",
+        "url": "https://www.gacha.gg/monster-hunter-outlanders/skills#health-boost",
+        "maxLevel": 3
+      },
+      {
+        "source": "build",
+        "url": "https://mhoutlandersbuild.com/skills",
+        "maxLevel": 3
+      }
+    ],
+    "recovery-booster": [
+      {
+        "source": "gacha",
+        "url": "https://www.gacha.gg/monster-hunter-outlanders/skills#recovery-booster",
+        "maxLevel": 3
+      }
+    ],
+    "health-recovery": [
+      {
+        "source": "gacha",
+        "url": "https://www.gacha.gg/monster-hunter-outlanders/skills#health-recovery",
+        "maxLevel": 3
+      }
+    ],
+    "defense-up": [
+      {
+        "source": "gacha",
+        "url": "https://www.gacha.gg/monster-hunter-outlanders/skills#defense-up",
+        "maxLevel": 7
+      }
+    ],
+    "insight": [
+      {
+        "source": "gacha",
+        "url": "https://www.gacha.gg/monster-hunter-outlanders/skills#insight",
+        "maxLevel": 7
+      }
+    ],
+    "guard-technique": [
+      {
+        "source": "gacha",
+        "url": "https://www.gacha.gg/monster-hunter-outlanders/skills#guard-technique",
+        "maxLevel": 5
+      }
+    ],
+    "flawless": [
+      {
+        "source": "gacha",
+        "url": "https://www.gacha.gg/monster-hunter-outlanders/skills#flawless",
+        "maxLevel": 3
+      }
+    ],
+    "fearless": [
+      {
+        "source": "gacha",
+        "url": "https://www.gacha.gg/monster-hunter-outlanders/skills#fearless",
+        "maxLevel": 5
+      }
+    ],
+    "unleashed": [
+      {
+        "source": "gacha",
+        "url": "https://www.gacha.gg/monster-hunter-outlanders/skills#unleashed",
+        "maxLevel": 5
+      }
+    ],
+    "adversity": [
+      {
+        "source": "gacha",
+        "url": "https://www.gacha.gg/monster-hunter-outlanders/skills#adversity",
+        "maxLevel": null
+      }
+    ],
+    "charge-up": [
+      {
+        "source": "gacha",
+        "url": "https://www.gacha.gg/monster-hunter-outlanders/skills#charge-up",
+        "maxLevel": 7
+      }
+    ],
+    "battle-spirit": [
+      {
+        "source": "gacha",
+        "url": "https://www.gacha.gg/monster-hunter-outlanders/skills#battle-spirit",
+        "maxLevel": 5
+      }
+    ],
+    "weakspot-exploit": [
+      {
+        "source": "gacha",
+        "url": "https://www.gacha.gg/monster-hunter-outlanders/skills#weakspot-exploit",
+        "maxLevel": 3
+      }
+    ],
+    "breaker": [
+      {
+        "source": "gacha",
+        "url": "https://www.gacha.gg/monster-hunter-outlanders/skills#breaker",
+        "maxLevel": 3
+      }
+    ],
+    "offensive-defense": [
+      {
+        "source": "gacha",
+        "url": "https://www.gacha.gg/monster-hunter-outlanders/skills#offensive-defense",
+        "maxLevel": 7
+      }
+    ],
+    "flinching-free": [
+      {
+        "source": "gacha",
+        "url": "https://www.gacha.gg/monster-hunter-outlanders/skills#flinching-free",
+        "maxLevel": 3
+      }
+    ],
+    "blessing": [
+      {
+        "source": "gacha",
+        "url": "https://www.gacha.gg/monster-hunter-outlanders/skills#blessing",
+        "maxLevel": 5
+      }
+    ],
+    "roar-resistance": [
+      {
+        "source": "gacha",
+        "url": "https://www.gacha.gg/monster-hunter-outlanders/skills#roar-resistance",
+        "maxLevel": 3
+      }
+    ],
+    "windproof": [
+      {
+        "source": "gacha",
+        "url": "https://www.gacha.gg/monster-hunter-outlanders/skills#windproof",
+        "maxLevel": 3
+      },
+      {
+        "source": "build",
+        "url": "https://mhoutlandersbuild.com/skills",
+        "maxLevel": 5
+      }
+    ],
+    "poison-resistance": [
+      {
+        "source": "gacha",
+        "url": "https://www.gacha.gg/monster-hunter-outlanders/skills#poison-resistance",
+        "maxLevel": 3
+      },
+      {
+        "source": "build",
+        "url": "https://mhoutlandersbuild.com/skills",
+        "maxLevel": 3
+      }
+    ],
+    "paralysis-resistance": [
+      {
+        "source": "gacha",
+        "url": "https://www.gacha.gg/monster-hunter-outlanders/skills#paralysis-resistance",
+        "maxLevel": 3
+      }
+    ],
+    "sleep-resistance": [
+      {
+        "source": "gacha",
+        "url": "https://www.gacha.gg/monster-hunter-outlanders/skills#sleep-resistance",
+        "maxLevel": 3
+      },
+      {
+        "source": "build",
+        "url": "https://mhoutlandersbuild.com/skills",
+        "maxLevel": 3
+      }
+    ],
+    "blast-resistance": [
+      {
+        "source": "gacha",
+        "url": "https://www.gacha.gg/monster-hunter-outlanders/skills#blast-resistance",
+        "maxLevel": 3
+      }
+    ],
+    "stun-resistance": [
+      {
+        "source": "gacha",
+        "url": "https://www.gacha.gg/monster-hunter-outlanders/skills#stun-resistance",
+        "maxLevel": 3
+      },
+      {
+        "source": "build",
+        "url": "https://mhoutlandersbuild.com/skills",
+        "maxLevel": 3
+      }
+    ],
+    "bleeding-resistance": [
+      {
+        "source": "gacha",
+        "url": "https://www.gacha.gg/monster-hunter-outlanders/skills#bleeding-resistance",
+        "maxLevel": 3
+      },
+      {
+        "source": "build",
+        "url": "https://mhoutlandersbuild.com/skills",
+        "maxLevel": 3
+      }
+    ],
+    "iron-skin": [
+      {
+        "source": "gacha",
+        "url": "https://www.gacha.gg/monster-hunter-outlanders/skills#iron-skin",
+        "maxLevel": 3
+      }
+    ],
+    "fire-damage-up": [
+      {
+        "source": "gacha",
+        "url": "https://www.gacha.gg/monster-hunter-outlanders/skills#fire-damage-up",
+        "maxLevel": 7
+      }
+    ],
+    "water-damage-up": [
+      {
+        "source": "gacha",
+        "url": "https://www.gacha.gg/monster-hunter-outlanders/skills#water-damage-up",
+        "maxLevel": 7
+      }
+    ],
+    "ice-damage-up": [
+      {
+        "source": "gacha",
+        "url": "https://www.gacha.gg/monster-hunter-outlanders/skills#ice-damage-up",
+        "maxLevel": 7
+      }
+    ],
+    "thunder-damage-up": [
+      {
+        "source": "gacha",
+        "url": "https://www.gacha.gg/monster-hunter-outlanders/skills#thunder-damage-up",
+        "maxLevel": 7
+      }
+    ],
+    "dragon-damage-up": [
+      {
+        "source": "gacha",
+        "url": "https://www.gacha.gg/monster-hunter-outlanders/skills#dragon-damage-up",
+        "maxLevel": 7
+      }
+    ],
+    "critical-element": [
+      {
+        "source": "gacha",
+        "url": "https://www.gacha.gg/monster-hunter-outlanders/skills#critical-element",
+        "maxLevel": 3
+      },
+      {
+        "source": "build",
+        "url": "https://mhoutlandersbuild.com/skills",
+        "maxLevel": 5
+      }
+    ],
+    "fire-resistance": [
+      {
+        "source": "gacha",
+        "url": "https://www.gacha.gg/monster-hunter-outlanders/skills#fire-resistance",
+        "maxLevel": 3
+      },
+      {
+        "source": "build",
+        "url": "https://mhoutlandersbuild.com/skills",
+        "maxLevel": 3
+      }
+    ],
+    "water-resistance": [
+      {
+        "source": "gacha",
+        "url": "https://www.gacha.gg/monster-hunter-outlanders/skills#water-resistance",
+        "maxLevel": 3
+      },
+      {
+        "source": "build",
+        "url": "https://mhoutlandersbuild.com/skills",
+        "maxLevel": 3
+      }
+    ],
+    "ice-resistance": [
+      {
+        "source": "gacha",
+        "url": "https://www.gacha.gg/monster-hunter-outlanders/skills#ice-resistance",
+        "maxLevel": 3
+      },
+      {
+        "source": "build",
+        "url": "https://mhoutlandersbuild.com/skills",
+        "maxLevel": 3
+      }
+    ],
+    "thunder-resistance": [
+      {
+        "source": "gacha",
+        "url": "https://www.gacha.gg/monster-hunter-outlanders/skills#thunder-resistance",
+        "maxLevel": 3
+      },
+      {
+        "source": "build",
+        "url": "https://mhoutlandersbuild.com/skills",
+        "maxLevel": 3
+      }
+    ],
+    "dragon-resistance": [
+      {
+        "source": "gacha",
+        "url": "https://www.gacha.gg/monster-hunter-outlanders/skills#dragon-resistance",
+        "maxLevel": 3
+      },
+      {
+        "source": "build",
+        "url": "https://mhoutlandersbuild.com/skills",
+        "maxLevel": 3
+      }
+    ],
+    "instinct": [
+      {
+        "source": "gacha",
+        "url": "https://www.gacha.gg/monster-hunter-outlanders/skills#instinct",
+        "maxLevel": null
+      }
+    ],
+    "ballistics": [
+      {
+        "source": "gacha",
+        "url": "https://www.gacha.gg/monster-hunter-outlanders/skills#ballistics",
+        "maxLevel": null
+      },
+      {
+        "source": "build",
+        "url": "https://mhoutlandersbuild.com/skills",
+        "maxLevel": 1
+      }
+    ],
+    "bow-skill-boost": [
+      {
+        "source": "gacha",
+        "url": "https://www.gacha.gg/monster-hunter-outlanders/skills#bow-skill-boost",
+        "maxLevel": 4
+      },
+      {
+        "source": "build",
+        "url": "https://mhoutlandersbuild.com/skills",
+        "maxLevel": 3
+      }
+    ],
+    "quick-bite": [
+      {
+        "source": "gacha",
+        "url": "https://www.gacha.gg/monster-hunter-outlanders/skills#quick-bite",
+        "maxLevel": 3
+      }
+    ],
+    "thrifty-meal": [
+      {
+        "source": "gacha",
+        "url": "https://www.gacha.gg/monster-hunter-outlanders/skills#thrifty-meal",
+        "maxLevel": 3
+      }
+    ],
+    "improviser": [
+      {
+        "source": "gacha",
+        "url": "https://www.gacha.gg/monster-hunter-outlanders/skills#improviser",
+        "maxLevel": 3
+      }
+    ],
+    "deterrence": [
+      {
+        "source": "gacha",
+        "url": "https://www.gacha.gg/monster-hunter-outlanders/skills#deterrence",
+        "maxLevel": 3
+      }
+    ],
+    "botanical-expert": [
+      {
+        "source": "gacha",
+        "url": "https://www.gacha.gg/monster-hunter-outlanders/skills#botanical-expert",
+        "maxLevel": 3
+      }
+    ],
+    "geo-expert": [
+      {
+        "source": "gacha",
+        "url": "https://www.gacha.gg/monster-hunter-outlanders/skills#geo-expert",
+        "maxLevel": 3
+      }
+    ],
+    "carve-master": [
+      {
+        "source": "gacha",
+        "url": "https://www.gacha.gg/monster-hunter-outlanders/skills#carve-master",
+        "maxLevel": null
+      }
+    ],
+    "specimen-expert": [
+      {
+        "source": "gacha",
+        "url": "https://www.gacha.gg/monster-hunter-outlanders/skills#specimen-expert",
+        "maxLevel": 3
+      }
+    ],
+    "weakspot-follow-up": [
+      {
+        "source": "gacha",
+        "url": "https://www.gacha.gg/monster-hunter-outlanders/skills#weakspot-follow-up",
+        "maxLevel": 5
+      }
+    ],
+    "relentless-pursuit": [
+      {
+        "source": "gacha",
+        "url": "https://www.gacha.gg/monster-hunter-outlanders/skills#relentless-pursuit",
+        "maxLevel": 3
+      }
+    ],
+    "counter-boost": [
+      {
+        "source": "gacha",
+        "url": "https://www.gacha.gg/monster-hunter-outlanders/skills#counter-boost",
+        "maxLevel": 7
+      }
+    ],
+    "radiant-sense": [
+      {
+        "source": "gacha",
+        "url": "https://www.gacha.gg/monster-hunter-outlanders/skills#radiant-sense",
+        "maxLevel": 5
+      },
+      {
+        "source": "build",
+        "url": "https://mhoutlandersbuild.com/skills",
+        "maxLevel": 5
+      }
+    ],
+    "health-cycle": [
+      {
+        "source": "gacha",
+        "url": "https://www.gacha.gg/monster-hunter-outlanders/skills#health-cycle",
+        "maxLevel": 3
+      }
+    ],
+    "combo-enhancement": [
+      {
+        "source": "gacha",
+        "url": "https://www.gacha.gg/monster-hunter-outlanders/skills#combo-enhancement",
+        "maxLevel": 7
+      }
+    ],
+    "buddy-boost": [
+      {
+        "source": "gacha",
+        "url": "https://www.gacha.gg/monster-hunter-outlanders/skills#buddy-boost",
+        "maxLevel": null
+      }
+    ],
+    "bento-lover": [
+      {
+        "source": "gacha",
+        "url": "https://www.gacha.gg/monster-hunter-outlanders/skills#bento-lover",
+        "maxLevel": 7
+      }
+    ],
+    "master-climber": [
+      {
+        "source": "gacha",
+        "url": "https://www.gacha.gg/monster-hunter-outlanders/skills#master-climber",
+        "maxLevel": null
+      }
+    ],
+    "airborne": [
+      {
+        "source": "gacha",
+        "url": "https://www.gacha.gg/monster-hunter-outlanders/skills#airborne",
+        "maxLevel": 7
+      }
+    ],
+    "item-master": [
+      {
+        "source": "gacha",
+        "url": "https://www.gacha.gg/monster-hunter-outlanders/skills#item-master",
+        "maxLevel": 3
+      }
+    ],
+    "charge-enhancement": [
+      {
+        "source": "gacha",
+        "url": "https://www.gacha.gg/monster-hunter-outlanders/skills#charge-enhancement",
+        "maxLevel": 7
+      }
+    ],
+    "hunting-instinct": [
+      {
+        "source": "gacha",
+        "url": "https://www.gacha.gg/monster-hunter-outlanders/skills#hunting-instinct",
+        "maxLevel": 3
+      }
+    ],
+    "flash-draw": [
+      {
+        "source": "gacha",
+        "url": "https://www.gacha.gg/monster-hunter-outlanders/skills#flash-draw",
+        "maxLevel": 7
+      }
+    ],
+    "spirit-bind-blade": [
+      {
+        "source": "gacha",
+        "url": "https://www.gacha.gg/monster-hunter-outlanders/skills#spirit-bind-blade",
+        "maxLevel": 4
+      }
+    ],
+    "demonic-strength": [
+      {
+        "source": "gacha",
+        "url": "https://www.gacha.gg/monster-hunter-outlanders/skills#demonic-strength",
+        "maxLevel": 4
+      }
+    ],
+    "piercing-strike": [
+      {
+        "source": "gacha",
+        "url": "https://www.gacha.gg/monster-hunter-outlanders/skills#piercing-strike",
+        "maxLevel": 7
+      },
+      {
+        "source": "build",
+        "url": "https://mhoutlandersbuild.com/skills",
+        "maxLevel": 5
+      }
+    ],
+    "charged-power-shot": [
+      {
+        "source": "gacha",
+        "url": "https://www.gacha.gg/monster-hunter-outlanders/skills#charged-power-shot",
+        "maxLevel": 7
+      }
+    ],
+    "immovable-stance": [
+      {
+        "source": "gacha",
+        "url": "https://www.gacha.gg/monster-hunter-outlanders/skills#immovable-stance",
+        "maxLevel": 7
+      }
+    ],
+    "stamina-conversion": [
+      {
+        "source": "gacha",
+        "url": "https://www.gacha.gg/monster-hunter-outlanders/skills#stamina-conversion",
+        "maxLevel": 7
+      }
+    ],
+    "capacity-boost": [
+      {
+        "source": "gacha",
+        "url": "https://www.gacha.gg/monster-hunter-outlanders/skills#capacity-boost",
+        "maxLevel": 7
+      }
+    ],
+    "wrecker": [
+      {
+        "source": "gacha",
+        "url": "https://www.gacha.gg/monster-hunter-outlanders/skills#wrecker",
+        "maxLevel": 4
+      }
+    ],
+    "pierce": [
+      {
+        "source": "gacha",
+        "url": "https://www.gacha.gg/monster-hunter-outlanders/skills#pierce",
+        "maxLevel": 4
+      }
+    ],
+    "intimidation": [
+      {
+        "source": "gacha",
+        "url": "https://www.gacha.gg/monster-hunter-outlanders/skills#intimidation",
+        "maxLevel": 4
+      }
+    ],
+    "ammo-enhancement": [
+      {
+        "source": "gacha",
+        "url": "https://www.gacha.gg/monster-hunter-outlanders/skills#ammo-enhancement",
+        "maxLevel": 4
+      }
+    ],
+    "grace-under-pressure": [
+      {
+        "source": "gacha",
+        "url": "https://www.gacha.gg/monster-hunter-outlanders/skills#grace-under-pressure",
+        "maxLevel": 3
+      }
+    ],
+    "suppression-recovery": [
+      {
+        "source": "gacha",
+        "url": "https://www.gacha.gg/monster-hunter-outlanders/skills#suppression-recovery",
+        "maxLevel": 3
+      }
+    ],
+    "morph-boost": [
+      {
+        "source": "gacha",
+        "url": "https://www.gacha.gg/monster-hunter-outlanders/skills#morph-boost",
+        "maxLevel": 4
+      }
+    ],
+    "guild-might-weapon": [
+      {
+        "source": "gacha",
+        "url": "https://www.gacha.gg/monster-hunter-outlanders/skills#guild-might-weapon",
+        "maxLevel": 12
+      }
+    ],
+    "guild-might-helm": [
+      {
+        "source": "gacha",
+        "url": "https://www.gacha.gg/monster-hunter-outlanders/skills#guild-might-helm",
+        "maxLevel": 12
+      }
+    ],
+    "guild-might-mail": [
+      {
+        "source": "gacha",
+        "url": "https://www.gacha.gg/monster-hunter-outlanders/skills#guild-might-mail",
+        "maxLevel": 12
+      }
+    ],
+    "guild-might-gauntlets": [
+      {
+        "source": "gacha",
+        "url": "https://www.gacha.gg/monster-hunter-outlanders/skills#guild-might-gauntlets",
+        "maxLevel": 12
+      }
+    ],
+    "guild-might-coil": [
+      {
+        "source": "gacha",
+        "url": "https://www.gacha.gg/monster-hunter-outlanders/skills#guild-might-coil",
+        "maxLevel": 12
+      }
+    ],
+    "guild-might-greaves": [
+      {
+        "source": "gacha",
+        "url": "https://www.gacha.gg/monster-hunter-outlanders/skills#guild-might-greaves",
+        "maxLevel": 12
+      }
+    ]
+  },
+  "equipmentUrl": "https://www.gacha.gg/monster-hunter-outlanders/weapons",
+  "sampledWeapons": [
+    "jagras-blade",
+    "guild-crimson-crest-great-sword",
+    "blacksteel-chopper",
+    "flame-blade",
+    "radiant-maladys-kiss"
+  ],
+  "equipmentFinding": "gacha.gg에서 쟈그라스·지급·흑강·화룡·융광종 기르오스 계열의 확장 상세를 확인했으나 부착 스킬 표시는 확인되지 않았습니다. 무기별 추가 스킬은 확정하지 않습니다."
+}

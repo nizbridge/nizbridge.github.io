@@ -1,0 +1,4389 @@
+{
+  "weapons": [
+    {
+      "name": "Jagras Blade",
+      "slug": "jagras-blade",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/weapons/jagras-blade",
+      "rows": [
+        [
+          "1",
+          "Jagras Blade I",
+          "35",
+          "0%",
+          "—",
+          "Green",
+          "—"
+        ],
+        [
+          "2",
+          "Jagras Blade I",
+          "54",
+          "0%",
+          "Water 27",
+          "Green",
+          "—"
+        ],
+        [
+          "3",
+          "Jagras Blade I",
+          "78",
+          "0%",
+          "Water 39",
+          "Green",
+          "—"
+        ],
+        [
+          "4",
+          "Jagras Blade I",
+          "111",
+          "0%",
+          "Water 55",
+          "Green",
+          "—"
+        ],
+        [
+          "5",
+          "Jagras Blade II",
+          "154",
+          "0%",
+          "Water 77",
+          "Green",
+          "—"
+        ],
+        [
+          "6",
+          "Jagras Blade II",
+          "206",
+          "0%",
+          "Water 103",
+          "Green",
+          "—"
+        ]
+      ],
+      "materials": [
+        [
+          "1",
+          "Craft",
+          "Hunter's Jade I × 1 Great Jagras Scale I × 1 Great Jagras Hide I × 1"
+        ],
+        [
+          "2",
+          "Upgrade",
+          "Hunter's Jade I × 1 Great Jagras Scale I × 1 Great Jagras Hide I × 1"
+        ],
+        [
+          "3",
+          "Upgrade",
+          "Hunter's Jade I × 1 Great Jagras Scale I × 1 Great Jagras Hide I × 1"
+        ],
+        [
+          "4",
+          "Upgrade",
+          "Hunter's Jade I × 1 Great Jagras Scale I × 1 Great Jagras Hide I × 1"
+        ],
+        [
+          "5",
+          "Upgrade",
+          "Hunter's Jade II × 1 Great Jagras Scale II × 2 Great Jagras Hide II × 2"
+        ],
+        [
+          "6",
+          "Upgrade",
+          "Hunter's Jade II × 1 Great Jagras Scale II × 2 Great Jagras Hide II × 2"
+        ]
+      ],
+      "skillLinks": [],
+      "ko": "재그라스 블레이드",
+      "radiant": false,
+      "guild": false,
+      "unlock": 2
+    },
+    {
+      "name": "Blooming Glaive",
+      "slug": "blooming-glaive",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/weapons/blooming-glaive",
+      "rows": [
+        [
+          "1",
+          "Blooming Glaive I",
+          "48",
+          "0%",
+          "Poison 24",
+          "Green",
+          "—"
+        ],
+        [
+          "2",
+          "Blooming Glaive I",
+          "74",
+          "0%",
+          "Poison 37",
+          "Green",
+          "—"
+        ],
+        [
+          "3",
+          "Blooming Glaive I",
+          "107",
+          "0%",
+          "Poison 54",
+          "Green",
+          "—"
+        ],
+        [
+          "4",
+          "Blooming Glaive I",
+          "153",
+          "0%",
+          "Poison 77",
+          "Green",
+          "—"
+        ],
+        [
+          "5",
+          "Blooming Glaive II",
+          "212",
+          "0%",
+          "Poison 106",
+          "Green",
+          "—"
+        ],
+        [
+          "6",
+          "Blooming Glaive II",
+          "284",
+          "0%",
+          "Poison 142",
+          "Green",
+          "—"
+        ]
+      ],
+      "materials": [
+        [
+          "1",
+          "Craft",
+          "Hunter's Jade I × 1 Pukei-Pukei Scale I × 1 Pukei-Pukei Shell I × 1"
+        ],
+        [
+          "2",
+          "Upgrade",
+          "Hunter's Jade I × 1 Pukei-Pukei Scale I × 1 Pukei-Pukei Shell I × 1"
+        ],
+        [
+          "3",
+          "Upgrade",
+          "Hunter's Jade I × 1 Pukei-Pukei Scale I × 1 Pukei-Pukei Shell I × 1"
+        ],
+        [
+          "4",
+          "Upgrade",
+          "Hunter's Jade I × 1 Pukei-Pukei Scale I × 1 Pukei-Pukei Shell I × 1"
+        ],
+        [
+          "5",
+          "Upgrade",
+          "Hunter's Jade II × 1 Pukei-Pukei Scale II × 2 Pukei-Pukei Shell II × 2"
+        ],
+        [
+          "6",
+          "Upgrade",
+          "Hunter's Jade II × 1 Pukei-Pukei Scale II × 2 Pukei-Pukei Shell II × 2"
+        ]
+      ],
+      "skillLinks": [],
+      "ko": "블루밍 글레이브",
+      "radiant": false,
+      "guild": false,
+      "unlock": 1
+    },
+    {
+      "name": "Buster Sword",
+      "slug": "buster-sword",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/weapons/buster-sword",
+      "rows": [
+        [
+          "1",
+          "Buster Sword I",
+          "52",
+          "0%",
+          "—",
+          "Green",
+          "—"
+        ],
+        [
+          "2",
+          "Buster Sword I",
+          "73",
+          "0%",
+          "Poison 37",
+          "Green",
+          "—"
+        ],
+        [
+          "3",
+          "Buster Sword I",
+          "105",
+          "0%",
+          "Poison 53",
+          "Green",
+          "—"
+        ],
+        [
+          "4",
+          "Buster Sword I",
+          "150",
+          "0%",
+          "Poison 75",
+          "Green",
+          "—"
+        ]
+      ],
+      "materials": [
+        [
+          "1",
+          "Craft",
+          "Hunter's Jade I × 1 Iron Ore × 1"
+        ],
+        [
+          "2",
+          "Upgrade",
+          "Hunter's Jade I × 1 Iron Ore × 1"
+        ],
+        [
+          "3",
+          "Upgrade",
+          "Hunter's Jade I × 1 Iron Ore × 1"
+        ],
+        [
+          "4",
+          "Upgrade",
+          "Hunter's Jade I × 1 Iron Ore × 1"
+        ]
+      ],
+      "skillLinks": [],
+      "ko": "버스터소드",
+      "radiant": false,
+      "guild": false,
+      "unlock": 2
+    },
+    {
+      "name": "Guild Crimson Crest Great Sword",
+      "slug": "guild-crimson-crest-great-sword",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/weapons/guild-crimson-crest-great-sword",
+      "rows": [
+        [
+          "1",
+          "Guild Crimson Crest Great Sword I",
+          "40",
+          "0%",
+          "—",
+          "Green",
+          "Guild Might - Weapon Lv1"
+        ],
+        [
+          "2",
+          "Guild Crimson Crest Great Sword I",
+          "78",
+          "0%",
+          "—",
+          "Green",
+          "Guild Might - Weapon Lv2"
+        ],
+        [
+          "3",
+          "Guild Crimson Crest Great Sword I",
+          "113",
+          "0%",
+          "—",
+          "Green",
+          "Guild Might - Weapon Lv3"
+        ],
+        [
+          "4",
+          "Guild Crimson Crest Great Sword I",
+          "161",
+          "0%",
+          "—",
+          "Green",
+          "Guild Might - Weapon Lv4"
+        ],
+        [
+          "5",
+          "Guild Crimson Crest Great Sword II",
+          "223",
+          "0%",
+          "—",
+          "Green",
+          "Guild Might - Weapon Lv5"
+        ],
+        [
+          "6",
+          "Guild Crimson Crest Great Sword II",
+          "299",
+          "0%",
+          "—",
+          "Green",
+          "Guild Might - Weapon Lv6"
+        ],
+        [
+          "7",
+          "Guild Crimson Crest Great Sword III",
+          "389",
+          "0%",
+          "—",
+          "Green",
+          "Guild Might - Weapon Lv7"
+        ]
+      ],
+      "materials": [
+        [
+          "1",
+          "Craft",
+          "Hunter's Jade I × 1 Iron Ore × 1"
+        ],
+        [
+          "2",
+          "Upgrade",
+          "Hunter's Jade I × 1 Iron Ore × 1"
+        ],
+        [
+          "3",
+          "Upgrade",
+          "Hunter's Jade I × 1 Iron Ore × 1"
+        ],
+        [
+          "4",
+          "Upgrade",
+          "Hunter's Jade I × 1 Iron Ore × 1"
+        ],
+        [
+          "5",
+          "Upgrade",
+          "Hunter's Jade II × 1 Iron Ore × 2"
+        ],
+        [
+          "6",
+          "Upgrade",
+          "Hunter's Jade II × 1 Iron Ore × 2"
+        ],
+        [
+          "7",
+          "Upgrade",
+          "Hunter's Jade III × 2 Iron Ore × 3"
+        ]
+      ],
+      "skillLinks": [
+        "/monster-hunter-outlanders/en/skills/guild-might-weapon"
+      ],
+      "ko": "길드 크림슨 크레스트 대검",
+      "radiant": false,
+      "guild": true,
+      "unlock": null
+    },
+    {
+      "name": "Guild Crimson Crest Great Sword (Water)",
+      "slug": "guild-crimson-crest-great-sword-water",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/weapons/guild-crimson-crest-great-sword-water",
+      "rows": [
+        [
+          "1",
+          "Guild Crimson Crest Great Sword (Water) I",
+          "24",
+          "0%",
+          "Water 17",
+          "Green",
+          "Guild Might - Weapon Lv1"
+        ],
+        [
+          "2",
+          "Guild Crimson Crest Great Sword (Water) I",
+          "52",
+          "0%",
+          "Water 26",
+          "Green",
+          "Guild Might - Weapon Lv2"
+        ],
+        [
+          "3",
+          "Guild Crimson Crest Great Sword (Water) I",
+          "75",
+          "0%",
+          "Water 38",
+          "Green",
+          "Guild Might - Weapon Lv3"
+        ],
+        [
+          "4",
+          "Guild Crimson Crest Great Sword (Water) I",
+          "107",
+          "0%",
+          "Water 54",
+          "Green",
+          "Guild Might - Weapon Lv4"
+        ],
+        [
+          "5",
+          "Guild Crimson Crest Great Sword (Water) II",
+          "149",
+          "0%",
+          "Water 74",
+          "Green",
+          "Guild Might - Weapon Lv5"
+        ],
+        [
+          "6",
+          "Guild Crimson Crest Great Sword (Water) II",
+          "199",
+          "0%",
+          "Water 100",
+          "Green",
+          "Guild Might - Weapon Lv6"
+        ],
+        [
+          "7",
+          "Guild Crimson Crest Great Sword (Water) III",
+          "259",
+          "0%",
+          "Water 130",
+          "Green",
+          "Guild Might - Weapon Lv7"
+        ]
+      ],
+      "materials": [
+        [
+          "1",
+          "Craft",
+          "Hunter's Jade I × 1 Iron Ore × 1"
+        ],
+        [
+          "2",
+          "Upgrade",
+          "Hunter's Jade I × 1 Iron Ore × 1"
+        ],
+        [
+          "3",
+          "Upgrade",
+          "Hunter's Jade I × 1 Iron Ore × 1"
+        ],
+        [
+          "4",
+          "Upgrade",
+          "Hunter's Jade I × 1 Iron Ore × 1"
+        ],
+        [
+          "5",
+          "Upgrade",
+          "Hunter's Jade II × 1 Iron Ore × 2"
+        ],
+        [
+          "6",
+          "Upgrade",
+          "Hunter's Jade II × 1 Iron Ore × 2"
+        ],
+        [
+          "7",
+          "Upgrade",
+          "Hunter's Jade III × 2 Iron Ore × 3"
+        ]
+      ],
+      "skillLinks": [
+        "/monster-hunter-outlanders/en/skills/guild-might-weapon"
+      ],
+      "ko": "길드 크림슨 크레스트 대검 · 물",
+      "radiant": false,
+      "guild": true,
+      "unlock": 1
+    },
+    {
+      "name": "Guild Crimson Crest Great Sword (Fire)",
+      "slug": "guild-crimson-crest-great-sword-fire",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/weapons/guild-crimson-crest-great-sword-fire",
+      "rows": [
+        [
+          "1",
+          "Guild Crimson Crest Great Sword (Fire) I",
+          "24",
+          "0%",
+          "Fire 17",
+          "Green",
+          "Guild Might - Weapon Lv1"
+        ],
+        [
+          "2",
+          "Guild Crimson Crest Great Sword (Fire) I",
+          "52",
+          "0%",
+          "Fire 26",
+          "Green",
+          "Guild Might - Weapon Lv2"
+        ],
+        [
+          "3",
+          "Guild Crimson Crest Great Sword (Fire) I",
+          "75",
+          "0%",
+          "Fire 38",
+          "Green",
+          "Guild Might - Weapon Lv3"
+        ],
+        [
+          "4",
+          "Guild Crimson Crest Great Sword (Fire) I",
+          "107",
+          "0%",
+          "Fire 54",
+          "Green",
+          "Guild Might - Weapon Lv4"
+        ],
+        [
+          "5",
+          "Guild Crimson Crest Great Sword (Fire) II",
+          "149",
+          "0%",
+          "Fire 74",
+          "Green",
+          "Guild Might - Weapon Lv5"
+        ],
+        [
+          "6",
+          "Guild Crimson Crest Great Sword (Fire) II",
+          "199",
+          "0%",
+          "Fire 100",
+          "Green",
+          "Guild Might - Weapon Lv6"
+        ],
+        [
+          "7",
+          "Guild Crimson Crest Great Sword (Fire) III",
+          "259",
+          "0%",
+          "Fire 130",
+          "Green",
+          "Guild Might - Weapon Lv7"
+        ]
+      ],
+      "materials": [
+        [
+          "1",
+          "Craft",
+          "Hunter's Jade I × 1 Iron Ore × 1"
+        ],
+        [
+          "2",
+          "Upgrade",
+          "Hunter's Jade I × 1 Iron Ore × 1"
+        ],
+        [
+          "3",
+          "Upgrade",
+          "Hunter's Jade I × 1 Iron Ore × 1"
+        ],
+        [
+          "4",
+          "Upgrade",
+          "Hunter's Jade I × 1 Iron Ore × 1"
+        ],
+        [
+          "5",
+          "Upgrade",
+          "Hunter's Jade II × 1 Iron Ore × 2"
+        ],
+        [
+          "6",
+          "Upgrade",
+          "Hunter's Jade II × 1 Iron Ore × 2"
+        ],
+        [
+          "7",
+          "Upgrade",
+          "Hunter's Jade III × 2 Iron Ore × 3"
+        ]
+      ],
+      "skillLinks": [
+        "/monster-hunter-outlanders/en/skills/guild-might-weapon"
+      ],
+      "ko": "길드 크림슨 크레스트 대검 · 불",
+      "radiant": false,
+      "guild": true,
+      "unlock": 1
+    },
+    {
+      "name": "Guild Crimson Crest Great Sword (Ice)",
+      "slug": "guild-crimson-crest-great-sword-ice",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/weapons/guild-crimson-crest-great-sword-ice",
+      "rows": [
+        [
+          "1",
+          "Guild Crimson Crest Great Sword (Ice) I",
+          "24",
+          "0%",
+          "Ice 17",
+          "Green",
+          "Guild Might - Weapon Lv1"
+        ],
+        [
+          "2",
+          "Guild Crimson Crest Great Sword (Ice) I",
+          "52",
+          "0%",
+          "Ice 26",
+          "Green",
+          "Guild Might - Weapon Lv2"
+        ],
+        [
+          "3",
+          "Guild Crimson Crest Great Sword (Ice) I",
+          "75",
+          "0%",
+          "Ice 38",
+          "Green",
+          "Guild Might - Weapon Lv3"
+        ],
+        [
+          "4",
+          "Guild Crimson Crest Great Sword (Ice) I",
+          "107",
+          "0%",
+          "Ice 54",
+          "Green",
+          "Guild Might - Weapon Lv4"
+        ],
+        [
+          "5",
+          "Guild Crimson Crest Great Sword (Ice) II",
+          "149",
+          "0%",
+          "Ice 74",
+          "Green",
+          "Guild Might - Weapon Lv5"
+        ],
+        [
+          "6",
+          "Guild Crimson Crest Great Sword (Ice) II",
+          "199",
+          "0%",
+          "Ice 100",
+          "Green",
+          "Guild Might - Weapon Lv6"
+        ],
+        [
+          "7",
+          "Guild Crimson Crest Great Sword (Ice) III",
+          "259",
+          "0%",
+          "Ice 130",
+          "Green",
+          "Guild Might - Weapon Lv7"
+        ]
+      ],
+      "materials": [
+        [
+          "1",
+          "Craft",
+          "Hunter's Jade I × 1 Iron Ore × 1"
+        ],
+        [
+          "2",
+          "Upgrade",
+          "Hunter's Jade I × 1 Iron Ore × 1"
+        ],
+        [
+          "3",
+          "Upgrade",
+          "Hunter's Jade I × 1 Iron Ore × 1"
+        ],
+        [
+          "4",
+          "Upgrade",
+          "Hunter's Jade I × 1 Iron Ore × 1"
+        ],
+        [
+          "5",
+          "Upgrade",
+          "Hunter's Jade II × 1 Iron Ore × 2"
+        ],
+        [
+          "6",
+          "Upgrade",
+          "Hunter's Jade II × 1 Iron Ore × 2"
+        ],
+        [
+          "7",
+          "Upgrade",
+          "Hunter's Jade III × 2 Iron Ore × 3"
+        ]
+      ],
+      "skillLinks": [
+        "/monster-hunter-outlanders/en/skills/guild-might-weapon"
+      ],
+      "ko": "길드 크림슨 크레스트 대검 · 얼음",
+      "radiant": false,
+      "guild": true,
+      "unlock": 1
+    },
+    {
+      "name": "Guild Crimson Crest Great Sword (Thunder)",
+      "slug": "guild-crimson-crest-great-sword-thunder",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/weapons/guild-crimson-crest-great-sword-thunder",
+      "rows": [
+        [
+          "1",
+          "Guild Crimson Crest Great Sword (Thunder) I",
+          "24",
+          "0%",
+          "Thunder 17",
+          "Green",
+          "Guild Might - Weapon Lv1"
+        ],
+        [
+          "2",
+          "Guild Crimson Crest Great Sword (Thunder) I",
+          "52",
+          "0%",
+          "Thunder 26",
+          "Green",
+          "Guild Might - Weapon Lv2"
+        ],
+        [
+          "3",
+          "Guild Crimson Crest Great Sword (Thunder) I",
+          "75",
+          "0%",
+          "Thunder 38",
+          "Green",
+          "Guild Might - Weapon Lv3"
+        ],
+        [
+          "4",
+          "Guild Crimson Crest Great Sword (Thunder) I",
+          "107",
+          "0%",
+          "Thunder 54",
+          "Green",
+          "Guild Might - Weapon Lv4"
+        ],
+        [
+          "5",
+          "Guild Crimson Crest Great Sword (Thunder) II",
+          "149",
+          "0%",
+          "Thunder 74",
+          "Green",
+          "Guild Might - Weapon Lv5"
+        ],
+        [
+          "6",
+          "Guild Crimson Crest Great Sword (Thunder) II",
+          "199",
+          "0%",
+          "Thunder 100",
+          "Green",
+          "Guild Might - Weapon Lv6"
+        ],
+        [
+          "7",
+          "Guild Crimson Crest Great Sword (Thunder) III",
+          "259",
+          "0%",
+          "Thunder 130",
+          "Green",
+          "Guild Might - Weapon Lv7"
+        ]
+      ],
+      "materials": [
+        [
+          "1",
+          "Craft",
+          "Hunter's Jade I × 1 Iron Ore × 1"
+        ],
+        [
+          "2",
+          "Upgrade",
+          "Hunter's Jade I × 1 Iron Ore × 1"
+        ],
+        [
+          "3",
+          "Upgrade",
+          "Hunter's Jade I × 1 Iron Ore × 1"
+        ],
+        [
+          "4",
+          "Upgrade",
+          "Hunter's Jade I × 1 Iron Ore × 1"
+        ],
+        [
+          "5",
+          "Upgrade",
+          "Hunter's Jade II × 1 Iron Ore × 2"
+        ],
+        [
+          "6",
+          "Upgrade",
+          "Hunter's Jade II × 1 Iron Ore × 2"
+        ],
+        [
+          "7",
+          "Upgrade",
+          "Hunter's Jade III × 2 Iron Ore × 3"
+        ]
+      ],
+      "skillLinks": [
+        "/monster-hunter-outlanders/en/skills/guild-might-weapon"
+      ],
+      "ko": "길드 크림슨 크레스트 대검 · 번개",
+      "radiant": false,
+      "guild": true,
+      "unlock": 1
+    },
+    {
+      "name": "Guild Crimson Crest Great Sword (Dragon)",
+      "slug": "guild-crimson-crest-great-sword-dragon",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/weapons/guild-crimson-crest-great-sword-dragon",
+      "rows": [
+        [
+          "1",
+          "Guild Crimson Crest Great Sword (Dragon) I",
+          "24",
+          "0%",
+          "Dragon 17",
+          "Green",
+          "Guild Might - Weapon Lv1"
+        ],
+        [
+          "2",
+          "Guild Crimson Crest Great Sword (Dragon) I",
+          "52",
+          "0%",
+          "Dragon 26",
+          "Green",
+          "Guild Might - Weapon Lv2"
+        ],
+        [
+          "3",
+          "Guild Crimson Crest Great Sword (Dragon) I",
+          "75",
+          "0%",
+          "Dragon 38",
+          "Green",
+          "Guild Might - Weapon Lv3"
+        ],
+        [
+          "4",
+          "Guild Crimson Crest Great Sword (Dragon) I",
+          "107",
+          "0%",
+          "Dragon 54",
+          "Green",
+          "Guild Might - Weapon Lv4"
+        ],
+        [
+          "5",
+          "Guild Crimson Crest Great Sword (Dragon) II",
+          "149",
+          "0%",
+          "Dragon 74",
+          "Green",
+          "Guild Might - Weapon Lv5"
+        ],
+        [
+          "6",
+          "Guild Crimson Crest Great Sword (Dragon) II",
+          "199",
+          "0%",
+          "Dragon 100",
+          "Green",
+          "Guild Might - Weapon Lv6"
+        ],
+        [
+          "7",
+          "Guild Crimson Crest Great Sword (Dragon) III",
+          "259",
+          "0%",
+          "Dragon 130",
+          "Green",
+          "Guild Might - Weapon Lv7"
+        ]
+      ],
+      "materials": [
+        [
+          "1",
+          "Craft",
+          "Hunter's Jade I × 1 Iron Ore × 1"
+        ],
+        [
+          "2",
+          "Upgrade",
+          "Hunter's Jade I × 1 Iron Ore × 1"
+        ],
+        [
+          "3",
+          "Upgrade",
+          "Hunter's Jade I × 1 Iron Ore × 1"
+        ],
+        [
+          "4",
+          "Upgrade",
+          "Hunter's Jade I × 1 Iron Ore × 1"
+        ],
+        [
+          "5",
+          "Upgrade",
+          "Hunter's Jade II × 1 Iron Ore × 2"
+        ],
+        [
+          "6",
+          "Upgrade",
+          "Hunter's Jade II × 1 Iron Ore × 2"
+        ],
+        [
+          "7",
+          "Upgrade",
+          "Hunter's Jade III × 2 Iron Ore × 3"
+        ]
+      ],
+      "skillLinks": [
+        "/monster-hunter-outlanders/en/skills/guild-might-weapon"
+      ],
+      "ko": "길드 크림슨 크레스트 대검 · 용",
+      "radiant": false,
+      "guild": true,
+      "unlock": 1
+    },
+    {
+      "name": "Girros Blade",
+      "slug": "girros-blade",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/weapons/girros-blade",
+      "rows": [
+        [
+          "2",
+          "Girros Blade I",
+          "64",
+          "+3.2%",
+          "Paralyzed 32",
+          "Green",
+          "—"
+        ],
+        [
+          "3",
+          "Girros Blade I",
+          "93",
+          "+3.6%",
+          "Paralyzed 47",
+          "Green",
+          "—"
+        ],
+        [
+          "4",
+          "Girros Blade I",
+          "133",
+          "+4%",
+          "Paralyzed 67",
+          "Green",
+          "—"
+        ],
+        [
+          "5",
+          "Girros Blade II",
+          "184",
+          "+4.4%",
+          "Paralyzed 92",
+          "Green",
+          "—"
+        ],
+        [
+          "6",
+          "Girros Blade II",
+          "247",
+          "+4.8%",
+          "Paralyzed 124",
+          "Green",
+          "—"
+        ]
+      ],
+      "materials": [
+        [
+          "2",
+          "Craft",
+          "Hunter's Jade I × 1 Great Girros Hide I × 1 Great Girros Fang I × 1"
+        ],
+        [
+          "3",
+          "Upgrade",
+          "Hunter's Jade I × 1 Great Girros Hide I × 1 Great Girros Fang I × 1"
+        ],
+        [
+          "4",
+          "Upgrade",
+          "Hunter's Jade I × 1 Great Girros Hide I × 1 Great Girros Fang I × 1"
+        ],
+        [
+          "5",
+          "Upgrade",
+          "Hunter's Jade II × 1 Great Girros Hide II × 2 Great Girros Fang II × 2"
+        ],
+        [
+          "6",
+          "Upgrade",
+          "Hunter's Jade II × 1 Great Girros Hide II × 2 Great Girros Fang II × 2"
+        ]
+      ],
+      "skillLinks": [],
+      "ko": "기르오스 블레이드",
+      "radiant": false,
+      "guild": false,
+      "unlock": 2
+    },
+    {
+      "name": "Carapace Buster",
+      "slug": "carapace-buster",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/weapons/carapace-buster",
+      "rows": [
+        [
+          "2",
+          "Carapace Buster I",
+          "70",
+          "-4.8%",
+          "—",
+          "Green",
+          "—"
+        ],
+        [
+          "3",
+          "Carapace Buster I",
+          "101",
+          "-4.7%",
+          "Paralyzed 51",
+          "Green",
+          "—"
+        ],
+        [
+          "4",
+          "Carapace Buster I",
+          "145",
+          "-4.5%",
+          "Paralyzed 73",
+          "Green",
+          "—"
+        ],
+        [
+          "5",
+          "Carapace Buster II",
+          "200",
+          "-4.3%",
+          "Paralyzed 100",
+          "Green",
+          "—"
+        ],
+        [
+          "6",
+          "Carapace Buster II",
+          "269",
+          "-4.2%",
+          "Paralyzed 135",
+          "Green",
+          "—"
+        ]
+      ],
+      "materials": [
+        [
+          "2",
+          "Craft",
+          "Hunter's Jade I × 1 Barroth Ridge I × 1 Barroth Scalp I × 1"
+        ],
+        [
+          "3",
+          "Upgrade",
+          "Hunter's Jade I × 1 Barroth Ridge I × 1 Barroth Scalp I × 1"
+        ],
+        [
+          "4",
+          "Upgrade",
+          "Hunter's Jade I × 1 Barroth Ridge I × 1 Barroth Scalp I × 1"
+        ],
+        [
+          "5",
+          "Upgrade",
+          "Hunter's Jade II × 1 Barroth Ridge II × 2 Barroth Scalp II × 2"
+        ],
+        [
+          "6",
+          "Upgrade",
+          "Hunter's Jade II × 1 Barroth Ridge II × 2 Barroth Scalp II × 2"
+        ]
+      ],
+      "skillLinks": [],
+      "ko": "카라페이스 버스터",
+      "radiant": false,
+      "guild": false,
+      "unlock": 3
+    },
+    {
+      "name": "Aqua Slasher",
+      "slug": "aqua-slasher",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/weapons/aqua-slasher",
+      "rows": [
+        [
+          "2",
+          "Aqua Slasher I",
+          "54",
+          "0%",
+          "Water 27",
+          "Green",
+          "—"
+        ],
+        [
+          "3",
+          "Aqua Slasher I",
+          "78",
+          "0%",
+          "Water 39",
+          "Green",
+          "—"
+        ],
+        [
+          "4",
+          "Aqua Slasher I",
+          "111",
+          "0%",
+          "Water 55",
+          "Green",
+          "—"
+        ],
+        [
+          "5",
+          "Aqua Slasher II",
+          "154",
+          "0%",
+          "Water 77",
+          "Green",
+          "—"
+        ],
+        [
+          "6",
+          "Aqua Slasher II",
+          "206",
+          "0%",
+          "Water 103",
+          "Green",
+          "—"
+        ]
+      ],
+      "materials": [
+        [
+          "2",
+          "Craft",
+          "Hunter's Jade I × 1 Jyuratodus Scale I × 1 Jyuratodus Shell I × 1"
+        ],
+        [
+          "3",
+          "Upgrade",
+          "Hunter's Jade I × 1 Jyuratodus Scale I × 1 Jyuratodus Shell I × 1"
+        ],
+        [
+          "4",
+          "Upgrade",
+          "Hunter's Jade I × 1 Jyuratodus Scale I × 1 Jyuratodus Shell I × 1"
+        ],
+        [
+          "5",
+          "Upgrade",
+          "Hunter's Jade II × 1 Jyuratodus Scale II × 2 Jyuratodus Shell II × 2"
+        ],
+        [
+          "6",
+          "Upgrade",
+          "Hunter's Jade II × 1 Jyuratodus Scale II × 2 Jyuratodus Shell II × 2"
+        ]
+      ],
+      "skillLinks": [],
+      "ko": "아쿠아 슬래셔",
+      "radiant": false,
+      "guild": false,
+      "unlock": 2
+    },
+    {
+      "name": "Bone Cleaver",
+      "slug": "bone-cleaver",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/weapons/bone-cleaver",
+      "rows": [
+        [
+          "3",
+          "Bone Cleaver I",
+          "78",
+          "0%",
+          "—",
+          "Green",
+          "—"
+        ],
+        [
+          "4",
+          "Bone Cleaver I",
+          "111",
+          "0%",
+          "Ice 55",
+          "Green",
+          "—"
+        ],
+        [
+          "5",
+          "Bone Cleaver I",
+          "154",
+          "0%",
+          "Ice 77",
+          "Green",
+          "—"
+        ]
+      ],
+      "materials": [
+        [
+          "3",
+          "Craft",
+          "Hunter's Jade I × 1 Monster Bone S × 1"
+        ],
+        [
+          "4",
+          "Upgrade",
+          "Hunter's Jade I × 1 Monster Bone S × 1"
+        ],
+        [
+          "5",
+          "Upgrade",
+          "Hunter's Jade II × 1 Monster Bone S × 2"
+        ]
+      ],
+      "skillLinks": [],
+      "ko": "본 클리버",
+      "radiant": false,
+      "guild": false,
+      "unlock": 4
+    },
+    {
+      "name": "Flammenzahn",
+      "slug": "flammenzahn",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/weapons/flammenzahn",
+      "rows": [
+        [
+          "3",
+          "Flammenzahn I",
+          "79",
+          "-4.7%",
+          "Fire 40",
+          "Green",
+          "—"
+        ],
+        [
+          "4",
+          "Flammenzahn I",
+          "113",
+          "-4.5%",
+          "Fire 57",
+          "Green",
+          "—"
+        ],
+        [
+          "5",
+          "Flammenzahn I",
+          "157",
+          "-4.3%",
+          "Fire 79",
+          "Green",
+          "—"
+        ],
+        [
+          "6",
+          "Flammenzahn II",
+          "211",
+          "-4.2%",
+          "Fire 105",
+          "Green",
+          "—"
+        ],
+        [
+          "7",
+          "Flammenzahn II",
+          "274",
+          "-4%",
+          "Fire 137",
+          "Green",
+          "—"
+        ]
+      ],
+      "materials": [
+        [
+          "3",
+          "Craft",
+          "Hunter's Jade I × 1 Anjanath Pelt I × 1 Anjanath Fang I × 1"
+        ],
+        [
+          "4",
+          "Upgrade",
+          "Hunter's Jade I × 1 Anjanath Pelt I × 1 Anjanath Fang I × 1"
+        ],
+        [
+          "5",
+          "Upgrade",
+          "Hunter's Jade II × 1 Anjanath Pelt I × 2 Anjanath Fang I × 2"
+        ],
+        [
+          "6",
+          "Upgrade",
+          "Hunter's Jade II × 1 Anjanath Pelt II × 2 Anjanath Fang II × 2"
+        ],
+        [
+          "7",
+          "Upgrade",
+          "Hunter's Jade III × 2 Anjanath Pelt II × 3 Anjanath Fang II × 3"
+        ]
+      ],
+      "skillLinks": [],
+      "ko": "플람멘찬",
+      "radiant": false,
+      "guild": false,
+      "unlock": 3
+    },
+    {
+      "name": "Dragonbone Cleaver",
+      "slug": "dragonbone-cleaver",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/weapons/dragonbone-cleaver",
+      "rows": [
+        [
+          "4",
+          "Dragonbone Cleaver I",
+          "111",
+          "0%",
+          "Dragon 55",
+          "Green",
+          "—"
+        ],
+        [
+          "5",
+          "Dragonbone Cleaver I",
+          "154",
+          "0%",
+          "Dragon 77",
+          "Green",
+          "—"
+        ],
+        [
+          "6",
+          "Dragonbone Cleaver II",
+          "206",
+          "0%",
+          "Dragon 103",
+          "Green",
+          "—"
+        ],
+        [
+          "7",
+          "Dragonbone Cleaver II",
+          "268",
+          "0%",
+          "Dragon 134",
+          "Green",
+          "—"
+        ]
+      ],
+      "materials": [
+        [
+          "4",
+          "Craft",
+          "Hunter's Jade I × 1 Monster Bone S × 1 Ancient Bone × 1"
+        ],
+        [
+          "5",
+          "Upgrade",
+          "Hunter's Jade II × 1 Monster Bone S × 2 Ancient Bone × 2"
+        ],
+        [
+          "6",
+          "Upgrade",
+          "Hunter's Jade II × 1 Monster Bone S × 2 Ancient Bone × 2"
+        ],
+        [
+          "7",
+          "Upgrade",
+          "Hunter's Jade III × 2 Monster Bone S × 3 Ancient Bone × 3"
+        ]
+      ],
+      "skillLinks": [],
+      "ko": "용골 클리버",
+      "radiant": false,
+      "guild": false,
+      "unlock": 4
+    },
+    {
+      "name": "Radiant Jagras Blade",
+      "slug": "radiant-jagras-blade",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/weapons/radiant-jagras-blade",
+      "rows": [
+        [
+          "4",
+          "Radiant Jagras Blade I",
+          "113",
+          "0%",
+          "—",
+          "Green",
+          "—"
+        ],
+        [
+          "5",
+          "Radiant Jagras Blade II",
+          "157",
+          "0%",
+          "Water 78",
+          "Green",
+          "—"
+        ],
+        [
+          "6",
+          "Radiant Jagras Blade II",
+          "210",
+          "0%",
+          "Water 105",
+          "Green",
+          "—"
+        ]
+      ],
+      "materials": [
+        [
+          "4",
+          "Craft",
+          "Hunter's Jade I × 1 Radiant Great Jagras Scale I × 1 Radiant Great Jagras Hide I × 1"
+        ],
+        [
+          "5",
+          "Upgrade",
+          "Hunter's Jade II × 1 Radiant Great Jagras Scale II × 2 Radiant Great Jagras Hide II × 2"
+        ],
+        [
+          "6",
+          "Upgrade",
+          "Hunter's Jade II × 1 Radiant Great Jagras Scale II × 2 Radiant Great Jagras Hide II × 2"
+        ]
+      ],
+      "skillLinks": [],
+      "ko": "융광종 재그라스 블레이드",
+      "radiant": true,
+      "guild": false,
+      "unlock": 5
+    },
+    {
+      "name": "Radiant Blooming Glaive",
+      "slug": "radiant-blooming-glaive",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/weapons/radiant-blooming-glaive",
+      "rows": [
+        [
+          "4",
+          "Radiant Blooming Glaive I",
+          "158",
+          "0%",
+          "Poison 79",
+          "Green",
+          "—"
+        ],
+        [
+          "5",
+          "Radiant Blooming Glaive II",
+          "219",
+          "0%",
+          "Poison 110",
+          "Green",
+          "—"
+        ],
+        [
+          "6",
+          "Radiant Blooming Glaive II",
+          "293",
+          "0%",
+          "Poison 147",
+          "Green",
+          "—"
+        ]
+      ],
+      "materials": [
+        [
+          "4",
+          "Craft",
+          "Hunter's Jade I × 1 Radiant Pukei-Pukei Scale I × 1 Radiant Pukei-Pukei Shell I × 1"
+        ],
+        [
+          "5",
+          "Upgrade",
+          "Hunter's Jade II × 1 Radiant Pukei-Pukei Scale II × 2 Radiant Pukei-Pukei Shell II × 2"
+        ],
+        [
+          "6",
+          "Upgrade",
+          "Hunter's Jade II × 1 Radiant Pukei-Pukei Scale II × 2 Radiant Pukei-Pukei Shell II × 2"
+        ]
+      ],
+      "skillLinks": [],
+      "ko": "융광종 블루밍 글레이브",
+      "radiant": true,
+      "guild": false,
+      "unlock": 4
+    },
+    {
+      "name": "Thunder Blade",
+      "slug": "thunder-blade",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/weapons/thunder-blade",
+      "rows": [
+        [
+          "5",
+          "Thunder Blade II",
+          "157",
+          "0%",
+          "Thunder 78",
+          "Green",
+          "—"
+        ],
+        [
+          "6",
+          "Thunder Blade II",
+          "210",
+          "0%",
+          "Thunder 105",
+          "Green",
+          "—"
+        ]
+      ],
+      "materials": [
+        [
+          "5",
+          "Craft",
+          "Hunter's Jade II × 1 Tobi-Kadachi Pelt II × 2 Tobi-Kadachi Membrane II × 2"
+        ],
+        [
+          "6",
+          "Upgrade",
+          "Hunter's Jade II × 1 Tobi-Kadachi Pelt II × 2 Tobi-Kadachi Membrane II × 2"
+        ]
+      ],
+      "skillLinks": [],
+      "ko": "선더 블레이드",
+      "radiant": false,
+      "guild": false,
+      "unlock": 5
+    },
+    {
+      "name": "Radiant Flammenzahn",
+      "slug": "radiant-flammenzahn",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/weapons/radiant-flammenzahn",
+      "rows": [
+        [
+          "5",
+          "Radiant Flammenzahn II",
+          "157",
+          "-4.3%",
+          "Fire 79",
+          "Green",
+          "—"
+        ],
+        [
+          "6",
+          "Radiant Flammenzahn II",
+          "211",
+          "-4.2%",
+          "Fire 105",
+          "Green",
+          "—"
+        ],
+        [
+          "7",
+          "Radiant Flammenzahn II",
+          "274",
+          "-4%",
+          "Fire 137",
+          "Green",
+          "—"
+        ]
+      ],
+      "materials": [
+        [
+          "5",
+          "Craft",
+          "Hunter's Jade II × 1 Radiant Anjanath Pelt II × 2 Radiant Anjanath Fang II × 2"
+        ],
+        [
+          "6",
+          "Upgrade",
+          "Hunter's Jade II × 1 Radiant Anjanath Pelt II × 2 Radiant Anjanath Fang II × 2"
+        ],
+        [
+          "7",
+          "Upgrade",
+          "Hunter's Jade III × 2 Radiant Anjanath Pelt II × 3 Radiant Anjanath Fang II × 3"
+        ]
+      ],
+      "skillLinks": [],
+      "ko": "융광종 플람멘찬",
+      "radiant": true,
+      "guild": false,
+      "unlock": 5
+    },
+    {
+      "name": "Radiant Carapace Buster",
+      "slug": "radiant-carapace-buster",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/weapons/radiant-carapace-buster",
+      "rows": [
+        [
+          "5",
+          "Radiant Carapace Buster II",
+          "209",
+          "-8.7%",
+          "—",
+          "Green",
+          "—"
+        ],
+        [
+          "6",
+          "Radiant Carapace Buster II",
+          "280",
+          "-8.4%",
+          "Paralyzed 140",
+          "Green",
+          "—"
+        ],
+        [
+          "7",
+          "Radiant Carapace Buster II",
+          "365",
+          "-8.1%",
+          "Paralyzed 183",
+          "Green",
+          "—"
+        ]
+      ],
+      "materials": [
+        [
+          "5",
+          "Craft",
+          "Hunter's Jade II × 1 Radiant Barroth Ridge II × 2 Radiant Barroth Scalp II × 2"
+        ],
+        [
+          "6",
+          "Upgrade",
+          "Hunter's Jade II × 1 Radiant Barroth Ridge II × 2 Radiant Barroth Scalp II × 2"
+        ],
+        [
+          "7",
+          "Upgrade",
+          "Hunter's Jade III × 2 Radiant Barroth Ridge II × 3 Radiant Barroth Scalp II × 3"
+        ]
+      ],
+      "skillLinks": [],
+      "ko": "융광종 카라페이스 버스터",
+      "radiant": true,
+      "guild": false,
+      "unlock": 6
+    },
+    {
+      "name": "Blacksteel Chopper",
+      "slug": "blacksteel-chopper",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/weapons/blacksteel-chopper",
+      "rows": [
+        [
+          "6",
+          "Blacksteel Chopper II",
+          "201",
+          "+3.6%",
+          "Dragon 100",
+          "Green",
+          "—"
+        ],
+        [
+          "7",
+          "Blacksteel Chopper II",
+          "261",
+          "+3.9%",
+          "Dragon 131",
+          "Green",
+          "—"
+        ]
+      ],
+      "materials": [
+        [
+          "6",
+          "Craft",
+          "Hunter's Jade II × 1 Machalite Ore × 2 Earth Crystal × 2"
+        ],
+        [
+          "7",
+          "Upgrade",
+          "Hunter's Jade III × 2 Machalite Ore × 3 Earth Crystal × 3"
+        ]
+      ],
+      "skillLinks": [],
+      "ko": "흑강 초퍼",
+      "radiant": false,
+      "guild": false,
+      "unlock": 6
+    },
+    {
+      "name": "Radiant Aqua Slasher",
+      "slug": "radiant-aqua-slasher",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/weapons/radiant-aqua-slasher",
+      "rows": [
+        [
+          "6",
+          "Radiant Aqua Slasher II",
+          "217",
+          "0%",
+          "Water 109",
+          "Green",
+          "—"
+        ],
+        [
+          "7",
+          "Radiant Aqua Slasher II",
+          "282",
+          "0%",
+          "Water 141",
+          "Green",
+          "—"
+        ]
+      ],
+      "materials": [
+        [
+          "6",
+          "Craft",
+          "Hunter's Jade II × 1 Radiant Jyuratodus Scale II × 2 Radiant Jyuratodus Shell II × 2"
+        ],
+        [
+          "7",
+          "Upgrade",
+          "Hunter's Jade III × 2 Radiant Jyuratodus Scale II × 3 Radiant Jyuratodus Shell II × 3"
+        ]
+      ],
+      "skillLinks": [],
+      "ko": "융광종 아쿠아 슬래셔",
+      "radiant": true,
+      "guild": false,
+      "unlock": 6
+    },
+    {
+      "name": "Flame Blade",
+      "slug": "flame-blade",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/weapons/flame-blade",
+      "rows": [
+        [
+          "6",
+          "Flame Blade II",
+          "201",
+          "+3.6%",
+          "Fire 100",
+          "Green",
+          "—"
+        ],
+        [
+          "7",
+          "Flame Blade II",
+          "261",
+          "+3.9%",
+          "Fire 131",
+          "Green",
+          "—"
+        ]
+      ],
+      "materials": [
+        [
+          "6",
+          "Craft",
+          "Hunter's Jade II × 1 Rathalos Scale II × 2 Rathalos Shell II × 2"
+        ],
+        [
+          "7",
+          "Upgrade",
+          "Hunter's Jade III × 2 Rathalos Scale II × 3 Rathalos Shell II × 3"
+        ]
+      ],
+      "skillLinks": [],
+      "ko": "플레임 블레이드",
+      "radiant": false,
+      "guild": false,
+      "unlock": 6
+    },
+    {
+      "name": "Radiant Malady's Kiss",
+      "slug": "radiant-maladys-kiss",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/weapons/radiant-maladys-kiss",
+      "rows": [
+        [
+          "7",
+          "Radiant Malady's Kiss III",
+          "352",
+          "+1.9%",
+          "Paralyzed 176",
+          "Green",
+          "—"
+        ]
+      ],
+      "materials": [
+        [
+          "7",
+          "Craft",
+          "Hunter's Jade III × 2 Radiant Great Girros Hide III × 3 Radiant Great Girros Fang III × 3"
+        ]
+      ],
+      "skillLinks": [],
+      "ko": "융광종 멀러디스 키스",
+      "radiant": true,
+      "guild": false,
+      "unlock": 7
+    },
+    {
+      "name": "Radiant Lightning Punisher",
+      "slug": "radiant-lightning-punisher",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/weapons/radiant-lightning-punisher",
+      "rows": [
+        [
+          "7",
+          "Radiant Lightning Punisher III",
+          "282",
+          "0%",
+          "Thunder 141",
+          "Green",
+          "—"
+        ]
+      ],
+      "materials": [
+        [
+          "7",
+          "Craft",
+          "Hunter's Jade III × 2 Radiant Tobi-Kadachi Pelt III × 3 Radiant Tobi-Kadachi Membrane III × 3"
+        ]
+      ],
+      "skillLinks": [],
+      "ko": "융광종 라이트닝 퍼니셔",
+      "radiant": true,
+      "guild": false,
+      "unlock": 7
+    }
+  ],
+  "skills": [
+    {
+      "name": "Health Boost",
+      "slug": "health-boost",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/skills/health-boost",
+      "description": "Increases the Adventurer's health.",
+      "ko": "체력 증가",
+      "summary": "최대 체력이 증가한다.",
+      "relevant": true,
+      "levels": [
+        [
+          "Lv 1",
+          "Health +10."
+        ],
+        [
+          "Lv 2",
+          "Health +20."
+        ],
+        [
+          "Lv 3",
+          "Health +30."
+        ]
+      ]
+    },
+    {
+      "name": "Recovery Booster",
+      "slug": "recovery-booster",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/skills/recovery-booster",
+      "description": "Increases the amount of recovery gained from using items or interactive objects that provide health recovery.",
+      "ko": "회복량 증가",
+      "summary": "아이템이나 환경 상호작용으로 받는 체력 회복량이 증가한다.",
+      "relevant": true,
+      "levels": [
+        [
+          "Lv 1",
+          "Increases Health recovery by 1.1x when healing."
+        ],
+        [
+          "Lv 2",
+          "Increases Health recovery by 1.2x when healing."
+        ],
+        [
+          "Lv 3",
+          "Increases Health recovery by 1.3x when healing."
+        ]
+      ]
+    },
+    {
+      "name": "Health Recovery",
+      "slug": "health-recovery",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/skills/health-recovery",
+      "description": "Speeds healing of recoverable damage (the gray portion of the health gauge).",
+      "ko": "회복 속도",
+      "summary": "체력 게이지의 회색 부분인 회복 가능한 피해가 더 빠르게 회복된다.",
+      "relevant": true,
+      "levels": [
+        [
+          "Lv 1",
+          "Increases the recovery speed of gray health by 2x."
+        ],
+        [
+          "Lv 2",
+          "Increases the recovery speed of gray health by 3x."
+        ],
+        [
+          "Lv 3",
+          "Increases the recovery speed of gray health by 4x."
+        ]
+      ]
+    },
+    {
+      "name": "Defense Up",
+      "slug": "defense-up",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/skills/defense-up",
+      "description": "Increases defense.",
+      "ko": "방어력 증가",
+      "summary": "방어력이 증가한다.",
+      "relevant": true,
+      "levels": [
+        [
+          "Lv 1",
+          "Defense +5"
+        ],
+        [
+          "Lv 2",
+          "Defense +10"
+        ],
+        [
+          "Lv 3",
+          "Defense +15"
+        ],
+        [
+          "Lv 4",
+          "Defense +20"
+        ],
+        [
+          "Lv 5",
+          "Defense +25"
+        ],
+        [
+          "Lv 6",
+          "Defense +30"
+        ],
+        [
+          "Lv 7",
+          "Defense +35"
+        ]
+      ]
+    },
+    {
+      "name": "Insight",
+      "slug": "insight",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/skills/insight",
+      "description": "Increases affinity.",
+      "ko": "회심률 증가",
+      "summary": "회심률이 증가한다.",
+      "relevant": true,
+      "levels": [
+        [
+          "Lv 1",
+          "Affinity +2%."
+        ],
+        [
+          "Lv 2",
+          "Affinity +4%."
+        ],
+        [
+          "Lv 3",
+          "Affinity +6%."
+        ],
+        [
+          "Lv 4",
+          "Affinity +8%."
+        ],
+        [
+          "Lv 5",
+          "Affinity +10%."
+        ],
+        [
+          "Lv 6",
+          "Affinity +13%."
+        ],
+        [
+          "Lv 7",
+          "Affinity +16%."
+        ]
+      ]
+    },
+    {
+      "name": "Guard Technique",
+      "slug": "guard-technique",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/skills/guard-technique",
+      "description": "Reduces stagger time when guarding and stamina cost of guarding.",
+      "ko": "가드 강화",
+      "summary": "가드 시 경직 시간과 스태미나 소모가 줄어든다.",
+      "relevant": true,
+      "levels": [
+        [
+          "Lv 1",
+          "Very slightly decreases the impact of attacks."
+        ],
+        [
+          "Lv 2",
+          "Slightly decreases the impact of attacks and reduces stamina depletion by 15%."
+        ],
+        [
+          "Lv 3",
+          "Decreases the impact of attacks and reduces stamina depletion by 15%."
+        ],
+        [
+          "Lv 4",
+          "Decreases the impact of attacks and reduces stamina depletion by 30%."
+        ],
+        [
+          "Lv 5",
+          "Greatly decreases the impact of attacks and reduces stamina depletion by 50%."
+        ]
+      ]
+    },
+    {
+      "name": "Flawless",
+      "slug": "flawless",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/skills/flawless",
+      "description": "Increases damage dealt when health is full.",
+      "ko": "체력 최대 시 피해 증가",
+      "summary": "체력이 최대일 때 주는 피해가 증가한다.",
+      "relevant": true,
+      "levels": [
+        [
+          "Lv 1",
+          "While active, damage +3%."
+        ],
+        [
+          "Lv 2",
+          "While active, damage +6%."
+        ],
+        [
+          "Lv 3",
+          "While active, damage +9%."
+        ]
+      ]
+    },
+    {
+      "name": "Fearless",
+      "slug": "fearless",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/skills/fearless",
+      "description": "Increases damage when you have recoverable damage (the gray portion of your health gauge).",
+      "ko": "회복 가능 피해 시 강화",
+      "summary": "체력 게이지에 회색 회복 가능 부분이 있을 때 피해가 증가한다.",
+      "relevant": true,
+      "levels": [
+        [
+          "Lv 1",
+          "While active, damage +3%."
+        ],
+        [
+          "Lv 2",
+          "While active, damage +6%."
+        ],
+        [
+          "Lv 3",
+          "While active, damage +10%."
+        ],
+        [
+          "Lv 4",
+          "While active, damage +14%."
+        ],
+        [
+          "Lv 5",
+          "While active, damage +19%."
+        ]
+      ]
+    },
+    {
+      "name": "Unleashed",
+      "slug": "unleashed",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/skills/unleashed",
+      "description": "Temporarily increases affinity when certain conditions are met.",
+      "ko": "조건부 회심 강화",
+      "summary": "특정 조건을 만족하면 일정 시간 회심률이 증가한다.",
+      "relevant": true,
+      "levels": [
+        [
+          "Lv 1",
+          "90s after a hunt begins, or after taking 100 total damage, increases affinity by 3% for 180s."
+        ],
+        [
+          "Lv 2",
+          "90s after a hunt begins, or after taking 100 total damage, increases affinity by 6% for 180s."
+        ],
+        [
+          "Lv 3",
+          "90s after a hunt begins, or after taking 100 total damage, increases affinity by 9% for 180s."
+        ],
+        [
+          "Lv 4",
+          "90s after a hunt begins, or after taking 100 total damage, increases affinity by 12% for 180s."
+        ],
+        [
+          "Lv 5",
+          "90s after a hunt begins, or after taking 100 total damage, increases affinity by 15% for 180s."
+        ]
+      ]
+    },
+    {
+      "name": "Adversity",
+      "slug": "adversity",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/skills/adversity",
+      "description": "Temporarily increases damage and defense after each faint, up to 2 times.",
+      "ko": "힘이 다한 후 강화",
+      "summary": "힘이 다할 때마다 피해와 방어력이 강화된다. 최대 2회.",
+      "relevant": true,
+      "levels": [
+        [
+          "Lv 1",
+          "Each faint increases damage by 1.1x and defense by +10."
+        ]
+      ]
+    },
+    {
+      "name": "Charge Up",
+      "slug": "charge-up",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/skills/charge-up",
+      "description": "Increases damage dealt as long as stamina is kept full for a set duration.",
+      "ko": "스태미나 최대 유지 강화",
+      "summary": "스태미나를 최대 상태로 일정 시간 유지하면 주는 피해가 증가한다. 모으기 시간 단축 스킬로 해석하면 안 된다.",
+      "relevant": true,
+      "levels": [
+        [
+          "Lv 1",
+          "Damage +4% when stamina gauge is full for 5s."
+        ],
+        [
+          "Lv 2",
+          "Damage +8% when stamina gauge is full for 5s."
+        ],
+        [
+          "Lv 3",
+          "Damage +12% when stamina gauge is full for 5s."
+        ],
+        [
+          "Lv 4",
+          "Damage +16% when stamina gauge is full for 5s."
+        ],
+        [
+          "Lv 5",
+          "Damage +20% when stamina gauge is full for 5s."
+        ],
+        [
+          "Lv 6",
+          "Damage +24% when stamina gauge is full for 5s."
+        ],
+        [
+          "Lv 7",
+          "Elemental attack +50. Damage +31% when stamina gauge is full for 5s."
+        ]
+      ]
+    },
+    {
+      "name": "Battle Spirit",
+      "slug": "battle-spirit",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/skills/battle-spirit",
+      "description": "Increases affinity when large monsters become enraged or are in Radiant Rage.",
+      "ko": "분노 시 회심 강화",
+      "summary": "대형 몬스터가 분노하거나 융광 분노 상태일 때 회심률이 증가한다.",
+      "relevant": true,
+      "levels": [
+        [
+          "Lv 1",
+          "While active, affinity +3%."
+        ],
+        [
+          "Lv 2",
+          "While active, affinity +5%."
+        ],
+        [
+          "Lv 3",
+          "While active, affinity +7%."
+        ],
+        [
+          "Lv 4",
+          "While active, affinity +11%."
+        ],
+        [
+          "Lv 5",
+          "While active, affinity +15%."
+        ]
+      ]
+    },
+    {
+      "name": "Weakspot Exploit",
+      "slug": "weakspot-exploit",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/skills/weakspot-exploit",
+      "description": "Increases affinity when attacking the monster's weak point.",
+      "ko": "약점 회심 강화",
+      "summary": "약점을 공격할 때 회심률이 증가한다.",
+      "relevant": true,
+      "levels": [
+        [
+          "Lv 1",
+          "When attacking weak points, affinity +4%."
+        ],
+        [
+          "Lv 2",
+          "When attacking weak points, affinity +8%."
+        ],
+        [
+          "Lv 3",
+          "When attacking weak points, affinity +14%."
+        ]
+      ]
+    },
+    {
+      "name": "Breaker",
+      "slug": "breaker",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/skills/breaker",
+      "description": "Makes it easier to break or sever parts of large monsters.",
+      "ko": "부위 파괴 강화",
+      "summary": "대형 몬스터의 부위를 파괴하거나 절단하기 쉬워진다.",
+      "relevant": true,
+      "levels": [
+        [
+          "Lv 1",
+          "Part damage 1.1x."
+        ],
+        [
+          "Lv 2",
+          "Part damage 1.2x."
+        ],
+        [
+          "Lv 3",
+          "Part damage 1.3x."
+        ]
+      ]
+    },
+    {
+      "name": "Offensive Defense",
+      "slug": "offensive-defense",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/skills/offensive-defense",
+      "description": "After a successful Perfect Guard, increases damage for a set duration.",
+      "ko": "저스트 가드 후 피해 증가",
+      "summary": "저스트 가드에 성공하면 일정 시간 주는 피해가 증가한다.",
+      "relevant": true,
+      "levels": [
+        [
+          "Lv 1",
+          "After activation, damage +4% for 30s."
+        ],
+        [
+          "Lv 2",
+          "After activation, damage +8% for 30s."
+        ],
+        [
+          "Lv 3",
+          "After activation, damage +12% for 30s."
+        ],
+        [
+          "Lv 4",
+          "After activation, damage +16% for 30s."
+        ],
+        [
+          "Lv 5",
+          "After activation, damage +20% for 30s."
+        ],
+        [
+          "Lv 6",
+          "After activation, damage +24% for 30s."
+        ],
+        [
+          "Lv 7",
+          "Elemental attack +50. After activation, damage +31% for 30s."
+        ]
+      ]
+    },
+    {
+      "name": "Flinching-Free",
+      "slug": "flinching-free",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/skills/flinching-free",
+      "description": "Reduces reactions to minor damage.",
+      "ko": "움찔 감소",
+      "summary": "작은 피해에 대한 경직 반응을 줄인다.",
+      "relevant": true,
+      "levels": [
+        [
+          "Lv 1",
+          "Prevents knockbacks from minor damage."
+        ],
+        [
+          "Lv 2",
+          "Prevents knockbacks from minor damage. Tripping is reduced to a knockback."
+        ],
+        [
+          "Lv 3",
+          "Prevents knockbacks and tripping from minor damage."
+        ]
+      ]
+    },
+    {
+      "name": "Blessing",
+      "slug": "blessing",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/skills/blessing",
+      "description": "Has a chance to reduce damage taken.",
+      "ko": "피해 경감",
+      "summary": "일정 확률로 받는 피해를 줄인다.",
+      "relevant": true,
+      "levels": [
+        [
+          "Lv 1",
+          "Taking damage has a 25% chance to reduce that damage by 15%."
+        ],
+        [
+          "Lv 2",
+          "Taking damage has a 25% chance to reduce that damage by 30%."
+        ],
+        [
+          "Lv 3",
+          "Taking damage has a 25% chance to reduce that damage by 50%."
+        ],
+        [
+          "Lv 4",
+          "Taking damage has a 25% chance to reduce that damage by 60%."
+        ],
+        [
+          "Lv 5",
+          "Taking damage has a 40% chance to reduce that damage by 60%."
+        ]
+      ]
+    },
+    {
+      "name": "Roar Resistance",
+      "slug": "roar-resistance",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/skills/roar-resistance",
+      "description": "Grants protection against large monsters' roars.",
+      "ko": "포효 저항",
+      "summary": "대형 몬스터의 포효 영향을 줄인다.",
+      "relevant": true,
+      "levels": [
+        [
+          "Lv 1",
+          "Reduces the effects of weak monster roars."
+        ],
+        [
+          "Lv 2",
+          "Nullifies weak monster roars and reduces the effects of strong monster roars."
+        ],
+        [
+          "Lv 3",
+          "Nullifies weak and strong monster roars."
+        ]
+      ]
+    },
+    {
+      "name": "Windproof",
+      "slug": "windproof",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/skills/windproof",
+      "description": "Grants protection against wind pressure.",
+      "ko": "풍압 저항",
+      "summary": "풍압의 영향을 줄인다.",
+      "relevant": true,
+      "levels": [
+        [
+          "Lv 1",
+          "Reduces the effects of minor wind pressure."
+        ],
+        [
+          "Lv 2",
+          "Negates minor wind pressure and reduces the effects of major wind pressure."
+        ],
+        [
+          "Lv 3",
+          "Negates minor and major wind pressure."
+        ]
+      ]
+    },
+    {
+      "name": "Poison Resistance",
+      "slug": "poison-resistance",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/skills/poison-resistance",
+      "description": "Reduces damage while poisoned.",
+      "ko": "독 저항",
+      "summary": "독 상태에서 받는 피해를 줄인다.",
+      "relevant": false,
+      "levels": [
+        [
+          "Lv 1",
+          "Shortens the duration of poison by 30%."
+        ],
+        [
+          "Lv 2",
+          "Shortens the duration of poison by 60%."
+        ],
+        [
+          "Lv 3",
+          "Prevents poison."
+        ]
+      ]
+    },
+    {
+      "name": "Paralysis Resistance",
+      "slug": "paralysis-resistance",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/skills/paralysis-resistance",
+      "description": "Shortens the duration of paralysis.",
+      "ko": "마비 저항",
+      "summary": "마비 지속 시간을 줄인다.",
+      "relevant": false,
+      "levels": [
+        [
+          "Lv 1",
+          "Shortens the duration of paralysis by 30%."
+        ],
+        [
+          "Lv 2",
+          "Shortens the duration of paralysis by 60%."
+        ],
+        [
+          "Lv 3",
+          "Prevents paralysis."
+        ]
+      ]
+    },
+    {
+      "name": "Sleep Resistance",
+      "slug": "sleep-resistance",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/skills/sleep-resistance",
+      "description": "Shortens the duration of sleep.",
+      "ko": "수면 저항",
+      "summary": "수면 지속 시간을 줄인다.",
+      "relevant": false,
+      "levels": [
+        [
+          "Lv 1",
+          "Shortens the duration of sleep by 30%."
+        ],
+        [
+          "Lv 2",
+          "Shortens the duration of sleep by 60%."
+        ],
+        [
+          "Lv 3",
+          "Prevents sleep."
+        ]
+      ]
+    },
+    {
+      "name": "Blast Resistance",
+      "slug": "blast-resistance",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/skills/blast-resistance",
+      "description": "Grants protection against blastblight.",
+      "ko": "폭파 저항",
+      "summary": "폭파 상태에 대한 저항을 얻는다.",
+      "relevant": false,
+      "levels": [
+        [
+          "Lv 1",
+          "Delays blastblight and reduces blast damage."
+        ],
+        [
+          "Lv 2",
+          "Greatly delays blastblight and greatly reduces blast damage."
+        ],
+        [
+          "Lv 3",
+          "Prevents blastblight."
+        ]
+      ]
+    },
+    {
+      "name": "Stun Resistance",
+      "slug": "stun-resistance",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/skills/stun-resistance",
+      "description": "Shortens stun duration.",
+      "ko": "기절 저항",
+      "summary": "기절 지속 시간을 줄인다.",
+      "relevant": false,
+      "levels": [
+        [
+          "Lv 1",
+          "Shortens the duration of stun by 60%."
+        ],
+        [
+          "Lv 2",
+          "Shortens the duration of stun by 90%."
+        ],
+        [
+          "Lv 3",
+          "Prevents stun."
+        ]
+      ]
+    },
+    {
+      "name": "Bleeding Resistance",
+      "slug": "bleeding-resistance",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/skills/bleeding-resistance",
+      "description": "Grants protection against bleeding. No armor or weapon in the data grants this skill.",
+      "ko": "열상 저항",
+      "summary": "열상의 영향을 줄인다. 원문 기준 부여 장비는 확인되지 않았다.",
+      "relevant": false,
+      "levels": [
+        [
+          "Lv 1",
+          "Reduces damage while bleeding."
+        ],
+        [
+          "Lv 2",
+          "Greatly reduces damage while bleeding."
+        ],
+        [
+          "Lv 3",
+          "Prevents bleeding."
+        ]
+      ]
+    },
+    {
+      "name": "Iron Skin",
+      "slug": "iron-skin",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/skills/iron-skin",
+      "description": "Grants protection against Defense Down.",
+      "ko": "방어력 감소 저항",
+      "summary": "방어력 감소 상태에 대한 저항을 얻는다.",
+      "relevant": false,
+      "levels": [
+        [
+          "Lv 1",
+          "Shortens the duration of Defense Down by 50%."
+        ],
+        [
+          "Lv 2",
+          "Shortens the duration of Defense Down by 75%."
+        ],
+        [
+          "Lv 3",
+          "Prevents Defense Down."
+        ]
+      ]
+    },
+    {
+      "name": "Fire Damage Up",
+      "slug": "fire-damage-up",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/skills/fire-damage-up",
+      "description": "Increases fire damage. The effect is enhanced against Radiant monsters.",
+      "ko": "불속성 피해 강화",
+      "summary": "불속성 피해가 증가하며, 융광종 몬스터 상대로 효과가 강화된다.",
+      "relevant": true,
+      "levels": [
+        [
+          "Lv 1",
+          "Fire damage +3%; against Radiant monsters, fire damage +8% instead."
+        ],
+        [
+          "Lv 2",
+          "Fire damage +6%; against Radiant monsters, fire damage +15% instead."
+        ],
+        [
+          "Lv 3",
+          "Fire damage +9%; against Radiant monsters, fire damage +23% instead."
+        ],
+        [
+          "Lv 4",
+          "Fire damage +12%; against Radiant monsters, fire damage +30% instead."
+        ],
+        [
+          "Lv 5",
+          "Fire damage +16%; against Radiant monsters, fire damage +40% instead."
+        ],
+        [
+          "Lv 6",
+          "Fire damage +20%; against Radiant monsters, fire damage +50% instead."
+        ],
+        [
+          "Lv 7",
+          "Fire attack +50; fire damage +28%; against Radiant monsters, fire damage +70% instead."
+        ]
+      ]
+    },
+    {
+      "name": "Water Damage Up",
+      "slug": "water-damage-up",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/skills/water-damage-up",
+      "description": "Increases water damage. The effect is enhanced against Radiant monsters.",
+      "ko": "물속성 피해 강화",
+      "summary": "물속성 피해가 증가하며, 융광종 몬스터 상대로 효과가 강화된다.",
+      "relevant": true,
+      "levels": [
+        [
+          "Lv 1",
+          "Water damage +3%; against Radiant monsters, water damage +8% instead."
+        ],
+        [
+          "Lv 2",
+          "Water damage +6%; against Radiant monsters, water damage +15% instead."
+        ],
+        [
+          "Lv 3",
+          "Water damage +9%; against Radiant monsters, water damage +23% instead."
+        ],
+        [
+          "Lv 4",
+          "Water damage +12%; against Radiant monsters, water damage +30% instead."
+        ],
+        [
+          "Lv 5",
+          "Water damage +16%; against Radiant monsters, water damage +40% instead."
+        ],
+        [
+          "Lv 6",
+          "Water damage +20%; against Radiant monsters, water damage +50% instead."
+        ],
+        [
+          "Lv 7",
+          "Water attack +50; water damage +28%; against Radiant monsters, water damage +70% instead."
+        ]
+      ]
+    },
+    {
+      "name": "Ice Damage Up",
+      "slug": "ice-damage-up",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/skills/ice-damage-up",
+      "description": "Increases ice damage. The effect is enhanced against Radiant monsters.",
+      "ko": "얼음속성 피해 강화",
+      "summary": "얼음속성 피해가 증가하며, 융광종 몬스터 상대로 효과가 강화된다.",
+      "relevant": true,
+      "levels": [
+        [
+          "Lv 1",
+          "Ice damage +3%; against Radiant monsters, ice damage +8% instead."
+        ],
+        [
+          "Lv 2",
+          "Ice damage +6%; against Radiant monsters, ice damage +15% instead."
+        ],
+        [
+          "Lv 3",
+          "Ice damage +9%; against Radiant monsters, ice damage +23% instead."
+        ],
+        [
+          "Lv 4",
+          "Ice damage +12%; against Radiant monsters, ice damage +30% instead."
+        ],
+        [
+          "Lv 5",
+          "Ice damage +16%; against Radiant monsters, ice damage +40% instead."
+        ],
+        [
+          "Lv 6",
+          "Ice damage +20%; against Radiant monsters, ice damage +50% instead."
+        ],
+        [
+          "Lv 7",
+          "Ice attack +50; ice damage +28%; against Radiant monsters, ice damage +70% instead."
+        ]
+      ]
+    },
+    {
+      "name": "Thunder Damage Up",
+      "slug": "thunder-damage-up",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/skills/thunder-damage-up",
+      "description": "Increases thunder damage. The effect is enhanced against Radiant monsters.",
+      "ko": "번개속성 피해 강화",
+      "summary": "번개속성 피해가 증가하며, 융광종 몬스터 상대로 효과가 강화된다.",
+      "relevant": true,
+      "levels": [
+        [
+          "Lv 1",
+          "Thunder damage +3%; against Radiant monsters, thunder damage +8% instead."
+        ],
+        [
+          "Lv 2",
+          "Thunder damage +6%; against Radiant monsters, thunder damage +15% instead."
+        ],
+        [
+          "Lv 3",
+          "Thunder damage +9%; against Radiant monsters, thunder damage +23% instead."
+        ],
+        [
+          "Lv 4",
+          "Thunder damage +12%; against Radiant monsters, thunder damage +30% instead."
+        ],
+        [
+          "Lv 5",
+          "Thunder damage +16%; against Radiant monsters, thunder damage +40% instead."
+        ],
+        [
+          "Lv 6",
+          "Thunder damage +20%; against Radiant monsters, thunder damage +50% instead."
+        ],
+        [
+          "Lv 7",
+          "Thunder attack +50, thunder damage +28%; +70% instead against Radiant monsters."
+        ]
+      ]
+    },
+    {
+      "name": "Dragon Damage Up",
+      "slug": "dragon-damage-up",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/skills/dragon-damage-up",
+      "description": "Increases dragon damage. The effect is enhanced against Radiant monsters.",
+      "ko": "용속성 피해 강화",
+      "summary": "용속성 피해가 증가하며, 융광종 몬스터 상대로 효과가 강화된다.",
+      "relevant": true,
+      "levels": [
+        [
+          "Lv 1",
+          "Dragon damage +3%; against Radiant monsters, dragon damage +8% instead."
+        ],
+        [
+          "Lv 2",
+          "Dragon damage +6%; against Radiant monsters, dragon damage +15% instead."
+        ],
+        [
+          "Lv 3",
+          "Dragon damage +9%; against Radiant monsters, dragon damage +23% instead."
+        ],
+        [
+          "Lv 4",
+          "Dragon damage +12%; against Radiant monsters, dragon damage +30% instead."
+        ],
+        [
+          "Lv 5",
+          "Dragon damage +16%; against Radiant monsters, dragon damage +40% instead."
+        ],
+        [
+          "Lv 6",
+          "Dragon damage +20%; against Radiant monsters, dragon damage +50% instead."
+        ],
+        [
+          "Lv 7",
+          "Dragon attack +50; dragon damage +28%; against Radiant monsters, dragon damage +70% instead."
+        ]
+      ]
+    },
+    {
+      "name": "Critical Element",
+      "slug": "critical-element",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/skills/critical-element",
+      "description": "Increases elemental damage (fire, water, thunder, ice, dragon) when landing critical hits.",
+      "ko": "회심 시 속성 강화",
+      "summary": "회심 적중 시 불·물·번개·얼음·용 속성 피해가 증가한다.",
+      "relevant": true,
+      "levels": [
+        [
+          "Lv 1",
+          "Increases elemental damage by 5% when landing critical hits."
+        ],
+        [
+          "Lv 2",
+          "Increases elemental damage by 10% when landing critical hits."
+        ],
+        [
+          "Lv 3",
+          "Increases elemental damage by 15% when landing critical hits."
+        ]
+      ]
+    },
+    {
+      "name": "Fire Resistance",
+      "slug": "fire-resistance",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/skills/fire-resistance",
+      "description": "Increases the Adventurer's fire resistance.",
+      "ko": "불 내성",
+      "summary": "불속성 내성이 증가한다.",
+      "relevant": false,
+      "levels": [
+        [
+          "Lv 1",
+          "Fire resistance +6."
+        ],
+        [
+          "Lv 2",
+          "Fire resistance +12."
+        ],
+        [
+          "Lv 3",
+          "Fire resistance +20."
+        ]
+      ]
+    },
+    {
+      "name": "Water Resistance",
+      "slug": "water-resistance",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/skills/water-resistance",
+      "description": "Increases the Adventurer's water resistance.",
+      "ko": "물 내성",
+      "summary": "물속성 내성이 증가한다.",
+      "relevant": false,
+      "levels": [
+        [
+          "Lv 1",
+          "Water resistance +6."
+        ],
+        [
+          "Lv 2",
+          "Water resistance +12."
+        ],
+        [
+          "Lv 3",
+          "Water resistance +20."
+        ]
+      ]
+    },
+    {
+      "name": "Ice Resistance",
+      "slug": "ice-resistance",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/skills/ice-resistance",
+      "description": "Increases the Adventurer's ice resistance.",
+      "ko": "얼음 내성",
+      "summary": "얼음속성 내성이 증가한다.",
+      "relevant": false,
+      "levels": [
+        [
+          "Lv 1",
+          "Ice resistance +6."
+        ],
+        [
+          "Lv 2",
+          "Ice resistance +12."
+        ],
+        [
+          "Lv 3",
+          "Ice resistance +20."
+        ]
+      ]
+    },
+    {
+      "name": "Thunder Resistance",
+      "slug": "thunder-resistance",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/skills/thunder-resistance",
+      "description": "Increases the Adventurer's thunder resistance.",
+      "ko": "번개 내성",
+      "summary": "번개속성 내성이 증가한다.",
+      "relevant": false,
+      "levels": [
+        [
+          "Lv 1",
+          "Thunder resistance +6."
+        ],
+        [
+          "Lv 2",
+          "Thunder resistance +12."
+        ],
+        [
+          "Lv 3",
+          "Thunder resistance +20."
+        ]
+      ]
+    },
+    {
+      "name": "Dragon Resistance",
+      "slug": "dragon-resistance",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/skills/dragon-resistance",
+      "description": "Increases the Adventurer's Dragon Resistance.",
+      "ko": "용 내성",
+      "summary": "용속성 내성이 증가한다.",
+      "relevant": false,
+      "levels": [
+        [
+          "Lv 1",
+          "Dragon resistance +6."
+        ],
+        [
+          "Lv 2",
+          "Dragon resistance +12."
+        ],
+        [
+          "Lv 3",
+          "Dragon resistance +20."
+        ]
+      ]
+    },
+    {
+      "name": "Instinct",
+      "slug": "instinct",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/skills/instinct",
+      "description": "Prevents attacks from being deflected. No armor or weapon in the data grants this skill.",
+      "ko": "튕김 방지",
+      "summary": "공격이 튕기는 것을 방지한다. 원문 기준 부여 장비는 확인되지 않았다.",
+      "relevant": false,
+      "levels": [
+        [
+          "Lv 1",
+          "Prevents attacks from being deflected."
+        ]
+      ]
+    },
+    {
+      "name": "Ballistics",
+      "slug": "ballistics",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/skills/ballistics",
+      "description": "Shortens the distance before ammo and arrows reach maximum power.",
+      "ko": "탄도 강화",
+      "summary": "탄과 화살이 최대 위력에 도달하는 데 필요한 거리를 줄인다.",
+      "relevant": false,
+      "levels": [
+        [
+          "Lv 1",
+          "Shortens the distance before ammo and arrows reach maximum power."
+        ]
+      ]
+    },
+    {
+      "name": "Bow Skill Boost",
+      "slug": "bow-skill-boost",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/skills/bow-skill-boost",
+      "description": "Increases the damage of the bow's Skill 1, Skill 2, and Skill 3.",
+      "ko": "활 스킬 강화",
+      "summary": "활의 스킬 1·2·3 피해가 증가한다.",
+      "relevant": false,
+      "levels": [
+        [
+          "Lv 1",
+          "Skill damage +4%."
+        ],
+        [
+          "Lv 2",
+          "Skill damage +8%."
+        ],
+        [
+          "Lv 3",
+          "Skill damage +13%."
+        ],
+        [
+          "Lv 4",
+          "Elemental attack +25. Skill damage +20%."
+        ]
+      ]
+    },
+    {
+      "name": "Quick-Bite",
+      "slug": "quick-bite",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/skills/quick-bite",
+      "description": "Increases the speed of meat-eating and consumption speed of items like potions and antidotes.",
+      "ko": "아이템 섭취 속도",
+      "summary": "고기, 회복약, 해독제 등의 섭취가 빨라진다.",
+      "relevant": true,
+      "levels": [
+        [
+          "Lv 1",
+          "Slightly increases the speed of meat-eating and consumption speed of items like potions and antidotes."
+        ],
+        [
+          "Lv 2",
+          "Increases the speed of meat-eating and consumption speed of items like potions and antidotes."
+        ],
+        [
+          "Lv 3",
+          "Greatly increases the speed of meat-eating and consumption speed of items like potions and antidotes."
+        ]
+      ]
+    },
+    {
+      "name": "Thrifty Meal",
+      "slug": "thrifty-meal",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/skills/thrifty-meal",
+      "description": "Grants a chance to use food or drink items without consuming them.",
+      "ko": "음식 절약",
+      "summary": "일정 확률로 음식·음료 아이템을 소모하지 않고 사용한다.",
+      "relevant": false,
+      "levels": [
+        [
+          "Lv 1",
+          "Activates 25% of the time."
+        ],
+        [
+          "Lv 2",
+          "Activates 50% of the time."
+        ],
+        [
+          "Lv 3",
+          "Activates 75% of the time."
+        ]
+      ]
+    },
+    {
+      "name": "Improviser",
+      "slug": "improviser",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/skills/improviser",
+      "description": "Recovers extra health from environmental interactables like Sporepuffs and similar items.",
+      "ko": "환경 회복 강화",
+      "summary": "환경 상호작용으로 추가 체력을 회복한다.",
+      "relevant": true,
+      "levels": [
+        [
+          "Lv 1",
+          "Interactables restore an additional 50 health."
+        ],
+        [
+          "Lv 2",
+          "Interactables restore an additional 80 health."
+        ],
+        [
+          "Lv 3",
+          "Interactables restore an additional 100 health."
+        ]
+      ]
+    },
+    {
+      "name": "Deterrence",
+      "slug": "deterrence",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/skills/deterrence",
+      "description": "Reduces the chance of small monsters attacking after being spotted. (No effect on Neopterons, etc.)",
+      "ko": "소형 몬스터 억제",
+      "summary": "발견한 소형 몬스터가 공격할 확률을 줄인다. 갑충종 등에는 적용되지 않는다.",
+      "relevant": false,
+      "levels": [
+        [
+          "Lv 1",
+          "Discourages monsters from engaging after being spotted."
+        ],
+        [
+          "Lv 2",
+          "Highly discourages monsters from engaging after being spotted."
+        ],
+        [
+          "Lv 3",
+          "Prevents monsters from engaging after being spotted."
+        ]
+      ]
+    },
+    {
+      "name": "Botanical Expert",
+      "slug": "botanical-expert",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/skills/botanical-expert",
+      "description": "Increases the quantity of herbs and other consumable items gathered.",
+      "ko": "식물 채집 강화",
+      "summary": "약초 등 소비 아이템의 채집 수량이 증가한다.",
+      "relevant": false,
+      "levels": [
+        [
+          "Lv 1",
+          "+1 consumable herb item per gather."
+        ],
+        [
+          "Lv 2",
+          "One extra consumable fruit or seed item per gather +1."
+        ],
+        [
+          "Lv 3",
+          "One extra consumable insect item per gather +1."
+        ]
+      ]
+    },
+    {
+      "name": "Geo Expert",
+      "slug": "geo-expert",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/skills/geo-expert",
+      "description": "Increases the number of times you can use a gathering point.",
+      "ko": "채집 횟수 증가",
+      "summary": "채집 포인트의 이용 횟수가 증가한다.",
+      "relevant": false,
+      "levels": [
+        [
+          "Lv 1",
+          "Allows you to gather 1 extra time from bonepiles."
+        ],
+        [
+          "Lv 2",
+          "Allows you to gather 1 extra time from special item gathering points."
+        ],
+        [
+          "Lv 3",
+          "Allows you to gather 1 extra time from mining outcrops."
+        ]
+      ]
+    },
+    {
+      "name": "Carve Master",
+      "slug": "carve-master",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/skills/carve-master",
+      "description": "Lets you carve 1 additional time. (No effect when joining mid-quest.)",
+      "ko": "갈무리 횟수 증가",
+      "summary": "갈무리를 1회 더 할 수 있다. 퀘스트 중간 합류에는 효과가 없다고 표기되어 있다.",
+      "relevant": false,
+      "levels": [
+        [
+          "Lv 1",
+          "Lets you carve 1 additional time. (No effect when joining mid-quest.)"
+        ]
+      ]
+    },
+    {
+      "name": "Specimen Expert",
+      "slug": "specimen-expert",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/skills/specimen-expert",
+      "description": "Decreases the chances of destroying the bodies of small insect monsters, allowing them to be carved.",
+      "ko": "곤충 사체 보존",
+      "summary": "작은 곤충의 사체가 파괴될 확률이 줄어 갈무리하기 쉬워진다.",
+      "relevant": false,
+      "levels": [
+        [
+          "Lv 1",
+          "Increases the chance of a corpse being left behind."
+        ],
+        [
+          "Lv 2",
+          "Increases the chance of a corpse being left behind."
+        ],
+        [
+          "Lv 3",
+          "Carves are guaranteed to remain."
+        ]
+      ]
+    },
+    {
+      "name": "Weakspot Follow-Up",
+      "slug": "weakspot-follow-up",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/skills/weakspot-follow-up",
+      "description": "Attacking a monster's broken part has a chance to deliver an extra hit.",
+      "ko": "파괴 부위 추가타",
+      "summary": "파괴된 부위를 공격하면 일정 확률로 추가 공격이 발생한다.",
+      "relevant": true,
+      "levels": [
+        [
+          "Lv 1",
+          "75% chance to activate, dealing additional damage equal to 4%."
+        ],
+        [
+          "Lv 2",
+          "75% chance to activate, dealing additional damage equal to 9%."
+        ],
+        [
+          "Lv 3",
+          "75% chance to activate, dealing additional damage equal to 14%."
+        ],
+        [
+          "Lv 4",
+          "75% chance to activate, dealing additional damage equal to 18%."
+        ],
+        [
+          "Lv 5",
+          "75% chance to activate, dealing additional damage equal to 25%."
+        ]
+      ]
+    },
+    {
+      "name": "Relentless Pursuit",
+      "slug": "relentless-pursuit",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/skills/relentless-pursuit",
+      "description": "After a monster is staggered or suppressed, increases damage for a set duration.",
+      "ko": "경직·제압 후 피해 증가",
+      "summary": "몬스터가 경직되거나 제압된 뒤 일정 시간 피해가 증가한다.",
+      "relevant": true,
+      "levels": [
+        [
+          "Lv 1",
+          "While active, damage +4% for 15s."
+        ],
+        [
+          "Lv 2",
+          "While active, damage +8% for 15s."
+        ],
+        [
+          "Lv 3",
+          "While active, damage +11% for 15s."
+        ]
+      ]
+    },
+    {
+      "name": "Counter Boost",
+      "slug": "counter-boost",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/skills/counter-boost",
+      "description": "After triggering Perfect Evade or Parry, increases damage for a set duration.",
+      "ko": "회피·패리 후 피해 증가",
+      "summary": "저스트 회피 또는 패리 성공 후 일정 시간 피해가 증가한다.",
+      "relevant": true,
+      "levels": [
+        [
+          "Lv 1",
+          "While active, damage +4% for 20s."
+        ],
+        [
+          "Lv 2",
+          "While active, damage +8% for 20s."
+        ],
+        [
+          "Lv 3",
+          "While active, damage +12% for 20s."
+        ],
+        [
+          "Lv 4",
+          "While active, damage +16% for 20s."
+        ],
+        [
+          "Lv 5",
+          "While active, damage +20% for 20s."
+        ],
+        [
+          "Lv 6",
+          "While active, damage +24% for 20s."
+        ],
+        [
+          "Lv 7",
+          "Elemental attack +50. Upon activation, damage +31% for 20s."
+        ]
+      ]
+    },
+    {
+      "name": "Radiant Sense",
+      "slug": "radiant-sense",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/skills/radiant-sense",
+      "description": "Increases adventurer damage against monsters in Radiant Rage.",
+      "ko": "융광 분노 대상 강화",
+      "summary": "융광 분노 상태인 몬스터에게 주는 피해가 증가한다.",
+      "relevant": true,
+      "levels": [
+        [
+          "Lv 1",
+          "While active, damage +4%."
+        ],
+        [
+          "Lv 2",
+          "While active, damage +8%."
+        ],
+        [
+          "Lv 3",
+          "While active, damage +13%."
+        ],
+        [
+          "Lv 4",
+          "While active, damage +18%."
+        ],
+        [
+          "Lv 5",
+          "While active, damage +25%."
+        ]
+      ]
+    },
+    {
+      "name": "Health Cycle",
+      "slug": "health-cycle",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/skills/health-cycle",
+      "description": "When hitting a large monster's broken part, recovers a certain amount of health based on the damage dealt.",
+      "ko": "파괴 부위 공격 시 회복",
+      "summary": "대형 몬스터의 파괴된 부위를 공격하면 가한 피해에 비례해 체력을 회복한다.",
+      "relevant": true,
+      "levels": [
+        [
+          "Lv 1",
+          "Recovers 2 health. Can only trigger once every 8s."
+        ],
+        [
+          "Lv 2",
+          "Recovers 3 health. Can only trigger once every 8s."
+        ],
+        [
+          "Lv 3",
+          "Recovers 4 health. Can only trigger once every 8s."
+        ]
+      ]
+    },
+    {
+      "name": "Combo Enhancement",
+      "slug": "combo-enhancement",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/skills/combo-enhancement",
+      "description": "Consecutively hitting a monster within a short time increases damage for a set duration. (Pierce or rupture damage cannot trigger this effect.)",
+      "ko": "연속 적중 강화",
+      "summary": "짧은 시간 안에 연속으로 적중시키면 일정 시간 피해가 증가한다. 원문상 Pierce·rupture 피해는 발동에서 제외된다.",
+      "relevant": true,
+      "levels": [
+        [
+          "Lv 1",
+          "Landing 5 hits within 3s increases damage by 4% for 12s."
+        ],
+        [
+          "Lv 2",
+          "Landing 5 hits within 3s increases damage by 8% for 12s."
+        ],
+        [
+          "Lv 3",
+          "Landing 5 hits within 3s increases damage by 12% for 12s."
+        ],
+        [
+          "Lv 4",
+          "Landing 5 hits within 3s increases damage by 16% for 12s."
+        ],
+        [
+          "Lv 5",
+          "Landing 5 hits within 3s increases damage by 20% for 12s."
+        ],
+        [
+          "Lv 6",
+          "Landing 5 hits within 3s increases damage by 24% for 12s."
+        ],
+        [
+          "Lv 7",
+          "Elemental attack +50. Landing 5 hits within 3s increases damage by 31% for 12s."
+        ]
+      ]
+    },
+    {
+      "name": "Buddy Boost",
+      "slug": "buddy-boost",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/skills/buddy-boost",
+      "description": "Increases buddy damage.",
+      "ko": "동료 피해 강화",
+      "summary": "동료가 주는 피해가 증가한다.",
+      "relevant": false,
+      "levels": [
+        [
+          "Lv 1",
+          "Multiplies buddy damage by 1.1x."
+        ]
+      ]
+    },
+    {
+      "name": "Bento Lover",
+      "slug": "bento-lover",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/skills/bento-lover",
+      "description": "After consuming BBQ or a portable meal in combat, increases damage for a set duration.",
+      "ko": "전투 중 식사 강화",
+      "summary": "전투 중 바비큐 또는 휴대 식사를 먹으면 일정 시간 피해가 증가한다.",
+      "relevant": true,
+      "levels": [
+        [
+          "Lv 1",
+          "While active, damage +4% for 30s."
+        ],
+        [
+          "Lv 2",
+          "While active, damage +8% for 30s."
+        ],
+        [
+          "Lv 3",
+          "While active, damage +12% for 30s."
+        ],
+        [
+          "Lv 4",
+          "While active, damage +16% for 30s."
+        ],
+        [
+          "Lv 5",
+          "While active, damage +20% for 30s."
+        ],
+        [
+          "Lv 6",
+          "While active, damage +24% for 30s."
+        ],
+        [
+          "Lv 7",
+          "Elemental attack +50. Upon activation, damage +31% for 30s."
+        ]
+      ]
+    },
+    {
+      "name": "Master Climber",
+      "slug": "master-climber",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/skills/master-climber",
+      "description": "Reduces stamina depletion when evading while clinging to walls or vines.",
+      "ko": "등반 회피 소모 감소",
+      "summary": "벽이나 덩굴에 매달린 상태에서 회피할 때 스태미나 소모가 줄어든다.",
+      "relevant": false,
+      "levels": [
+        [
+          "Lv 1",
+          "Reduces stamina depletion by 25%."
+        ]
+      ]
+    },
+    {
+      "name": "Airborne",
+      "slug": "airborne",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/skills/airborne",
+      "description": "Increases airborne attack damage.",
+      "ko": "공중 공격 강화",
+      "summary": "공중 공격의 피해가 증가한다.",
+      "relevant": true,
+      "levels": [
+        [
+          "Lv 1",
+          "Airborne attack damage +5%."
+        ],
+        [
+          "Lv 2",
+          "Airborne attack damage +9%."
+        ],
+        [
+          "Lv 3",
+          "Airborne attack damage +14%."
+        ],
+        [
+          "Lv 4",
+          "Airborne attack damage +19%."
+        ],
+        [
+          "Lv 5",
+          "Airborne attack damage +24%."
+        ],
+        [
+          "Lv 6",
+          "Airborne attack damage +29%."
+        ],
+        [
+          "Lv 7",
+          "Elemental attack +50. Airborne attack damage +37%."
+        ]
+      ]
+    },
+    {
+      "name": "Item Master",
+      "slug": "item-master",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/skills/item-master",
+      "description": "Extends the duration of some item effects.",
+      "ko": "아이템 효과 연장",
+      "summary": "일부 아이템 효과의 지속 시간이 늘어난다.",
+      "relevant": true,
+      "levels": [
+        [
+          "Lv 1",
+          "Increases effect duration by 1.10x."
+        ],
+        [
+          "Lv 2",
+          "Increases effect duration by 1.25x."
+        ],
+        [
+          "Lv 3",
+          "Increases effect duration by 1.50x."
+        ]
+      ]
+    },
+    {
+      "name": "Charge Enhancement",
+      "slug": "charge-enhancement",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/skills/charge-enhancement",
+      "description": "After a charged slashing or charged blunt attack hits a monster, increases damage for a set duration.",
+      "ko": "모으기 공격 후 강화",
+      "summary": "모아 베기 또는 모으기 타격 공격을 몬스터에게 맞히면 일정 시간 피해가 증가한다.",
+      "relevant": true,
+      "levels": [
+        [
+          "Lv 1",
+          "While active, damage +4% for 15s."
+        ],
+        [
+          "Lv 2",
+          "While active, damage +8% for 15s."
+        ],
+        [
+          "Lv 3",
+          "While active, damage +12% for 15s."
+        ],
+        [
+          "Lv 4",
+          "While active, damage +16% for 15s."
+        ],
+        [
+          "Lv 5",
+          "While active, damage +20% for 15s."
+        ],
+        [
+          "Lv 6",
+          "While active, damage +24% for 15s."
+        ],
+        [
+          "Lv 7",
+          "Elemental attack +50. Upon activation, damage +31% for 15s."
+        ]
+      ]
+    },
+    {
+      "name": "Hunting Instinct",
+      "slug": "hunting-instinct",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/skills/hunting-instinct",
+      "description": "Temporarily increases damage while using devices or endemic life.",
+      "ko": "장치·환경생물 사용 강화",
+      "summary": "장치 또는 환경생물을 사용할 때 일시적으로 피해가 증가한다.",
+      "relevant": true,
+      "levels": [
+        [
+          "Lv 1",
+          "While active, increases damage dealt by 4% for 120s."
+        ],
+        [
+          "Lv 2",
+          "While active, increases damage dealt by 8% for 120s."
+        ],
+        [
+          "Lv 3",
+          "While active, increases damage dealt by 12% for 120s."
+        ]
+      ]
+    },
+    {
+      "name": "Flash Draw",
+      "slug": "flash-draw",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/skills/flash-draw",
+      "description": "After a Draw attack, increases damage for a set duration.",
+      "ko": "발도 공격 후 강화",
+      "summary": "발도 공격 후 일정 시간 피해가 증가한다.",
+      "relevant": true,
+      "levels": [
+        [
+          "Lv 1",
+          "While active, damage +4% for 30s."
+        ],
+        [
+          "Lv 2",
+          "While active, damage +8% for 30s."
+        ],
+        [
+          "Lv 3",
+          "While active, damage +12% for 30s."
+        ],
+        [
+          "Lv 4",
+          "While active, damage +16% for 30s."
+        ],
+        [
+          "Lv 5",
+          "While active, damage +20% for 30s."
+        ],
+        [
+          "Lv 6",
+          "While active, damage +24% for 30s."
+        ],
+        [
+          "Lv 7",
+          "Elemental attack +50. Upon activation, damage +31% for 30s."
+        ]
+      ]
+    },
+    {
+      "name": "Spirit Bind Blade",
+      "slug": "spirit-bind-blade",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/skills/spirit-bind-blade",
+      "description": "Temporarily increases damage when Spirit Gauge level increases.",
+      "ko": "기인 게이지 상승 강화",
+      "summary": "기인 게이지 레벨이 오르면 일시적으로 피해가 증가한다.",
+      "relevant": false,
+      "levels": [
+        [
+          "Lv 1",
+          "While active, damage +3% for 30s."
+        ],
+        [
+          "Lv 2",
+          "While active, damage +7% for 30s."
+        ],
+        [
+          "Lv 3",
+          "While active, damage +11% for 30s."
+        ],
+        [
+          "Lv 4",
+          "Elemental attack +25. Upon activation, damage +16% for 30s."
+        ]
+      ]
+    },
+    {
+      "name": "Demonic Strength",
+      "slug": "demonic-strength",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/skills/demonic-strength",
+      "description": "Increases damage dealt while in Demon Mode.",
+      "ko": "귀인화 피해 강화",
+      "summary": "귀인화 상태에서 주는 피해가 증가한다.",
+      "relevant": false,
+      "levels": [
+        [
+          "Lv 1",
+          "While active, damage +4%."
+        ],
+        [
+          "Lv 2",
+          "While active, damage +8%."
+        ],
+        [
+          "Lv 3",
+          "While active, damage +13%."
+        ],
+        [
+          "Lv 4",
+          "Elemental attack +25. While active, damage +20%."
+        ]
+      ]
+    },
+    {
+      "name": "Piercing Strike",
+      "slug": "piercing-strike",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/skills/piercing-strike",
+      "description": "A single Pierce attack that lands at least 3 hits increases damage.",
+      "ko": "관통 공격 다단 적중 강화",
+      "summary": "관통 공격 한 번이 3회 이상 적중하면 피해가 증가한다.",
+      "relevant": false,
+      "levels": [
+        [
+          "Lv 1",
+          "While active, damage +5%."
+        ],
+        [
+          "Lv 2",
+          "While active, damage +9%."
+        ],
+        [
+          "Lv 3",
+          "While active, damage +14%."
+        ],
+        [
+          "Lv 4",
+          "While active, damage +19%."
+        ],
+        [
+          "Lv 5",
+          "While active, damage +24%."
+        ],
+        [
+          "Lv 6",
+          "While active, damage +29%."
+        ],
+        [
+          "Lv 7",
+          "Elemental attack +50. Upon activation, damage +37%."
+        ]
+      ]
+    },
+    {
+      "name": "Charged Power Shot",
+      "slug": "charged-power-shot",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/skills/charged-power-shot",
+      "description": "Increases damage dealt while maintaining a charge level with a ranged weapon.",
+      "ko": "원거리 모으기 유지 강화",
+      "summary": "원거리 무기로 모으기 단계를 유지하는 동안 주는 피해가 증가한다.",
+      "relevant": false,
+      "levels": [
+        [
+          "Lv 1",
+          "While active, damage +5%."
+        ],
+        [
+          "Lv 2",
+          "While active, damage +9%."
+        ],
+        [
+          "Lv 3",
+          "While active, damage +14%."
+        ],
+        [
+          "Lv 4",
+          "While active, damage +19%."
+        ],
+        [
+          "Lv 5",
+          "While active, damage +24%."
+        ],
+        [
+          "Lv 6",
+          "While active, damage +29%."
+        ],
+        [
+          "Lv 7",
+          "Elemental attack +50. Upon activation, damage +37%."
+        ]
+      ]
+    },
+    {
+      "name": "Immovable Stance",
+      "slug": "immovable-stance",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/skills/immovable-stance",
+      "description": "Triggering ferocity increases damage for a set duration.",
+      "ko": "강인함 발동 후 강화",
+      "summary": "원문상 ferocity 발동 시 일정 시간 피해가 증가한다. ferocity의 정확한 한국어 명칭과 발동 조건은 이 DB 설명만으로 확정하지 않았다.",
+      "relevant": true,
+      "levels": [
+        [
+          "Lv 1",
+          "After triggering ferocity, damage +4% for 30s."
+        ],
+        [
+          "Lv 2",
+          "After triggering ferocity, damage +8% for 30s."
+        ],
+        [
+          "Lv 3",
+          "After triggering ferocity, damage +12% for 30s."
+        ],
+        [
+          "Lv 4",
+          "After triggering ferocity, damage +16% for 30s."
+        ],
+        [
+          "Lv 5",
+          "After triggering ferocity, damage +20% for 30s."
+        ],
+        [
+          "Lv 6",
+          "After triggering ferocity, damage +24% for 30s."
+        ],
+        [
+          "Lv 7",
+          "Elemental attack +50. After triggering Ferocity, damage +31% for 30s."
+        ]
+      ]
+    },
+    {
+      "name": "Stamina Conversion",
+      "slug": "stamina-conversion",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/skills/stamina-conversion",
+      "description": "Using attack skills that cost stamina increases the damage of that attack.",
+      "ko": "스태미나 소모 공격 강화",
+      "summary": "스태미나를 소모하는 공격 스킬을 사용하면 해당 공격 피해가 증가한다.",
+      "relevant": true,
+      "levels": [
+        [
+          "Lv 1",
+          "When this skill activates, the triggering attack's damage +5%."
+        ],
+        [
+          "Lv 2",
+          "When this skill activates, the triggering attack's damage +9%."
+        ],
+        [
+          "Lv 3",
+          "When this skill activates, the triggering attack's damage +14%."
+        ],
+        [
+          "Lv 4",
+          "When this skill activates, the triggering attack's damage +19%."
+        ],
+        [
+          "Lv 5",
+          "When this skill activates, the triggering attack's damage +24%."
+        ],
+        [
+          "Lv 6",
+          "When this skill activates, the triggering attack's damage +29%."
+        ],
+        [
+          "Lv 7",
+          "Elemental attack +50. Upon activation, the triggering attack's damage +37%."
+        ]
+      ]
+    },
+    {
+      "name": "Capacity Boost",
+      "slug": "capacity-boost",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/skills/capacity-boost",
+      "description": "Reloading ammo increases damage for a set duration.",
+      "ko": "장전 후 강화",
+      "summary": "탄을 장전하면 일정 시간 피해가 증가한다.",
+      "relevant": false,
+      "levels": [
+        [
+          "Lv 1",
+          "After reloading, damage +4% for 30s."
+        ],
+        [
+          "Lv 2",
+          "After reloading, damage +8% for 30s."
+        ],
+        [
+          "Lv 3",
+          "After reloading, damage +12% for 30s."
+        ],
+        [
+          "Lv 4",
+          "After reloading, damage +16% for 30s."
+        ],
+        [
+          "Lv 5",
+          "After reloading, damage +20% for 30s."
+        ],
+        [
+          "Lv 6",
+          "After reloading, damage +24% for 30s."
+        ],
+        [
+          "Lv 7",
+          "Elemental attack +50. After reloading, damage +31% for 30s."
+        ]
+      ]
+    },
+    {
+      "name": "Wrecker",
+      "slug": "wrecker",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/skills/wrecker",
+      "description": "Staggering a monster or breaking a part with a great sword increases damage for a set duration.",
+      "ko": "대검 경직·부위 파괴 강화",
+      "summary": "대검으로 몬스터를 경직시키거나 부위를 파괴하면 일정 시간 피해가 증가한다.",
+      "relevant": true,
+      "levels": [
+        [
+          "Lv 1",
+          "While active, damage +3% for 60s."
+        ],
+        [
+          "Lv 2",
+          "While active, damage +7% for 60s."
+        ],
+        [
+          "Lv 3",
+          "While active, damage +11% for 60s."
+        ],
+        [
+          "Lv 4",
+          "While active, damage +16%, elemental attack +25 for 60s."
+        ]
+      ]
+    },
+    {
+      "name": "Pierce",
+      "slug": "pierce",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/skills/pierce",
+      "description": "Consecutively hitting the same monster part with a Lance increases damage for a set duration.",
+      "ko": "랜스 동일 부위 연속 강화",
+      "summary": "랜스로 같은 부위를 연속 공격하면 일정 시간 피해가 증가한다.",
+      "relevant": false,
+      "levels": [
+        [
+          "Lv 1",
+          "After hitting the same part 3 times within 8s, damage +3% for 30s."
+        ],
+        [
+          "Lv 2",
+          "After hitting the same part 3 times within 8s, damage +7% for 30s."
+        ],
+        [
+          "Lv 3",
+          "After hitting the same part 3 times within 8s, damage +11% for 30s."
+        ],
+        [
+          "Lv 4",
+          "Elemental attack +25. After hitting the same part 3 times within 8s, damage +16% for 30s."
+        ]
+      ]
+    },
+    {
+      "name": "Intimidation",
+      "slug": "intimidation",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/skills/intimidation",
+      "description": "Building up stun on a monster with a blunt weapon increases damage for a set duration.",
+      "ko": "타격 기절 축적 후 강화",
+      "summary": "타격 무기로 기절치를 쌓으면 일정 시간 피해가 증가한다.",
+      "relevant": false,
+      "levels": [
+        [
+          "Lv 1",
+          "While active, damage +3% for 15s."
+        ],
+        [
+          "Lv 2",
+          "While active, damage +7% for 15s."
+        ],
+        [
+          "Lv 3",
+          "While active, damage +11% for 15s."
+        ],
+        [
+          "Lv 4",
+          "Elemental attack +25. Upon activation, damage +16% for 15s."
+        ]
+      ]
+    },
+    {
+      "name": "Ammo Enhancement",
+      "slug": "ammo-enhancement",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/skills/ammo-enhancement",
+      "description": "Increases the damage of the bowgun's normal ammo, spread ammo, and pierce ammo.",
+      "ko": "보우건 탄 강화",
+      "summary": "보우건의 일반탄·산탄·관통탄 피해가 증가한다.",
+      "relevant": false,
+      "levels": [
+        [
+          "Lv 1",
+          "Damage +3% for Normal Ammo, Spread Ammo, and Pierce Ammo."
+        ],
+        [
+          "Lv 2",
+          "Damage +7% for Normal Ammo, Spread Ammo, and Pierce Ammo."
+        ],
+        [
+          "Lv 3",
+          "Damage +11% for Normal Ammo, Spread Ammo, and Pierce Ammo."
+        ],
+        [
+          "Lv 4",
+          "Elemental attack +25. Damage +16% for Normal Ammo, Spread Ammo, and Pierce Ammo."
+        ]
+      ]
+    },
+    {
+      "name": "Grace Under Pressure",
+      "slug": "grace-under-pressure",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/skills/grace-under-pressure",
+      "description": "Increases adventurer defense when Radiant monsters are in Radiant Rage.",
+      "ko": "융광 분노 시 방어 강화",
+      "summary": "융광 몬스터가 융광 분노 상태일 때 방어력이 증가한다.",
+      "relevant": true,
+      "levels": [
+        [
+          "Lv 1",
+          "While active, increases defense by 20."
+        ],
+        [
+          "Lv 2",
+          "While active, increases defense by 40."
+        ],
+        [
+          "Lv 3",
+          "While active, increases defense by 60."
+        ]
+      ]
+    },
+    {
+      "name": "Suppression Recovery",
+      "slug": "suppression-recovery",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/skills/suppression-recovery",
+      "description": "Dealing damage to a suppressed monster recovers health.",
+      "ko": "제압 대상 공격 시 회복",
+      "summary": "제압된 몬스터에게 피해를 주면 체력을 회복한다.",
+      "relevant": true,
+      "levels": [
+        [
+          "Lv 1",
+          "While active, recovers 5 health, with a minimum interval of 3s."
+        ],
+        [
+          "Lv 2",
+          "While active, recovers 10 health, with a minimum interval of 3s."
+        ],
+        [
+          "Lv 3",
+          "While active, recovers 15 health, with a minimum interval of 3s."
+        ]
+      ]
+    },
+    {
+      "name": "Morph Boost",
+      "slug": "morph-boost",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/skills/morph-boost",
+      "description": "Increases damage for a period of time when the weapon transforms.",
+      "ko": "변형 후 강화",
+      "summary": "무기 변형 후 일정 시간 피해가 증가한다.",
+      "relevant": false,
+      "levels": [
+        [
+          "Lv 1",
+          "Upon activation, damage +3% for 60s."
+        ],
+        [
+          "Lv 2",
+          "Upon activation, damage +7% for 60s."
+        ],
+        [
+          "Lv 3",
+          "Upon activation, damage +11% for 60s."
+        ],
+        [
+          "Lv 4",
+          "Upon activation, damage +16%, elemental attack +25 for 60s."
+        ]
+      ]
+    },
+    {
+      "name": "Guild Might - Weapon",
+      "slug": "guild-might-weapon",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/skills/guild-might-weapon",
+      "description": "Equipment issued by the Crimson Crest Adventurers. Its rarity scales up alongside your Adventurer Rank.",
+      "ko": "길드 지급 무기 성장",
+      "summary": "크림슨 크레스트 모험단 지급 장비. 모험가 랭크에 따라 레어도가 성장한다고 설명되어 있다.",
+      "relevant": true,
+      "levels": [
+        [
+          "Lv 1",
+          "When the corresponding Adventurer Rank is reached, this equipment is upgraded to Rarity 1."
+        ],
+        [
+          "Lv 2",
+          "When the corresponding Adventurer Rank is reached, this equipment is upgraded to Rarity 2."
+        ],
+        [
+          "Lv 3",
+          "When the corresponding Adventurer Rank is reached, this equipment is upgraded to Rarity 3."
+        ],
+        [
+          "Lv 4",
+          "When the corresponding Adventurer Rank is reached, this equipment is upgraded to Rarity 4."
+        ],
+        [
+          "Lv 5",
+          "When the corresponding Adventurer Rank is reached, this equipment is upgraded to Rarity 5."
+        ],
+        [
+          "Lv 6",
+          "When the corresponding Adventurer Rank is reached, this equipment is upgraded to Rarity 6."
+        ],
+        [
+          "Lv 7",
+          "When the corresponding Adventurer Rank is reached, this equipment is upgraded to Rarity 7."
+        ],
+        [
+          "Lv 8",
+          "When the corresponding Adventurer Rank is reached, this equipment is upgraded to Rarity 8."
+        ]
+      ]
+    },
+    {
+      "name": "Guild Might - Helm",
+      "slug": "guild-might-helm",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/skills/guild-might-helm",
+      "description": "",
+      "ko": "길드 지급 머리 성장",
+      "summary": "이 항목의 일반 효과 설명은 원문에 없다. 레벨별 원문 표기를 참고하세요.",
+      "relevant": false,
+      "levels": [
+        [
+          "Lv 1",
+          "When the corresponding Adventurer Rank is reached, this equipment is upgraded to Rarity 1."
+        ],
+        [
+          "Lv 2",
+          "When the corresponding Adventurer Rank is reached, this equipment is upgraded to Rarity 2."
+        ],
+        [
+          "Lv 3",
+          "When the corresponding Adventurer Rank is reached, this equipment is upgraded to Rarity 3."
+        ],
+        [
+          "Lv 4",
+          "When the corresponding Adventurer Rank is reached, this equipment is upgraded to Rarity 4."
+        ],
+        [
+          "Lv 5",
+          "When the corresponding Adventurer Rank is reached, this equipment is upgraded to Rarity 5."
+        ],
+        [
+          "Lv 6",
+          "When the corresponding Adventurer Rank is reached, this equipment is upgraded to Rarity 6."
+        ],
+        [
+          "Lv 7",
+          "When the corresponding Adventurer Rank is reached, this equipment is upgraded to Rarity 7."
+        ],
+        [
+          "Lv 8",
+          "When the corresponding Adventurer Rank is reached, this equipment is upgraded to Rarity 8."
+        ]
+      ]
+    },
+    {
+      "name": "Guild Might - Mail",
+      "slug": "guild-might-mail",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/skills/guild-might-mail",
+      "description": "",
+      "ko": "길드 지급 상의 성장",
+      "summary": "이 항목의 일반 효과 설명은 원문에 없다. 레벨별 원문 표기를 참고하세요.",
+      "relevant": false,
+      "levels": [
+        [
+          "Lv 1",
+          "When the corresponding Adventurer Rank is reached, this equipment is upgraded to Rarity 1."
+        ],
+        [
+          "Lv 2",
+          "When the corresponding Adventurer Rank is reached, this equipment is upgraded to Rarity 2."
+        ],
+        [
+          "Lv 3",
+          "When the corresponding Adventurer Rank is reached, this equipment is upgraded to Rarity 3."
+        ],
+        [
+          "Lv 4",
+          "When the corresponding Adventurer Rank is reached, this equipment is upgraded to Rarity 4."
+        ],
+        [
+          "Lv 5",
+          "When the corresponding Adventurer Rank is reached, this equipment is upgraded to Rarity 5."
+        ],
+        [
+          "Lv 6",
+          "When the corresponding Adventurer Rank is reached, this equipment is upgraded to Rarity 6."
+        ],
+        [
+          "Lv 7",
+          "When the corresponding Adventurer Rank is reached, this equipment is upgraded to Rarity 7."
+        ],
+        [
+          "Lv 8",
+          "When the corresponding Adventurer Rank is reached, this equipment is upgraded to Rarity 8."
+        ]
+      ]
+    },
+    {
+      "name": "Guild Might - Gauntlets",
+      "slug": "guild-might-gauntlets",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/skills/guild-might-gauntlets",
+      "description": "",
+      "ko": "길드 지급 팔 성장",
+      "summary": "이 항목의 일반 효과 설명은 원문에 없다. 레벨별 원문 표기를 참고하세요.",
+      "relevant": false,
+      "levels": [
+        [
+          "Lv 1",
+          "When the corresponding Adventurer Rank is reached, this equipment is upgraded to Rarity 1."
+        ],
+        [
+          "Lv 2",
+          "When the corresponding Adventurer Rank is reached, this equipment is upgraded to Rarity 2."
+        ],
+        [
+          "Lv 3",
+          "When the corresponding Adventurer Rank is reached, this equipment is upgraded to Rarity 3."
+        ],
+        [
+          "Lv 4",
+          "When the corresponding Adventurer Rank is reached, this equipment is upgraded to Rarity 4."
+        ],
+        [
+          "Lv 5",
+          "When the corresponding Adventurer Rank is reached, this equipment is upgraded to Rarity 5."
+        ],
+        [
+          "Lv 6",
+          "When the corresponding Adventurer Rank is reached, this equipment is upgraded to Rarity 6."
+        ],
+        [
+          "Lv 7",
+          "When the corresponding Adventurer Rank is reached, this equipment is upgraded to Rarity 7."
+        ],
+        [
+          "Lv 8",
+          "When the corresponding Adventurer Rank is reached, this equipment is upgraded to Rarity 8."
+        ]
+      ]
+    },
+    {
+      "name": "Guild Might - Coil",
+      "slug": "guild-might-coil",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/skills/guild-might-coil",
+      "description": "",
+      "ko": "길드 지급 허리 성장",
+      "summary": "이 항목의 일반 효과 설명은 원문에 없다. 레벨별 원문 표기를 참고하세요.",
+      "relevant": false,
+      "levels": [
+        [
+          "Lv 1",
+          "When the corresponding Adventurer Rank is reached, this equipment is upgraded to Rarity 1."
+        ],
+        [
+          "Lv 2",
+          "When the corresponding Adventurer Rank is reached, this equipment is upgraded to Rarity 2."
+        ],
+        [
+          "Lv 3",
+          "When the corresponding Adventurer Rank is reached, this equipment is upgraded to Rarity 3."
+        ],
+        [
+          "Lv 4",
+          "When the corresponding Adventurer Rank is reached, this equipment is upgraded to Rarity 4."
+        ],
+        [
+          "Lv 5",
+          "When the corresponding Adventurer Rank is reached, this equipment is upgraded to Rarity 5."
+        ],
+        [
+          "Lv 6",
+          "When the corresponding Adventurer Rank is reached, this equipment is upgraded to Rarity 6."
+        ],
+        [
+          "Lv 7",
+          "When the corresponding Adventurer Rank is reached, this equipment is upgraded to Rarity 7."
+        ],
+        [
+          "Lv 8",
+          "When the corresponding Adventurer Rank is reached, this equipment is upgraded to Rarity 8."
+        ]
+      ]
+    },
+    {
+      "name": "Guild Might - Greaves",
+      "slug": "guild-might-greaves",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/skills/guild-might-greaves",
+      "description": "",
+      "ko": "길드 지급 다리 성장",
+      "summary": "이 항목의 일반 효과 설명은 원문에 없다. 레벨별 원문 표기를 참고하세요.",
+      "relevant": false,
+      "levels": [
+        [
+          "Lv 1",
+          "When the corresponding Adventurer Rank is reached, this equipment is upgraded to Rarity 1."
+        ],
+        [
+          "Lv 2",
+          "When the corresponding Adventurer Rank is reached, this equipment is upgraded to Rarity 2."
+        ],
+        [
+          "Lv 3",
+          "When the corresponding Adventurer Rank is reached, this equipment is upgraded to Rarity 3."
+        ],
+        [
+          "Lv 4",
+          "When the corresponding Adventurer Rank is reached, this equipment is upgraded to Rarity 4."
+        ],
+        [
+          "Lv 5",
+          "When the corresponding Adventurer Rank is reached, this equipment is upgraded to Rarity 5."
+        ],
+        [
+          "Lv 6",
+          "When the corresponding Adventurer Rank is reached, this equipment is upgraded to Rarity 6."
+        ],
+        [
+          "Lv 7",
+          "When the corresponding Adventurer Rank is reached, this equipment is upgraded to Rarity 7."
+        ],
+        [
+          "Lv 8",
+          "When the corresponding Adventurer Rank is reached, this equipment is upgraded to Rarity 8."
+        ]
+      ]
+    }
+  ],
+  "sets": [
+    [
+      "Guild's Comeback",
+      "2 pieces",
+      "Adversity +1 Each time health is depleted, damage dealt and defense are multiplied by 1.1x and defense +10 for the rest of the hunt (up to 2 times)."
+    ],
+    [
+      "Great Jagras Resistance",
+      "2 pieces",
+      "Stun Resistance +1 Shortens the duration of stun by 60%."
+    ],
+    [
+      "Kulu-Ya-Ku Flash Attack",
+      "2 pieces",
+      "Instinct +1 Prevents attacks from being deflected."
+    ],
+    [
+      "Pukei-Pukei Tailwhip",
+      "2 pieces",
+      "Poison Resistance +1 Shortens the duration of poison by 30%."
+    ],
+    [
+      "Compound Fiber",
+      "2 pieces",
+      "Fire Resistance +1 Fire resistance +6."
+    ],
+    [
+      "Coldsteel Craft",
+      "3 pieces",
+      "Ice Damage Up +1 Ice damage +3%; +8% instead against Radiant monsters."
+    ],
+    [
+      "Great Girros Ambush",
+      "3 pieces",
+      "Thunder Damage Up +1 Thunder damage +3%; +8% instead against Radiant monsters."
+    ],
+    [
+      "Jyuratodus Aquaguard",
+      "3 pieces",
+      "Water Damage Up +1 Water damage +3%; +8% instead against Radiant monsters."
+    ],
+    [
+      "Barroth Mudguard",
+      "2 pieces",
+      "Muck Resistance +1 Reduces limits on movement speed and evasion."
+    ],
+    [
+      "Sepulcros Divinity",
+      "3 pieces",
+      "Dragon Damage Up +1 Dragon damage +3%; +8% instead against Radiant monsters."
+    ],
+    [
+      "Wilds Mastery",
+      "2 pieces",
+      "Specimen Expert +1 Increases the chance of retaining carves when slaying Insect-type Small Monsters with attacks."
+    ],
+    [
+      "Insulation of the Summit",
+      "2 pieces",
+      "Paralysis Resistance +1 Shortens the duration of paralysis by 30%."
+    ],
+    [
+      "Anjanath Ember",
+      "3 pieces",
+      "Fire Damage Up +1 Fire damage +3%; +8% instead against Radiant monsters."
+    ],
+    [
+      "Rathian's Instinct",
+      "3 pieces",
+      "Radiant Sense +1 Increases adventurer damage by 4% against monsters in Radiant Rage."
+    ],
+    [
+      "Alloy Barrier",
+      "2 pieces",
+      "Windproof +1 Reduces the effects of minor wind pressure."
+    ],
+    [
+      "Great Jagras's Roll",
+      "2 pieces",
+      "Insight +1 Affinity +2%."
+    ],
+    [
+      "Pukei-Pukei Territory",
+      "2 pieces",
+      "Flawless +1 Increases damage dealt by 3% when health is full."
+    ],
+    [
+      "Hornetaur Might",
+      "2 pieces",
+      "Dragon Resistance +1 Dragon resistance +6."
+    ],
+    [
+      "Silence of the Veins",
+      "2 pieces",
+      "Roar Resistance +1 Reduces the effects of weak monster roars."
+    ],
+    [
+      "Monocerus Divinity",
+      "2 pieces",
+      "Geo Expert +1 Allows you to gather 1 extra time from bonepiles."
+    ],
+    [
+      "Butterfly Bond",
+      "2 pieces",
+      "Sleep Resistance +1 Shortens the duration of sleep by 30%."
+    ],
+    [
+      "Tobi-Kadachi Thunderplate",
+      "2 pieces",
+      "Thunder Resistance +1 Thunder resistance +6."
+    ],
+    [
+      "Anjanath's Wrath",
+      "2 pieces",
+      "Breaker +1 Makes it easier to break large monster parts, with buildup damage to parts multiplied by 1.1x."
+    ],
+    [
+      "Kulu-Ya-Ku's Skill",
+      "2 pieces",
+      "Insight +1 Affinity +2%."
+    ],
+    [
+      "Barroth's Resolve",
+      "2 pieces",
+      "Guard Technique +1 Reduces stagger while guarding, and slightly reduces the power of the attack blocked."
+    ],
+    [
+      "Ingot Blast Shield",
+      "2 pieces",
+      "Blast Resistance +1 Delays blastblight and reduces blast damage."
+    ],
+    [
+      "Jyuratodus Flowmend",
+      "2 pieces",
+      "Water Resistance +1 Water resistance +6."
+    ],
+    [
+      "Rathian Vigor",
+      "2 pieces",
+      "Health Boost +1 Health +10."
+    ],
+    [
+      "Rathalos's Weakness",
+      "3 pieces",
+      "Weakspot Exploit +1 Attacks on the monster's weak point have 4% increased affinity."
+    ],
+    [
+      "Great Girros's Command",
+      "2 pieces",
+      "Buddy Boost +1 Multiplies buddy damage by 1.1x."
+    ],
+    [
+      "Odogaron's Tenacity",
+      "2 pieces",
+      "Bleeding Resistance +1 Reduces damage while bleeding."
+    ]
+  ]
+}

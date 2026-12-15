@@ -1,0 +1,25 @@
+{
+  "checkedAt": "2026-11-02",
+  "previousCheckedAt": "2026-10-30",
+  "sources": [
+    "https://gamewith.ai/monster-hunter-outlanders/en/armor",
+    "https://gamewith.ai/monster-hunter-outlanders/en/weapons/type/great-sword",
+    "https://gamewith.ai/monster-hunter-outlanders/ko/skills"
+  ],
+  "counts": {
+    "weapons": 25,
+    "armor": 149,
+    "skills": 82,
+    "armorSets": 31
+  },
+  "changed": {
+    "weapons": [],
+    "armor": [],
+    "skills": [
+      "bleeding-resistance",
+      "instinct"
+    ],
+    "armorSets": []
+  },
+  "note": "변경 목록은 단계표·소재표·효과표·일반 설명을 비교한 결과입니다. 수록 개수와 확인일만 바뀐 경우는 성능 변경으로 계산하지 않습니다."
+}
