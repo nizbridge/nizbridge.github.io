@@ -238,4 +238,89 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 @media(max-width:650px){.sidebar-header .brand{padding-right:0}.sidebar-collapsed .sidebar>.sidebar-header{padding-top:12px}}
 .sidebar-toggle{display:flex;align-items:center;justify-content:center;padding:0}
 .sidebar-toggle svg{display:block;flex:none}
-.monster-turn{display:block;width:100%;min-height:40px;margin-top:8px;border:1px solid #cbb79b;border-radius:5px;background:#f4ecdf;color:#64452d;font-weight:700}.monster-turn.active{background:#80503b;color:#fff;border-color:#80503b}.monster-turn:disabled{opacity:.45}
+.monster-boss{border-top-color:#983e37;background:#fff5f1}.monster-boss .monster-number{border-color:#9b5143;color:#8a3f34}.scenario-settings{flex-wrap:wrap}
+.condition.immune:not(.active){opacity:.42;cursor:not-allowed;background:#e9e5df;color:#746b61;border-color:#d9d2c9}.condition.immune.active{outline:2px dashed #9c5948;outline-offset:1px}.monster-immunities{margin:8px 0 0;color:#865744;font-size:11px;line-height:1.5}
+.scenario-picker{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}.scenario-picker label{font-size:13px;font-weight:700;color:#5f4938}.scenario-picker select{min-height:40px;min-width:140px;padding:7px;border:1px solid #d8ccbd;border-radius:5px;background:#fffdf9;color:#392d26}.scenario-picker button{min-height:40px}.scenario-picker span{font-size:12px;color:#806b58}
+
+/* Keep scenario controls compact and together when space allows. */
+.monsters-heading{align-items:center;flex-wrap:wrap;gap:8px 16px}
+.monsters-heading h2{display:flex;align-items:center;gap:8px;white-space:nowrap;margin:0}
+.monster-heading-actions{display:flex;flex-direction:row;align-items:center;justify-content:flex-end;flex:1;flex-wrap:wrap;gap:8px}
+.scenario-settings,.scenario-picker{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;margin:0;padding:0;border:0;background:transparent}
+.scenario-settings label,.scenario-picker label{white-space:nowrap}
+.scenario-settings select,.scenario-picker select,.scenario-picker button{min-height:40px}
+.scenario-picker select{min-width:120px}
+.monster-number-select{display:block;flex:none;appearance:none;text-align:center;text-align-last:center;padding:0;cursor:pointer;font:inherit;font-weight:800}
+@media(max-width:850px){.monster-heading-actions{justify-content:flex-start}.scenario-settings,.scenario-picker{flex-wrap:wrap}}
+
+/* Separate the monster entry controls from the cards below. */
+.monster-form{margin-bottom:14px}
+
+#level-up-dialog{width:min(520px,94vw);max-height:90vh;overflow:auto;padding:24px;background:#fffdf9;color:#49372c}#level-up-dialog li{margin:8px 0;line-height:1.5}
+
+/* Keep condition names on one line, including on narrower monster cards. */
+.monster-card{container-type:inline-size}
+.condition{white-space:nowrap}
+@container (max-width: 340px){
+  .monster-conditions{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
+.overview-level{flex:none;display:inline-flex;align-items:center;padding:4px 9px;border:1px solid #d9b980;border-radius:5px;background:#dfc18d;color:#38291f;font-size:13px;font-weight:800;line-height:1.2;white-space:nowrap}
+@media(max-width:650px){.overview-level{padding:3px 6px;font-size:12px}}
+
+/* Critical health and exhaustion. */
+.overview-card{position:relative}
+.overview-card.character-critical .overview-stat:first-child{background:#f9cfc6;border-color:#bd3025;box-shadow:0 0 0 2px #e99480,0 0 14px #b5261e66;animation:critical-glow 1.5s ease-in-out infinite alternate}
+.overview-card.character-critical .overview-stat:first-child .overview-stat-value{color:#93190f}
+.exhausted-overlay{position:absolute;inset:0;z-index:5;display:grid;place-items:center;background:rgba(24,20,19,.82);color:#fff7f0}
+.exhausted-overlay strong{font-size:clamp(28px,4vw,42px);letter-spacing:.15em;text-shadow:0 2px 10px #000}
+.exhausted-cancel{position:absolute;top:10px;right:10px;display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid #e5ccc0;border-radius:5px;background:#493a34;color:#fff;font-size:29px;line-height:1;cursor:pointer}
+@keyframes critical-glow{from{box-shadow:0 0 0 1px #d9725c,0 0 5px #a8201644}to{box-shadow:0 0 0 3px #f0aa93,0 0 18px #b5261e99}}
+@media(prefers-reduced-motion:reduce){.overview-card.character-critical .overview-stat:first-child{animation:none}}
+.overview-stat-controls button,.stat-controls button,.monster-health button{touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+
+.item-shop-actions{display:flex;gap:8px;margin:8px 0 12px}
+.item-shop-actions button{min-height:44px}
+#item-shop-dialog{width:min(620px,94vw);max-height:90vh;padding:22px;background:#fffdf9;color:#49372c}
+.item-shop-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.item-shop-header h2{margin:0;font-size:21px}
+.item-shop-header p{margin:6px 0 14px;color:#806b58;font-size:13px}
+.item-shop-search-label{display:block;margin-bottom:5px;color:#705b48;font-size:12px;font-weight:700}
+#item-shop-search{width:100%;min-height:44px;padding:9px 12px;border:1px solid #d8ccbd;border-radius:5px;background:#fffdf9;color:#392d26}
+.item-shop-list{display:grid;gap:7px;max-height:50vh;overflow:auto;margin-top:12px}
+.item-shop-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid #e8ddd0;border-radius:6px;background:#f8f3ec}
+.item-shop-item{display:grid;gap:4px;min-width:0;font-size:14px}
+.item-shop-item span{font-size:12px;color:#806b58}
+.item-shop-row button{flex:none;min-width:78px;min-height:44px;padding:8px 10px}
+.item-shop-row button:disabled{opacity:.5;cursor:not-allowed}
+.item-shop-empty{padding:16px;text-align:center;color:#817368;font-size:13px}
+.item-shop-list{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+.item-shop-row{min-width:0;height:100%}
+.item-shop-item strong{overflow-wrap:anywhere}
+.item-shop-empty{grid-column:1/-1}
+.item-shop-actions{flex-wrap:wrap}
+@media(max-width:480px){.item-shop-row{padding:8px;gap:5px}.item-shop-item{font-size:12px}.item-shop-row button{min-width:58px;padding:6px;font-size:12px}}
+
+#selected-items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#selected-items .list-item{min-width:0;margin:0}
+#selected-items .list-item span{min-width:0;overflow-wrap:anywhere}
+#selected-items .item-empty{grid-column:1/-1}
+
+#item-shop-gold{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#item-shop-gold strong{display:inline-block;padding:5px 10px;border:1px solid #d2b57e;border-radius:5px;background:#f6e7c5;color:#694517;font-size:17px;line-height:1.2}
+.item-shop-item .item-shop-price{color:#8e4e1c;font-size:16px;font-weight:800;line-height:1.2}
+#item-shop-gold[hidden]{display:none}
+.item-slot-icon{display:inline-flex;flex:none;align-items:center;justify-content:center;width:24px;height:24px;border-radius:5px;background:#efe4d4;font-size:15px;line-height:1;vertical-align:middle}
+.item-shop-item .item-slot-icon{margin-right:5px;font-size:15px}
+#selected-items .list-item{gap:6px}
+.inventory-chip .item-slot-icon{width:21px;height:21px;font-size:13px}
+
+.item-shop-row.item-owned{opacity:.48}
+.item-shop-row.item-owned button:disabled{opacity:1}
+
+.item-number-badge{display:inline-flex;flex:none;align-items:center;justify-content:center;padding:3px 6px;border:1px solid #dec9aa;border-radius:4px;background:#f0e4d1;color:#815e33;font-size:11px;font-weight:800;line-height:1.2;white-space:nowrap}
+.item-shop-name{display:flex;align-items:baseline;gap:6px;min-width:0}
+.inventory-chip .item-number-badge{margin:0}
+#selected-items .list-item{display:grid;grid-template-columns:24px auto minmax(0,1fr) auto;justify-content:stretch;align-items:center;gap:8px}
+#selected-items .list-item .item-number-badge{justify-self:start}
+#selected-items .list-item button{justify-self:end}
