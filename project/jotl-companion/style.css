@@ -239,7 +239,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .sidebar-toggle{display:flex;align-items:center;justify-content:center;padding:0}
 .sidebar-toggle svg{display:block;flex:none}
 .monster-boss{border-top-color:#983e37;background:#fff5f1}.monster-boss .monster-number{border-color:#9b5143;color:#8a3f34}.scenario-settings{flex-wrap:wrap}
-.condition.immune:not(.active){opacity:.42;cursor:not-allowed;background:#e9e5df;color:#746b61;border-color:#d9d2c9}.condition.immune.active{outline:2px dashed #9c5948;outline-offset:1px}.monster-immunities{margin:8px 0 0;color:#865744;font-size:11px;line-height:1.5}
+.condition.immune:not(.active){opacity:.42;cursor:not-allowed;background:#e9e5df;color:#746b61;border-color:#d9d2c9}.condition.immune.active{outline:2px dashed #9c5948;outline-offset:1px}
 .scenario-picker{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}.scenario-picker label{font-size:13px;font-weight:700;color:#5f4938}.scenario-picker select{min-height:40px;min-width:140px;padding:7px;border:1px solid #d8ccbd;border-radius:5px;background:#fffdf9;color:#392d26}.scenario-picker button{min-height:40px}.scenario-picker span{font-size:12px;color:#806b58}
 
 /* Keep scenario controls compact and together when space allows. */
@@ -324,3 +324,168 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 #selected-items .list-item{display:grid;grid-template-columns:24px auto minmax(0,1fr) auto;justify-content:stretch;align-items:center;gap:8px}
 #selected-items .list-item .item-number-badge{justify-self:start}
 #selected-items .list-item button{justify-self:end}
+.scenario-picker-label{font-size:13px;font-weight:700;color:#5f4938}
+#scenario-dialog{width:min(700px,94vw);max-height:90vh;padding:22px;background:#fffdf9;color:#49372c}
+.scenario-dialog-header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.scenario-dialog-header h2{margin:0;font-size:21px}
+.scenario-dialog-help{font-size:13px;color:#806b58;line-height:1.5}
+.scenario-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-height:60vh;overflow:auto}
+.scenario-option{display:flex;align-items:center;gap:4px;padding:6px;border:1px solid #dfd1bf;border-radius:6px;background:#f8f3ec}
+.scenario-option.completed{background:#e8e5e0;color:#777;opacity:.65}
+.scenario-option-select{flex:1;min-width:0;min-height:44px;padding:6px;border:0;border-radius:4px;background:transparent;text-align:left;color:#49372c;font-weight:700;white-space:nowrap}
+.scenario-option-select:disabled{cursor:default;color:#777}
+.scenario-completion{display:flex;align-items:center;gap:4px;margin:0;padding:4px;font-size:12px;white-space:nowrap;cursor:pointer}
+.scenario-completion input{width:18px;height:18px;margin:0;accent-color:#79533b}
+#scenario-start:disabled{opacity:.5;cursor:not-allowed}
+@media(max-width:600px){.scenario-options{grid-template-columns:repeat(2,minmax(0,1fr))}.scenario-option{padding:4px}.scenario-option-select{font-size:12px}}
+
+#monster-level{appearance:none;-webkit-appearance:none;padding-right:34px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%235b4636' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+/* Keep dropdown chevrons inset and reserve room for long labels. */
+select:not(.monster-number-select){appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%235b4636' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+.sidebar #group-select,.monster-form select,.scenario-settings select,dialog select{padding-right:34px}
+.sidebar #group-select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%23f1e6d8' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+
+/* Keep controls readable when the sidebar leaves a narrow content area. */
+.overview-card,.notes-panel{container-type:inline-size}
+.overview-identity>div{min-width:0}
+.overview-identity h2{min-width:0}
+.item-shop-item{overflow-wrap:anywhere}
+.item-shop-name{min-width:0;overflow-wrap:anywhere}
+@container (max-width:360px){
+  .overview-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@container (max-width:330px){
+  #selected-items{grid-template-columns:1fr}
+}
+@media(pointer:coarse){
+  .scenario-picker button,#finish-scenario,.scenario-settings select,.item-shop-actions button{min-height:44px}
+  .scenario-completion{min-height:44px}
+}
+/* Experience progress uses the same bottom track as health. */
+.xp-card{position:relative;overflow:hidden}
+.xp-progress,.stat-card .xp-progress{position:absolute;left:0;right:0;bottom:0;height:3px;margin:0}
+.xp-progress progress{display:block;width:100%;height:3px;border:0;appearance:none;-webkit-appearance:none;background:#e6d9c5}
+.xp-progress progress::-webkit-progress-bar{background:#e6d9c5}
+.xp-progress progress::-webkit-progress-value{background:#b48445}
+.xp-progress progress::-moz-progress-bar{background:#b48445}
+/* Reserve the same heading height whether the level-up badge is visible or not. */
+.overview-stat-label{display:flex;align-items:center;height:26px;white-space:nowrap}
+.overview-stat-label .xp-level-ready{flex:none;line-height:1.2}
+
+/* Consistent, parchment-and-brass treatment for game controls. */
+:root{--gh-radius:8px;--gh-line:#ded2c1;--gh-brass:#a77a3e;--gh-deep:#46342c}
+.item-slot-icon{width:26px;height:26px;background:#eee1cc;color:#76542e;border:1px solid #decdb2}
+.item-slot-icon svg{display:block;width:17px;height:17px}
+.inventory-chip .item-slot-icon{width:23px;height:23px}
+.inventory-chip .item-slot-icon svg{width:15px;height:15px}
+.item-shop-item .item-slot-icon{vertical-align:middle}
+.overview-card,.monsters-section,.panel,.stat-card,dialog{border-radius:var(--gh-radius)}
+.overview-card,.monsters-section,.panel{border-color:var(--gh-line);box-shadow:0 4px 16px #4835270c}
+.overview-card-head,.group-heading{background:linear-gradient(110deg,#30241f,#49332a 75%,#594132)}
+.overview-detail{background:#ffffff0c;border-color:#d6b89066}
+.overview-stat{border-radius:6px}
+.primary,.outline,.icon-button,.condition-help-button{border-radius:6px;transition:background-color .15s,border-color .15s}
+.primary{background:#794337;color:#fffaf3}
+.primary:hover:not(:disabled){background:#633429}
+.outline:hover:not(:disabled),.icon-button:hover:not(:disabled){background:#f4ebde;border-color:#bda98f}
+#monster-add{background:#eadcc6;color:#63452d;border:1px solid #d5bf9e}
+#monster-add:hover:not(:disabled){background:#e1cfb2}
+.monsters-section{padding:16px}
+.monsters-heading h2{font-size:20px;color:#3c2d25}
+.condition-help-button{margin-left:0;background:#f5eee3;border-color:#e0d1bd;color:#745335}
+.scenario-summary>div{background:#f5efe6;border-color:#e8ddcd;padding:8px 10px}
+.monster-form{padding:10px;background:#f8f4ed;border:1px solid #ece2d4;border-radius:6px}
+.monster-form label{color:#6c594a}
+.monster-card{padding:12px;border-radius:7px;border-color:#ded5c8;border-top:4px solid #b5aa9a;background:#fffcf7;box-shadow:0 2px 8px #3e2b1c0a}
+.monster-elite{background:#fff9e9;border-top-color:#c69a42}
+.monster-boss{background:#fff4f0;border-top-color:#984a3d}
+.monster-identity strong{font-size:15px;color:#3a2b23}
+.monster-health{padding:8px;background:#f6f0e8;border:1px solid #ece2d5;border-radius:6px}
+.monster-health-value strong{font-size:30px}
+.monster-health button{border-color:#ddcbb5;background:#fffdf8}
+.monster-status{margin-top:5px}
+.condition{border-color:#e7ddcf;background:#fffdf9;color:#75675b}
+.condition.active{box-shadow:inset 0 0 0 1px #ffffff55,0 2px 7px #30261f22}
+.item-shop-row,.scenario-option{border-radius:6px;border-color:#e4d8c8;background:#f9f5ee}
+.item-shop-actions .outline{background:#fffaf2;border-color:#d6c5ae;color:#6f4e38}
+#item-shop-dialog,#scenario-dialog,#settlement-dialog,#condition-dialog,#level-up-dialog{border:1px solid #d8c8b3;box-shadow:0 18px 60px #1c1510aa}
+@media(pointer:coarse){
+  .monster-health button{min-width:52px;min-height:48px}
+  .condition{min-height:48px}
+  .scenario-option-select,.scenario-completion,.item-shop-row button,.exhausted-cancel{min-height:44px}
+}
+@media(max-width:500px){.monsters-section{padding:12px}.monster-form{padding:9px}.monster-card{padding:10px}}
+
+/* Class colors make each adventurer identifiable at a glance. */
+.class-hatchet .overview-card-head{background:linear-gradient(110deg,#243c46,#365d6c)}
+.class-redguard .overview-card-head{background:linear-gradient(110deg,#512825,#813c33)}
+.class-demolitionist .overview-card-head{background:linear-gradient(110deg,#52402a,#866039)}
+.class-voidwarden .overview-card-head{background:linear-gradient(110deg,#36313f,#574d64)}
+.class-hatchet .overview-icon{color:#c3e1e6;border-color:#91c0ca}
+.class-redguard .overview-icon{color:#ffd1bd;border-color:#d99b86}
+.class-demolitionist .overview-icon{color:#ffe0a5;border-color:#d4aa68}
+.class-voidwarden .overview-icon{color:#e0d6ef;border-color:#b4a5c7}
+
+/* Color the monster identity while preserving grade-specific card borders. */
+.monster-card-header{padding:8px;border-radius:6px;min-width:0}
+.monster-card-header .monster-identity strong{color:#302723}
+.monster-card-header .monster-identity span{color:#584c43}
+.monster-card-header .monster-remove{color:#655b51}
+
+.monster-badges{display:flex;align-items:center;flex-wrap:wrap;gap:4px;margin-top:5px}
+.monster-card-header .monster-identity .monster-grade-badge,
+.monster-card-header .monster-identity .monster-level-badge{display:inline-flex;align-items:center;margin:0;padding:2px 7px;border:1px solid #b9ada0;border-radius:4px;background:#fffdf9;color:#5d5149;font-size:11px;font-weight:700;line-height:1.35;white-space:nowrap}
+.monster-card-header .monster-identity .monster-level-badge{background:#ffffffa8;border-color:#ffffff80;color:#5b4a3f}
+.monster-elite .monster-card-header .monster-identity .monster-grade-badge{background:#f3d48b;border-color:#ae802c;color:#61400d;box-shadow:inset 0 0 0 1px #fff3bd}
+.monster-elite .monster-grade-badge::before{content:'✦';margin-right:3px}
+.monster-boss .monster-card-header .monster-identity .monster-grade-badge{background:#773027;border-color:#e3b075;color:#fff3dc;box-shadow:0 0 0 1px #773027,inset 0 0 0 1px #bd7b50}
+.monster-boss .monster-grade-badge::before{content:'✦';margin-right:4px;color:#f3cf88}
+.group-heading{flex-wrap:wrap}
+.group-heading-info{order:0;flex:1}
+.group-heading>#overview-add{order:1}
+.overview-rest{position:relative;z-index:1;flex:none;min-height:38px;padding:6px 9px;border:1px solid #d5b99480;border-radius:5px;background:#ffffff0c;color:#fff3df;font-size:12px;white-space:nowrap}
+.exhausted-rest{position:absolute;left:10px;top:10px;min-height:44px;padding:7px 12px;border:1px solid #e5ccc0;border-radius:5px;background:#493a34;color:#fff;font-weight:700}
+
+.group-heading>.group-heading-actions{order:1;display:flex;flex:none;align-items:center;gap:8px}
+.group-heading-actions #manage-participants{min-height:38px;padding:8px 12px;border-color:#c4aa89;background:#ffffff10;color:#fff4e6;white-space:nowrap}
+.group-heading-actions #manage-participants:hover{background:#ffffff22}
+#participants-dialog{width:min(480px,94vw);max-height:90vh;overflow:auto;padding:22px;border:1px solid #d8c8b3;background:#fffdf9;color:#49372c}
+.participants-header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.participants-header h2{margin:0;font-size:21px}
+.participants-help{margin:10px 0 14px;color:#806b58;font-size:13px}
+.participants-list{display:grid;gap:8px}
+#participants-dialog .participant-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;margin:0;padding:10px 12px;border:1px solid #e4d8c8;border-radius:6px;background:#f9f5ee;cursor:pointer}
+.participant-info{display:grid;gap:3px;min-width:0;overflow-wrap:anywhere}
+.participant-info small{color:#806b58;font-size:12px}
+.participant-choice{display:flex;align-items:center;gap:7px;flex:none;color:#72553b}
+#participants-dialog .participant-choice input{width:22px;height:22px;margin:0;accent-color:#855a3d}
+.participants-empty{color:#806b58;font-size:13px}
+@media(max-width:650px){.group-heading>.group-heading-actions{gap:5px}.group-heading-actions #manage-participants{padding:8px;font-size:11px}.group-heading-info{flex-wrap:wrap}}
+@media(pointer:coarse){.group-heading-actions #manage-participants{min-height:44px}}
+/* Keep three or more participating characters on one row. */
+.overview-grid.overview-grid-compact{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(190px,1fr);overflow-x:auto;overscroll-behavior-x:contain;padding:2px 2px 10px;scrollbar-width:thin}
+.overview-grid-compact .inventory-chip-compact{padding:2px;border:0;background:transparent}
+@container (max-width:260px){
+  .overview-card-head{flex-wrap:wrap}
+  .overview-identity{flex-basis:100%}
+  .overview-stats{grid-template-columns:1fr}
+}
+/* In the three-or-more layout, keep all three character stats in one row. */
+.overview-grid-compact .overview-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:8px}
+@container (max-width:330px){
+  .overview-grid-compact .overview-stat{min-width:0;padding:6px 4px 8px}
+  .overview-grid-compact .overview-stat-label{height:36px;align-content:flex-start;align-items:center;flex-wrap:wrap;font-size:10px;line-height:1.2}
+  .overview-grid-compact .overview-stat-label .xp-level-ready{margin-left:0;padding:2px;font-size:8px}
+  .overview-grid-compact .overview-stat-value{font-size:clamp(14px,6cqi,20px);white-space:nowrap;letter-spacing:-.05em}
+  .overview-grid-compact .overview-stat-controls{flex-direction:column;gap:4px}
+  .overview-grid-compact .overview-stat-controls button{width:100%;min-height:44px}
+}
+@container (max-width:330px){
+  .overview-grid-compact .overview-stat-controls{flex-direction:column-reverse}
+}
+/* Give character names and levels more room in the compact party layout. */
+.overview-grid-compact .overview-icon{display:none}
+/* Spread the controls across each stat tile in the standard party layout. */
+.overview-grid:not(.overview-grid-compact) .overview-stat-controls{justify-content:space-between}
+.overview-grid:not(.overview-grid-compact) .overview-stat-controls button{flex:1;min-width:0;width:auto}
+.overview-grid-compact .overview-stat-controls button{flex-grow:1;min-width:0}

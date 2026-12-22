@@ -16,7 +16,14 @@ const itemLabel = id => {
   const item = itemData[id - 1];
   return '#' + String(id).padStart(2, '0') + (item ? ' · ' + item[0] : ' · 이름 확인 필요');
 };
-const itemSlotIcons = {'머리':'🪖', '몸':'🦺', '발':'🥾', '한 손':'✋', '양손':'🙌', '작은 아이템':'🧪'};
+const itemSlotPaths = {
+  '머리': 'M4 14v-2a8 8 0 0 1 16 0v2M3 14h18v3H3zM8 17v2m8-2v2M12 5v4',
+  '몸': 'M8 3 4 6 2 10l3 2 2-2v10h10V10l2 2 3-2-2-4-4-3c0 2-2 3-4 3S8 5 8 3z',
+  '발': 'M5 3h8v9l3 2 4 1v4H4v-4l1-2V3zm0 4h8m-8 8h9',
+  '한 손': 'M7 12V6a1.5 1.5 0 0 1 3 0v4-6a1.5 1.5 0 0 1 3 0v6-5a1.5 1.5 0 0 1 3 0v6-3a1.5 1.5 0 0 1 3 0v6c0 4-2.5 6-6 6h-1c-2 0-3.5-1-4.5-2.5L4 13a1.5 1.5 0 0 1 2-2z',
+  '양손': 'M4 12V7m3 4V4m3 7V5m4 6V5m3 6V4m3 8V7M4 12l-1 2 4 5h10l4-5-1-2M7 19h10v2H7z',
+  '작은 아이템': 'M9 3h6M10 3v5l-5 8a3 3 0 0 0 3 5h8a3 3 0 0 0 3-5l-5-8V3M8 15h8'
+};
 const itemSlotLabel = slot => ({'한 손':'손', '작은 아이템':'아이템'}[slot] || slot);
 function createItemNumber(id) {
   const badge = document.createElement('span');
@@ -28,13 +35,25 @@ function createItemSlotIcon(id) {
   const slot = itemData[id - 1][2];
   const icon = document.createElement('span');
   icon.className = 'item-slot-icon';
-  icon.textContent = itemSlotIcons[slot] || '◇';
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('fill', 'none');
+  svg.setAttribute('stroke', 'currentColor');
+  svg.setAttribute('stroke-width', '1.6');
+  svg.setAttribute('stroke-linecap', 'round');
+  svg.setAttribute('stroke-linejoin', 'round');
+  svg.setAttribute('aria-hidden', 'true');
+  const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  path.setAttribute('d', itemSlotPaths[slot] || 'M12 3 21 12 12 21 3 12z');
+  svg.append(path);
+  icon.append(svg);
   icon.title = itemSlotLabel(slot);
   icon.setAttribute('role', 'img');
   icon.setAttribute('aria-label', itemSlotLabel(slot));
   return icon;
 }
 function normalize(c) {
+  if (typeof c.resting !== 'boolean') c.resting = false;
   if (!Number.isInteger(c.bonusPerks) || c.bonusPerks < 0) c.bonusPerks = 0;
   if (!Array.isArray(c.selectedItems)) c.selectedItems = [];
   if (!Array.isArray(c.equippedItems)) c.equippedItems = [];
@@ -51,8 +70,12 @@ function normalizeGroups(data) {
   }
   data.groups.forEach(group => {
     if (!Array.isArray(group.monsters)) group.monsters = [];
+    if (!Array.isArray(group.completedScenarios)) group.completedScenarios = [];
+    group.completedScenarios = [...new Set(group.completedScenarios.filter(id => typeof id === 'string' && Object.hasOwn(scenarioData, id)))];
     if (!Array.isArray(group.unlockedItems)) group.unlockedItems = [];
     group.unlockedItems = [...new Set(group.unlockedItems.filter(id => Number.isInteger(id) && id >= 14 && id <= 26))];
+    if (!Array.isArray(group.lockedItems)) group.lockedItems = [];
+    group.lockedItems = [...new Set(group.lockedItems.filter(id => Number.isInteger(id) && id >= 14 && id <= 26))];
     if (!group.specialItemStock || typeof group.specialItemStock !== 'object' || Array.isArray(group.specialItemStock)) group.specialItemStock = {};
     for (const [id, count] of Object.entries(group.specialItemStock)) {
       if (!Number.isInteger(Number(id)) || Number(id) < 27 || Number(id) > 36 || !Number.isInteger(count) || count < 0 || count > 1) delete group.specialItemStock[id];
@@ -172,10 +195,15 @@ function render() {
     option.selected = g.id === group.id; $('group-select').append(option);
   });
   $('group-title').textContent = group.name;
-  $('group-description').textContent = '함께하는 모험가 ' + members.length + '명';
+  const restingCount = members.filter(character => character.resting).length;
+  $('group-description').textContent = '함께하는 모험가 ' + members.length + '명' + (restingCount ? ' (휴식 ' + restingCount + '명)' : '');
   $('overview-empty').hidden = members.length > 0;
-  $('overview-cards').replaceChildren();
-  members.forEach(character => $('overview-cards').append(makeOverviewCard(character)));
+  const participants = members.filter(character => !character.resting);
+  const overviewCards = $('overview-cards');
+  const compactCards = participants.length >= 3;
+  overviewCards.classList.toggle('overview-grid-compact', compactCards);
+  overviewCards.replaceChildren();
+  participants.forEach(character => overviewCards.append(makeOverviewCard(character, compactCards)));
   renderMonsters(group);
   $('character-count').textContent = members.length;
   $('character-list').replaceChildren();
@@ -202,6 +230,7 @@ function render() {
   $('hero-number').textContent = String(state.characters.indexOf(c) + 1).padStart(2, '0');
   ['health','maxHealth','xp','gold','level','items','notes'].forEach(key => { $(key).value = c[key]; });
   $('xp-level-ready').hidden = !canLevelUp(c);
+  renderXpProgress($('xp-progress-detail'), c);
   $('check-count').textContent = c.checks.filter(Boolean).length + ' 체크';
   $('checks').replaceChildren();
   c.checks.forEach((checked, index) => {
@@ -301,6 +330,20 @@ const levelThresholds = [0, 45, 95, 150, 210, 275, 345, 420, 500];
 function canLevelUp(c) {
   return c.level < 9 && c.xp >= levelThresholds[c.level];
 }
+function xpProgressPercent(c) {
+  if (c.level >= 9) return 100;
+  const start = levelThresholds[c.level - 1];
+  const target = levelThresholds[c.level];
+  return Math.max(0, Math.min(100, Math.floor((c.xp - start) / (target - start) * 100)));
+}
+function renderXpProgress(container, character) {
+  const percent = xpProgressPercent(character);
+  const bar = document.createElement('progress');
+  bar.max = 100;
+  bar.value = percent;
+  bar.setAttribute('aria-label', character.level >= 9 ? '최고 레벨' : '다음 레벨 경험치 진행률');
+  container.replaceChildren(bar);
+}
 // 기본 몬스터만 포함합니다. 보스와 사용자 지정 이름은 직접 입력할 수 있습니다.
 const monsterCatalog = ['버믈링 강습병','추종자','거대 독사','돌 골렘','혼돈 악마','쥐 변이체','핏빛 변이체','검은 찌꺼기','핏빛 임프','검은 임프','살아있는 시체','살아있는 영혼','버믈링 정찰병','핏빛 종양','핏빛 공포','교단의 수장'];
 // 사자의 턱 구성물 목록: 일반 몬스터의 말 번호 범위.
@@ -308,11 +351,28 @@ const monsterNumberLimit = {
   '버믈링 강습병':6, '추종자':6, '거대 독사':10, '돌 골렘':6,
   '혼돈 악마':4, '쥐 변이체':10, '핏빛 변이체':6, '검은 찌꺼기':6,
   '핏빛 임프':10, '검은 임프':10, '살아있는 시체':6,
-  '살아있는 영혼':4, '버믈링 정찰병':10, '핏빛 종양':1, '핏빛 공포':1, '교단의 수장':1, '돌 골렘 (22번 보스)':6, '거대 독사 (21번 특수)':10
+  '살아있는 영혼':4, '버믈링 정찰병':10, '핏빛 종양':1, '핏빛 공포':1, '교단의 수장':1, '돌 골렘 (22번 보스)':6, '거대 독사 (21번 특수)':10,
+  '버믈링 강습병 (22번 특수)':6, '쥐 변이체 (16번 특수 1)':10, '쥐 변이체 (16번 특수 2)':10
 };
 const customMonster = '__custom__';
 function monsterNameKey(name) {
-  return name.trim().replace(/\s+/g, ' ').replace(/ \((21번 특수|22번 보스)\)$/, '').toLocaleLowerCase();
+  return name.trim().replace(/\s+/g, ' ').replace(/ \((16번 특수 [12]|21번 특수|22번 보스|22번 특수)\)$/, '').toLocaleLowerCase();
+}
+// Species colors identify the monster; grade remains on the card border and number.
+const monsterTypeColors = {
+  '버믈링 강습병':'#e9d7bf', '버믈링 정찰병':'#e3dfbd', '추종자':'#dfd1df',
+  '거대 독사':'#cce1c7', '돌 골렘':'#d8d5d0', '혼돈 악마':'#ddd0ee',
+  '핏빛 변이체':'#efd1ca', '쥐 변이체':'#e9d5ce', '검은 찌꺼기':'#cbd8d1',
+  '검은 임프':'#cfd7e4', '핏빛 임프':'#f0d1d8', '살아있는 시체':'#d8ddc9',
+  '살아있는 영혼':'#cfe3e5', '핏빛 종양':'#eec9be', '핏빛 공포':'#e2c8d3',
+  '교단의 수장':'#d7d0e6'
+};
+function monsterTypeColor(name) {
+  const key = monsterNameKey(name);
+  if (Object.hasOwn(monsterTypeColors, key)) return monsterTypeColors[key];
+  let hash = 0;
+  for (const character of key) hash = (hash * 31 + character.codePointAt(0)) >>> 0;
+  return 'hsl(' + (hash % 360) + ' 28% 86%)';
 }
 function selectedMonsterName() {
   return ($('monster-name').value === customMonster ? $('monster-custom-name').value : $('monster-name').value).trim().replace(/\s+/g, ' ');
@@ -345,19 +405,46 @@ function updateMonsterNumbers() {
   }
   $('monster-add').disabled = !name || select.value === '';
 }
-for (let i = 1; i <= 25; i++) {
-  const option = document.createElement('option'); option.value = String(i); option.textContent = '시나리오 ' + i; $('scenario-select').append(option);
-}
-$('scenario-select').addEventListener('change', event => {
+function renderScenarioOptions() {
   const group = state.groups.find(g => g.id === state.selectedGroup);
-  group.scenarioSelection = event.target.value;
-  save();
-});
+  const list = $('scenario-options');
+  list.replaceChildren();
+  for (let i = 1; i <= 25; i++) {
+    const id = String(i);
+    const completed = group.completedScenarios.includes(id);
+    const row = document.createElement('div');
+    row.className = 'scenario-option' + (completed ? ' completed' : '');
+    const select = document.createElement('button');
+    select.type = 'button'; select.className = 'scenario-option-select';
+    select.textContent = '시나리오 ' + id;
+    select.disabled = completed;
+    select.onclick = () => {
+      if (group.completedScenarios.includes(id)) return;
+      group.scenarioSelection = id;
+      save(); render(); $('scenario-dialog').close();
+    };
+    const label = document.createElement('label'); label.className = 'scenario-completion';
+    const checkbox = document.createElement('input'); checkbox.type = 'checkbox'; checkbox.checked = completed;
+    checkbox.disabled = group.scenarioId === id;
+    checkbox.setAttribute('aria-label', '시나리오 ' + id + ' 완료 기록');
+    checkbox.addEventListener('change', () => {
+      if (group.scenarioId === id) return;
+      if (checkbox.checked && !group.completedScenarios.includes(id)) group.completedScenarios.push(id);
+      if (!checkbox.checked) group.completedScenarios = group.completedScenarios.filter(value => value !== id);
+      save(); render(); renderScenarioOptions();
+    });
+    label.append(checkbox, document.createTextNode('완료'));
+    row.append(select, label); list.append(row);
+  }
+}
+$('scenario-select').onclick = () => { renderScenarioOptions(); $('scenario-dialog').showModal(); };
+$('close-scenario-dialog').onclick = $('done-scenario-dialog').onclick = () => $('scenario-dialog').close();
 $('scenario-start').addEventListener('click', () => {
   const group = state.groups.find(g => g.id === state.selectedGroup);
-  const id = $('scenario-select').value;
+  const id = group.scenarioSelection || '';
   const scenario = scenarioData[id];
   if (!scenario) { alert('시나리오를 선택해 주세요.'); return; }
+  if (group.completedScenarios.includes(id)) { alert('완료한 시나리오는 다시 시작할 수 없습니다.'); return; }
   if (group.playerCount < 2 || group.playerCount > 4) { alert('시작 방을 배치하려면 그룹에 캐릭터가 2~4명 있어야 합니다.'); return; }
   const level = group.monsterLevel;
   const created = [];
@@ -397,20 +484,22 @@ function isScenarioLevelLocked(group) {
 }
 function renderMonsters(group) {
   const previousLevel = $('monster-level').value;
-  const members = state.characters.filter(character => character.groupId === group.id);
-  if (!isScenarioLevelLocked(group)) {
-    group.playerCount = members.length;
-    if (!group.difficultyChosen) {
-      const average = members.length ? members.reduce((sum, character) => sum + character.level, 0) / members.length : 1;
-      group.monsterLevel = Math.ceil(average / 2);
-    }
-  }
+  const members = state.characters.filter(character => character.groupId === group.id && !character.resting);
+  group.playerCount = members.length;
+  const recommendedLevel = members.length
+    ? Math.ceil(members.reduce((sum, character) => sum + character.level, 0) / members.length / 2)
+    : null;
+  $('monster-level-label').textContent = recommendedLevel === null ? '난이도' : '난이도(' + recommendedLevel + ')';
+  $('monster-level-label').title = recommendedLevel === null ? '' : '괄호 안 숫자는 그룹 기준 추천 난이도입니다.';
+  if (!isScenarioLevelLocked(group) && !group.difficultyChosen) group.monsterLevel = recommendedLevel ?? 1;
   $('monster-level').value = String(group.monsterLevel);
   $('monster-level').disabled = false;
 
   renderScenarioRules(group.monsterLevel);
-  $('scenario-select').value = group.scenarioSelection ?? group.scenarioId ?? group.lastScenarioId ?? '';
-  $('scenario-start').disabled = false;
+  const selectedScenario = group.scenarioSelection ?? group.scenarioId ?? group.lastScenarioId ?? '';
+  const isCompleted = group.completedScenarios.includes(selectedScenario);
+  $('scenario-select').textContent = selectedScenario ? '시나리오 ' + selectedScenario + (isCompleted ? ' · 완료' : '') : '선택하기';
+  $('scenario-start').disabled = !selectedScenario || isCompleted;
   const list = $('monster-list'); list.replaceChildren();
   $('monster-count').textContent = group.monsters.length + '마리';
   $('finish-scenario').disabled = group.settlementDone;
@@ -428,10 +517,14 @@ function renderMonsters(group) {
   $('monster-custom-name').hidden = select.value !== customMonster;
   $('monster-custom-name').required = select.value === customMonster;
   updateMonsterNumbers();
-  group.monsters.forEach(monster => {
+  const sortedMonsters = [...group.monsters].sort((a, b) =>
+    monsterNameKey(a.name).localeCompare(monsterNameKey(b.name), 'ko') || a.number - b.number || a.name.localeCompare(b.name, 'ko')
+  );
+  sortedMonsters.forEach(monster => {
     const card = document.createElement('article');
     card.className = 'monster-card ' + (monster.grade === 'boss' ? 'monster-boss' : monster.grade === 'elite' ? 'monster-elite' : 'monster-normal') + (monster.hp === 0 ? ' monster-defeated' : '');
     const header = document.createElement('div'); header.className = 'monster-card-header';
+    header.style.backgroundColor = monsterTypeColor(monster.name);
     const number = document.createElement('select'); number.className = 'monster-number monster-number-select';
     number.setAttribute('aria-label', monster.name + ' 번호 변경');
     number.title = '몬스터 번호 변경';
@@ -452,8 +545,16 @@ function renderMonsters(group) {
     };
     const identity = document.createElement('div'); identity.className = 'monster-identity';
     const name = document.createElement('strong'); name.textContent = monster.name;
-    const grade = document.createElement('span'); grade.textContent = (monster.grade === 'boss' ? '보스' : monster.grade === 'elite' ? '정예' : '일반') + (Number.isInteger(monster.level) ? ' · 레벨 ' + monster.level : '');
-    identity.append(name, grade);
+    const badges = document.createElement('div'); badges.className = 'monster-badges';
+    const grade = document.createElement('span'); grade.className = 'monster-grade-badge';
+    grade.textContent = monster.grade === 'boss' ? '보스' : monster.grade === 'elite' ? '정예' : '일반';
+    badges.append(grade);
+    if (Number.isInteger(monster.level)) {
+      const level = document.createElement('span'); level.className = 'monster-level-badge';
+      level.textContent = '레벨 ' + monster.level;
+      badges.append(level);
+    }
+    identity.append(name, badges);
     const remove = document.createElement('button'); remove.type = 'button'; remove.className = 'monster-remove'; remove.textContent = '×'; remove.setAttribute('aria-label', monster.name + ' ' + monster.number + '번 삭제');
     remove.onclick = () => {
       if (!confirm(monster.name + ' ' + monster.number + '번을 목록에서 제거할까요?')) return;
@@ -461,6 +562,7 @@ function renderMonsters(group) {
     };
     header.append(number, identity, remove);
     const health = document.createElement('div'); health.className = 'monster-health';
+    health.setAttribute('aria-label', monster.name + ' ' + monster.number + '번 생명력 ' + monster.hp + ' / ' + monster.maxHp);
     const minus = document.createElement('button'); minus.type = 'button'; minus.textContent = '−1'; minus.setAttribute('aria-label', monster.name + ' ' + monster.number + '번 체력 1 감소');
     minus.disabled = monster.hp === 0;
     enableHold(minus, () => { monster.hp = Math.max(0, monster.hp - 1); save(); render(); });
@@ -473,7 +575,8 @@ function renderMonsters(group) {
     enableHold(plus, () => { monster.hp = Math.min(monster.maxHp, monster.hp + 1); save(); render(); });
     health.append(minus, value, plus);
     const status = document.createElement('div'); status.className = 'monster-status';
-    status.textContent = monster.hp === 0 ? '처치됨' : '생명력';
+    status.textContent = '처치됨';
+    status.hidden = monster.hp !== 0;
     const conditions = document.createElement('div'); conditions.className = 'monster-conditions'; conditions.setAttribute('aria-label', monster.name + ' ' + monster.number + '번 상태 이상');
     const immunities = Object.hasOwn(bossImmunities, monster.name) ? bossImmunities[monster.name] : [];
     monsterConditions.forEach(([key, symbol, label]) => {
@@ -493,13 +596,6 @@ function renderMonsters(group) {
       conditions.append(button);
     });
     card.append(header, health, status, conditions);
-    if (immunities.length) {
-      const notice = document.createElement('p'); notice.className = 'monster-immunities';
-      const labels = monsterConditions.filter(([key]) => immunities.includes(key)).map(([, , label]) => label);
-      if (immunities.includes('curse')) labels.push('저주');
-      notice.textContent = '면역: ' + labels.join(' · ') + (monster.conditions.some(key => immunities.includes(key)) ? ' (기존 표시를 눌러 해제해 주세요)' : '');
-      card.append(notice);
-    }
     list.append(card);
   });
 }
@@ -586,7 +682,7 @@ function openSettlement() {
   characters.forEach(character => {
     const element = document.createElement('section'); element.className = 'settlement-row';
     const header = document.createElement('label'); header.className = 'settlement-member';
-    const include = document.createElement('input'); include.type = 'checkbox'; include.checked = true;
+    const include = document.createElement('input'); include.type = 'checkbox'; include.checked = !character.resting;
     const name = document.createElement('span'); name.textContent = character.name + ' · ' + classes[character.classId].name;
     header.append(include, name);
     const fields = document.createElement('div'); fields.className = 'settlement-fields';
@@ -623,6 +719,9 @@ $('settlement-form').addEventListener('submit', event => {
       levelUps.push({name: character.name, from: previousLevel, to: character.level});
     }
   });
+  if ($('settlement-outcome').value === 'success' && settlementDraft.group.scenarioId && !settlementDraft.group.completedScenarios.includes(settlementDraft.group.scenarioId)) {
+    settlementDraft.group.completedScenarios.push(settlementDraft.group.scenarioId);
+  }
   settlementDraft.group.monsters = [];
   settlementDraft.group.settlementDone = true;
   settlementDraft.group.lastScenarioId = settlementDraft.group.scenarioId;
@@ -664,7 +763,7 @@ $('monster-form').addEventListener('submit', event => {
   group.monsters.push({id:'m-' + Date.now().toString(36) + Math.random().toString(36).slice(2), name, grade, number, level, hp:maxHp, maxHp, conditions:[]});
   save(); render();
 });
-function makeOverviewCard(c) {
+function makeOverviewCard(c, compactItems = false) {
   const card = document.createElement('article'); card.className = 'overview-card class-' + c.classId;
   if (c.health === 0) card.classList.add('character-exhausted');
   else if (c.maxHealth > 0 && c.health / c.maxHealth <= 0.2) card.classList.add('character-critical');
@@ -693,7 +792,13 @@ function makeOverviewCard(c) {
       enableHold(button, () => { c[key] = Math.max(0, Math.min(key === 'health' ? c.maxHealth : 999999, c[key] + delta)); save(); render(); });
       controls.append(button);
     });
-    tile.append(title, value, controls);
+    tile.append(title, value);
+    if (key === 'xp') {
+      const progress = document.createElement('div'); progress.className = 'xp-progress';
+      renderXpProgress(progress, c);
+      tile.append(progress);
+    }
+    tile.append(controls);
     if (key === 'health') {
       const track = document.createElement('div'); track.className = 'health-track'; track.setAttribute('aria-hidden', 'true');
       const fill = document.createElement('span'); fill.style.width = Math.max(0, Math.min(100, c.maxHealth ? c.health / c.maxHealth * 100 : 0)) + '%';
@@ -715,8 +820,16 @@ function makeOverviewCard(c) {
   [...c.selectedItems].sort((a, b) => a - b).forEach(id => {
     const chip = document.createElement('span'); chip.className = 'inventory-chip';
     const number = createItemNumber(id);
-    const name = document.createElement('span'); name.textContent = itemData[id - 1][0];
-    chip.append(createItemSlotIcon(id), number, name); items.append(chip);
+    if (compactItems) {
+      chip.classList.add('inventory-chip-compact');
+      chip.setAttribute('aria-label', itemLabel(id));
+      chip.title = itemLabel(id);
+      chip.append(number);
+    } else {
+      const name = document.createElement('span'); name.textContent = itemData[id - 1][0];
+      chip.append(createItemSlotIcon(id), number, name);
+    }
+    items.append(chip);
   });
   inventory.append(items); card.append(inventory);
   if (c.notes.trim()) {
@@ -733,12 +846,37 @@ function makeOverviewCard(c) {
   }
   return card;
 }
+$('manage-participants').onclick = () => {
+  const group = state.groups.find(g => g.id === state.selectedGroup);
+  const members = state.characters.filter(character => character.groupId === group.id);
+  const list = $('participants-list');
+  list.replaceChildren();
+  if (!members.length) {
+    const empty = document.createElement('p'); empty.className = 'participants-empty';
+    empty.textContent = '그룹에 캐릭터가 없습니다.'; list.append(empty);
+  }
+  members.forEach(character => {
+    const row = document.createElement('label'); row.className = 'participant-row';
+    const info = document.createElement('span'); info.className = 'participant-info';
+    const name = document.createElement('strong'); name.textContent = character.name;
+    const job = document.createElement('small'); job.textContent = classes[character.classId].name + ' · 레벨 ' + character.level;
+    info.append(name, job);
+    const choice = document.createElement('span'); choice.className = 'participant-choice';
+    const checkbox = document.createElement('input'); checkbox.type = 'checkbox'; checkbox.checked = character.resting;
+    checkbox.setAttribute('aria-label', character.name + ' 휴식');
+    checkbox.addEventListener('change', () => { character.resting = checkbox.checked; save(); render(); });
+    choice.append(checkbox, document.createTextNode('휴식'));
+    row.append(info, choice); list.append(row);
+  });
+  $('participants-dialog').showModal();
+};
+$('close-participants').onclick = $('done-participants').onclick = () => $('participants-dialog').close();
 $('group-select').addEventListener('change', e => { state.selectedGroup = e.target.value; view = 'overview'; save(); render(); });
 $('show-overview').onclick = $('back-overview').onclick = () => { view = 'overview'; render(); };
 $('add-group').onclick = () => {
   const name = prompt('새 그룹 이름을 입력하세요.'); if (name === null || !name.trim()) return;
   const group = {id: 'g-' + Date.now().toString(36) + Math.random().toString(36).slice(2), name: name.trim().slice(0, 40), monsterLevel:1, playerCount:2, monsters:[], settlementDone:false};
-  group.unlockedItems = []; group.specialItemStock = {};
+  group.unlockedItems = []; group.lockedItems = []; group.specialItemStock = {}; group.completedScenarios = [];
   state.groups.push(group); state.selectedGroup = group.id; view = 'overview'; save(); render();
 };
 $('rename-group').onclick = () => {
@@ -808,6 +946,13 @@ document.querySelectorAll('[data-step]').forEach(button => enableHold(button, ()
   save(); render();
 }));
 ['items','notes'].forEach(key => $(key).addEventListener('input', e => { current()[key] = e.target.value; save(); }));
+function isItemUnlocked(group, id) {
+  if (id <= 13) return true;
+  if (group.lockedItems.includes(id)) return false;
+  const scenarioUnlock = (id >= 15 && id <= 20 && group.completedScenarios.includes('9')) ||
+    (id >= 21 && id <= 26 && group.completedScenarios.includes('15'));
+  return group.unlockedItems.includes(id) || scenarioUnlock;
+}
 function itemOwnedInGroup(group, id) {
   return state.characters.filter(character => character.groupId === group.id && character.selectedItems.includes(id)).length;
 }
@@ -832,7 +977,7 @@ function renderItemShop() {
   gold.append(goldLabel, goldAmount);
   const list = $('item-shop-list');
   list.replaceChildren();
-  const ids = acquiring ? itemData.map((_, index) => index + 1) : unlocking ? Array.from({length: 13}, (_, i) => i + 14) : buying ? itemData.map((_, index) => index + 1).filter(id => id <= 13 || (id >= 27 ? itemStock(group, id) > 0 : group.unlockedItems.includes(id))) : [...character.selectedItems].sort((a, b) => a - b);
+  const ids = acquiring ? itemData.map((_, index) => index + 1) : unlocking ? Array.from({length: 13}, (_, i) => i + 14) : buying ? itemData.map((_, index) => index + 1).filter(id => id >= 27 ? itemStock(group, id) > 0 : isItemUnlocked(group, id)) : [...character.selectedItems].sort((a, b) => a - b);
   if (!ids.length) {
     const empty = document.createElement('p'); empty.className = 'item-shop-empty';
     empty.textContent = '판매할 아이템이 없습니다.';
@@ -844,6 +989,7 @@ function renderItemShop() {
     const price = buying ? item[3] : Math.ceil(item[3] / 2);
     const stock = acquiring ? Math.max(0, itemCounts[id - 1] - itemOwnedInGroup(group, id)) : itemStock(group, id);
     const owned = character.selectedItems.includes(id);
+    const unlocked = id < 27 && isItemUnlocked(group, id);
     const row = document.createElement('div'); row.className = 'item-shop-row';
     if (owned && (buying || acquiring)) row.classList.add('item-owned');
     const info = document.createElement('div'); info.className = 'item-shop-item';
@@ -861,17 +1007,22 @@ function renderItemShop() {
       info.append(priceLabel);
     }
     const button = document.createElement('button'); button.type = 'button'; button.className = buying ? 'primary' : 'outline';
-    button.textContent = acquiring ? (owned ? '소지 중' : !stock ? '수량 없음' : '획득') : unlocking ? (group.unlockedItems.includes(id) ? '해금 취소' : '해금') : buying ? (owned ? '소지 중' : !stock ? '품절' : character.gold < price ? '골드 부족' : '구입') : '판매';
+    button.textContent = acquiring ? (owned ? '소지 중' : !stock ? '수량 없음' : '획득') : unlocking ? (unlocked ? '해금 취소' : '해금') : buying ? (owned ? '소지 중' : !stock ? '품절' : character.gold < price ? '골드 부족' : '구입') : '판매';
     button.disabled = acquiring ? owned || !stock : unlocking ? false : buying ? owned || !stock || character.gold < price : character.gold + price > 999999;
-    button.setAttribute('aria-label', itemLabel(id) + (acquiring ? ' 획득 기록' : unlocking ? (group.unlockedItems.includes(id) ? ' 상점 해금 취소' : ' 상점 해금') : (buying ? ' 구입 ' : ' 판매 ') + price + '골드'));
+    button.setAttribute('aria-label', itemLabel(id) + (acquiring ? ' 획득 기록' : unlocking ? (unlocked ? ' 상점 해금 취소' : ' 상점 해금') : (buying ? ' 구입 ' : ' 판매 ') + price + '골드'));
     button.onclick = () => {
       if (acquiring) {
         if (character.selectedItems.includes(id) || itemOwnedInGroup(group, id) >= itemCounts[id - 1]) return;
         if (id >= 27 && group.specialItemStock[id] > 0) group.specialItemStock[id]--;
         character.selectedItems.push(id);
       } else if (unlocking) {
-        if (group.unlockedItems.includes(id)) group.unlockedItems = group.unlockedItems.filter(itemId => itemId !== id);
-        else group.unlockedItems.push(id);
+        if (isItemUnlocked(group, id)) {
+          group.unlockedItems = group.unlockedItems.filter(itemId => itemId !== id);
+          if (!group.lockedItems.includes(id)) group.lockedItems.push(id);
+        } else {
+          group.lockedItems = group.lockedItems.filter(itemId => itemId !== id);
+          if (!group.unlockedItems.includes(id)) group.unlockedItems.push(id);
+        }
       } else if (buying) {
         if (character.selectedItems.includes(id) || character.gold < price || !itemStock(group, id)) return;
         if (id >= 27) group.specialItemStock[id]--;
@@ -881,7 +1032,10 @@ function renderItemShop() {
         if (!character.selectedItems.includes(id) || character.gold + price > 999999) return;
         character.gold += price;
         if (id >= 27) group.specialItemStock[id] = (group.specialItemStock[id] || 0) + 1;
-        else if (id >= 14 && !group.unlockedItems.includes(id)) group.unlockedItems.push(id);
+        else if (id >= 14) {
+          group.lockedItems = group.lockedItems.filter(itemId => itemId !== id);
+          if (!group.unlockedItems.includes(id)) group.unlockedItems.push(id);
+        }
         character.selectedItems = character.selectedItems.filter(itemId => itemId !== id);
         character.equippedItems = character.equippedItems.filter(itemId => itemId !== id);
       }
@@ -910,6 +1064,7 @@ $('import-data').addEventListener('change', async e => {
     const data = JSON.parse(await file.text());
     const valid = data && Array.isArray(data.characters) && data.characters.every(c => c && typeof c.id === 'string' && typeof c.name === 'string' && classes[c.classId] && ['level','health','maxHealth','xp','gold'].every(k => Number.isInteger(c[k]) && c[k] >= (['level','maxHealth'].includes(k) ? 1 : 0) && c[k] <= (k === 'level' ? 9 : 999999)) && Array.isArray(c.checks) && c.checks.length === 18 && c.checks.every(x => typeof x === 'boolean') && Array.isArray(c.perks) && c.perks.every(x => typeof x === 'string') && typeof c.items === 'string' && typeof c.notes === 'string');
     if (!valid || new Set(data.characters.map(c => c.id)).size !== data.characters.length || data.characters.some(c =>
+      (c.resting !== undefined && typeof c.resting !== 'boolean') ||
       (c.bonusPerks !== undefined && (!Number.isInteger(c.bonusPerks) || c.bonusPerks < 0 || c.bonusPerks > 15)) ||
       (c.selectedItems !== undefined && (!Array.isArray(c.selectedItems) || c.selectedItems.some(id => !Number.isInteger(id) || id < 1 || id > 36) || new Set(c.selectedItems).size !== c.selectedItems.length)) ||
       (c.equippedItems !== undefined && (!Array.isArray(c.equippedItems) || c.equippedItems.some(id => !Number.isInteger(id) || !Array.isArray(c.selectedItems) || !c.selectedItems.includes(id)) || new Set(c.equippedItems).size !== c.equippedItems.length)) ||
@@ -922,6 +1077,8 @@ $('import-data').addEventListener('change', async e => {
     if (data.groups !== undefined && (!Array.isArray(data.groups) || data.groups.length === 0 ||
       data.groups.some(g => !g || typeof g.id !== 'string' || !g.id || typeof g.name !== 'string' || !g.name.trim() || g.name.length > 40) ||
       new Set(data.groups.map(g => g.id)).size !== data.groups.length ||
+      data.groups.some(g => g.lockedItems !== undefined && (!Array.isArray(g.lockedItems) || g.lockedItems.some(id => !Number.isInteger(id) || id < 14 || id > 26) || new Set(g.lockedItems).size !== g.lockedItems.length)) ||
+      data.groups.some(g => g.completedScenarios !== undefined && (!Array.isArray(g.completedScenarios) || g.completedScenarios.some(id => typeof id !== 'string' || !Object.hasOwn(scenarioData, id)) || new Set(g.completedScenarios).size !== g.completedScenarios.length)) ||
       data.groups.some(g => g.scenarioId !== undefined && g.scenarioId !== null && (typeof g.scenarioId !== 'string' || !Object.hasOwn(scenarioData, g.scenarioId))) ||
       data.groups.some(g => g.playerCount !== undefined && (!Number.isInteger(g.playerCount) || g.playerCount < 0)) ||
       data.groups.some(g => g.settlementDone !== undefined && typeof g.settlementDone !== 'boolean') ||
