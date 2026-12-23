@@ -975,3 +975,11 @@ html.scroll-indicator-ready::-webkit-scrollbar{width:0;height:0}
 .settings-participants>p{margin:4px 0 10px;color:#745e4b;font-size:12px;line-height:1.5}
 #settings-dialog .participant-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;margin:0;padding:10px 12px;border:1px solid #d2c0a3;border-radius:4px;background:#fffaf2;cursor:pointer}
 #settings-dialog .participant-choice input{width:22px;height:22px;margin:0;accent-color:#855a3d}
+
+/* Four settlement values and compact read-only party statistics. */
+.settlement-fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-width:1000px){.settlement-fields{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:480px){.settlement-fields{grid-template-columns:1fr}}
+.overview-stat{min-height:0}
+.overview-stat-value{margin-bottom:2px}
+.overview-grid-compact .overview-stat{min-height:0}

@@ -261,7 +261,7 @@ function render() {
   const compactCards = participants.length >= 3;
   overviewCards.classList.toggle('overview-grid-compact', compactCards);
   overviewCards.replaceChildren();
-  participants.forEach(character => overviewCards.append(makeOverviewCard(character, compactCards)));
+  participants.forEach(character => overviewCards.append(makeOverviewCard(character)));
   renderMonsters(group);
   $('character-count').textContent = members.length;
   $('character-list').replaceChildren();
@@ -284,7 +284,7 @@ function render() {
   $('hero-emblem').textContent = info.symbol;
   $('sheet-level').textContent = '레벨 ' + c.level;
   $('sheet').dataset.class = c.classId;
-  ['health','maxHealth','xp','gold','items','notes'].forEach(key => { $(key).value = c[key]; });
+  ['maxHealth','xp','gold','items','notes'].forEach(key => { $(key).value = c[key]; });
   $('xp-level-ready').hidden = !canLevelUp(c);
   renderHealthStandardWarning($('health-standard-warning'), c);
   renderXpProgress($('xp-progress-detail'), c);
@@ -738,19 +738,21 @@ function settlementPreview() {
   const results = [];
   let invalid = false;
   settlementDraft.rows.forEach(row => {
-    row.extraXp.input.disabled = !success || !row.include.checked;
-    row.extraGold.input.disabled = !success || !row.include.checked;
+    row.extraXp.input.disabled = !row.include.checked;
+    row.extraGold.input.disabled = !row.include.checked;
     row.tokens.input.disabled = !row.include.checked;
-    [row.tokens, row.extraXp, row.extraGold].forEach(syncSettlementNumber);
+    row.combatXp.input.disabled = !row.include.checked;
+    [row.tokens, row.combatXp, row.extraXp, row.extraGold].forEach(syncSettlementNumber);
     row.element.classList.toggle('excluded', !row.include.checked);
     if (!row.include.checked) { row.summary.textContent = '정산에서 제외'; return; }
     const tokens = settlementNumber(row.tokens.input);
-    const extraXp = success ? settlementNumber(row.extraXp.input) : 0;
-    const extraGold = success ? settlementNumber(row.extraGold.input) : 0;
-    if (tokens === null || extraXp === null || extraGold === null) {
+    const combatXp = settlementNumber(row.combatXp.input);
+    const extraXp = settlementNumber(row.extraXp.input);
+    const extraGold = settlementNumber(row.extraGold.input);
+    if (tokens === null || combatXp === null || extraXp === null || extraGold === null) {
       invalid = true; row.summary.textContent = '0 이상의 정수를 입력해 주세요.'; return;
     }
-    const xp = (success ? scenarioBonusExperience(settlementDraft.group, settlementDraft.level) : 0) + extraXp;
+    const xp = combatXp + (success ? scenarioBonusExperience(settlementDraft.group, settlementDraft.level) : 0) + extraXp;
     const gold = tokens * rules.gold + extraGold;
     if (row.character.xp + xp > 999999 || row.character.gold + gold > 999999) {
       invalid = true; row.summary.textContent = '정산 후 경험치 또는 골드가 저장 한도를 넘습니다.'; return;
@@ -788,15 +790,16 @@ async function openSettlement() {
     header.append(include, name);
     const fields = document.createElement('div'); fields.className = 'settlement-fields';
     const tokens = createSettlementNumber('돈 토큰', character.name);
-    const extraXp = createSettlementNumber('추가 보상 XP', character.name);
-    const extraGold = createSettlementNumber('추가 보상 골드', character.name);
-    fields.append(tokens.label, extraXp.label, extraGold.label);
+    const combatXp = createSettlementNumber('전투 중 획득 XP', character.name);
+    const extraXp = createSettlementNumber('추가 획득 XP', character.name);
+    const extraGold = createSettlementNumber('추가 획득 골드', character.name);
+    fields.append(combatXp.label, tokens.label, extraXp.label, extraGold.label);
     const summary = document.createElement('p'); summary.className = 'settlement-preview';
     element.append(header, fields, summary); $('settlement-rows').append(element);
-    const row = {character, element, include, tokens, extraXp, extraGold, summary};
+    const row = {character, element, include, tokens, combatXp, extraXp, extraGold, summary};
     settlementDraft.rows.push(row);
     include.addEventListener('change', settlementPreview);
-    [tokens.input, extraXp.input, extraGold.input].forEach(input => input.addEventListener('input', settlementPreview));
+    [tokens.input, combatXp.input, extraXp.input, extraGold.input].forEach(input => input.addEventListener('input', settlementPreview));
   });
   settlementPreview(); $('settlement-dialog').showModal();
 }
@@ -886,10 +889,8 @@ $('monster-form').addEventListener('submit', event => {
   group.monsters.push({id:'m-' + Date.now().toString(36) + Math.random().toString(36).slice(2), name, grade, number, level, hp:maxHp, maxHp, conditions:[]});
   save(); $('monster-dialog').close(); render();
 });
-function makeOverviewCard(c, compactItems = false) {
+function makeOverviewCard(c) {
   const card = document.createElement('article'); card.className = 'overview-card class-' + c.classId;
-  if (c.health === 0) card.classList.add('character-exhausted');
-  else if (c.maxHealth > 0 && c.health / c.maxHealth <= 0.2) card.classList.add('character-critical');
   const header = document.createElement('div'); header.className = 'overview-card-head';
   const identity = document.createElement('div'); identity.className = 'overview-identity';
   const icon = document.createElement('span'); icon.className = 'overview-icon'; icon.textContent = classes[c.classId].symbol;
@@ -902,33 +903,21 @@ function makeOverviewCard(c, compactItems = false) {
   detail.onclick = () => { state.selected = c.id; view = 'sheet'; save(); render(); };
   header.append(identity, detail); card.append(header);
   const stats = document.createElement('div'); stats.className = 'overview-stats';
-  [['health','생명력','♥'], ['xp','경험치','◆'], ['gold','골드','●']].forEach(([key, label, symbol]) => {
+  [['health','최대 생명력','♥'], ['xp','경험치','◆'], ['gold','골드','●']].forEach(([key, label, symbol]) => {
     const tile = document.createElement('div'); tile.className = 'overview-stat overview-stat-' + key;
     const title = document.createElement('div'); title.className = 'overview-stat-label'; title.textContent = symbol + ' ' + label;
     if (key === 'xp' && canLevelUp(c)) {
       const badge = document.createElement('span'); badge.className = 'xp-level-ready'; badge.textContent = '레벨업 가능'; title.append(badge);
     }
     const value = document.createElement('div');
-    const valueText = c[key] + (key === 'health' ? (compactItems ? '/' : ' / ') + c.maxHealth : '');
+    const valueText = String(key === 'health' ? c.maxHealth : c[key]);
     value.className = 'overview-stat-value' + (valueText.length > 6 ? ' stat-value-long' : '');
     value.textContent = valueText;
-    const controls = document.createElement('div'); controls.className = 'overview-stat-controls';
-    [-1,1].forEach(delta => {
-      const button = document.createElement('button'); button.textContent = delta < 0 ? '−' : '+'; button.setAttribute('aria-label', c.name + ' ' + label + (delta < 0 ? ' 감소' : ' 증가'));
-      enableHold(button, () => { const value = Math.max(0, Math.min(key === 'health' ? c.maxHealth : 999999, c[key] + delta)); if (key === 'xp') setExperience(c, value); else c[key] = value; save(); render(); });
-      controls.append(button);
-    });
     tile.append(title, value);
     if (key === 'xp') {
       const progress = document.createElement('div'); progress.className = 'xp-progress';
       renderXpProgress(progress, c);
       tile.append(progress);
-    }
-    tile.append(controls);
-    if (key === 'health') {
-      const track = document.createElement('div'); track.className = 'health-track'; track.setAttribute('aria-hidden', 'true');
-      const fill = document.createElement('span'); fill.style.width = Math.max(0, Math.min(100, c.maxHealth ? c.health / c.maxHealth * 100 : 0)) + '%';
-      track.append(fill); tile.append(track);
     }
     stats.append(tile);
   });
@@ -942,15 +931,6 @@ function makeOverviewCard(c, compactItems = false) {
   card.append(meta);
   if (c.notes.trim()) {
     const note = document.createElement('p'); note.className = 'overview-note'; note.textContent = '메모 · ' + c.notes; card.append(note);
-  }
-  if (c.health === 0) {
-    Array.from(card.children).forEach(child => { child.inert = true; });
-    const overlay = document.createElement('div'); overlay.className = 'exhausted-overlay';
-    const label = document.createElement('strong'); label.textContent = '탈진';
-    const cancel = document.createElement('button'); cancel.type = 'button'; cancel.className = 'exhausted-cancel';
-    cancel.textContent = '×'; cancel.setAttribute('aria-label', c.name + ' 탈진 취소, 생명력 1로 복원');
-    cancel.onclick = () => { c.health = 1; save(); render(); };
-    overlay.append(label, cancel); card.append(overlay);
   }
   return card;
 }
@@ -1092,7 +1072,7 @@ $('delete-character').onclick = async () => {
   const c = current(); if (!await askConfirmation('“' + c.name + '” 캐릭터를 삭제할까요? 이 작업은 되돌릴 수 없습니다.')) return;
   state.characters = state.characters.filter(x => x.id !== c.id); state.selected = null; view = 'overview'; save(); render();
 };
-['health','maxHealth','xp','gold'].forEach(key => {
+['maxHealth','xp','gold'].forEach(key => {
   $(key).addEventListener('change', e => {
     const c = current(); const max = key === 'level' ? 9 : key === 'health' ? c.maxHealth : 999999; const min = ['level','maxHealth'].includes(key) ? 1 : 0;
     const value = Math.min(max, Math.max(min, Math.floor(Number(e.target.value) || 0)));
@@ -1103,7 +1083,7 @@ $('delete-character').onclick = async () => {
 });
 document.querySelectorAll('[data-step]').forEach(button => enableHold(button, () => {
   const [key, delta] = button.dataset.step.split(':'); const c = current();
-  const value = Math.max(key === 'level' ? 1 : 0, Math.min(key === 'level' ? 9 : key === 'health' ? c.maxHealth : 999999, c[key] + Number(delta)));
+  const value = Math.max(key === 'maxHealth' ? 1 : 0, Math.min(999999, c[key] + Number(delta)));
   if (key === 'xp') setExperience(c, value); else c[key] = value;
     if (key === 'maxHealth') c.health = Math.min(c.health, c.maxHealth);
   save(); render();
