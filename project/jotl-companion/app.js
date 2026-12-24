@@ -7,6 +7,17 @@ const classes = {
   voidwarden: {name:'공허감시자', en:'Voidwarden', symbol:'☽', description:'어둠의 힘으로 전투의 흐름을 바꾸다.', hp:6},
   demolitionist: {name:'철거전문가', en:'Demolitionist', symbol:'✹', description:'장애물을 부수고 길을 만들어 나가다.', hp:8}
 };
+// Use the original class symbols when the referenced icon images can be loaded.
+const classIconFiles = {hatchet:'HA', redguard:'RG', voidwarden:'VW', demolitionist:'DE'};
+function renderClassIcon(container, classId) {
+  const info = classes[classId];
+  container.dataset.iconClass = classId;
+  container.textContent = info.symbol;
+  const icon = document.createElement('img');
+  icon.className = 'class-icon-image'; icon.alt = ''; icon.setAttribute('aria-hidden', 'true');
+  icon.onload = () => { if (container.dataset.iconClass === classId) container.replaceChildren(icon); };
+  icon.src = 'https://raw.githubusercontent.com/cmlenius/gloomhaven-card-browser/images/images/icons/characters/jotl/' + classIconFiles[classId] + '.png';
+}
 const $ = id => document.getElementById(id);
 let state = {characters:[], selected:null};
 try {
@@ -272,7 +283,7 @@ function render() {
     const info = classes[character.classId];
     const button = document.createElement('button');
     button.className = 'character-item' + (view === 'sheet' && character.id === state.selected ? ' active' : '');
-    const icon = document.createElement('span'); icon.className = 'char-icon'; icon.textContent = info.symbol;
+    const icon = document.createElement('span'); icon.className = 'char-icon'; renderClassIcon(icon, character.classId);
     const text = document.createElement('span'); text.className = 'char-text';
     const name = document.createElement('strong'); name.textContent = character.name;
     const detail = document.createElement('small'); detail.textContent = info.name + ' · 레벨 ' + character.level;
@@ -284,7 +295,7 @@ function render() {
   const info = classes[c.classId];
   $('character-name').textContent = c.name;
   $('character-subtitle').textContent = info.name;
-  $('hero-emblem').textContent = info.symbol;
+  renderClassIcon($('hero-emblem'), c.classId);
   $('sheet-level').textContent = '레벨 ' + c.level;
   $('sheet').dataset.class = c.classId;
   ['maxHealth','xp','gold','items','notes'].forEach(key => { $(key).value = c[key]; });
@@ -1109,7 +1120,7 @@ function makeOverviewCard(c) {
   const card = document.createElement('article'); card.className = 'overview-card class-' + c.classId;
   const header = document.createElement('div'); header.className = 'overview-card-head';
   const identity = document.createElement('div'); identity.className = 'overview-identity';
-  const icon = document.createElement('span'); icon.className = 'overview-icon'; icon.textContent = classes[c.classId].symbol;
+  const icon = document.createElement('span'); icon.className = 'overview-icon'; renderClassIcon(icon, c.classId);
   const info = document.createElement('div');
   const name = document.createElement('h2'); name.textContent = c.name;
   const subtitle = document.createElement('p'); subtitle.textContent = classes[c.classId].name;

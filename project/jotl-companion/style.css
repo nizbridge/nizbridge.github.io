@@ -1051,3 +1051,46 @@ html.scroll-indicator-ready::-webkit-scrollbar{width:0;height:0}
 .monster-card-art{position:absolute;right:3px;top:50%;width:100px;height:100px;background-position:center;background-repeat:no-repeat;background-size:320px 320px;transform:translateY(-50%) rotate(-90deg);opacity:.72;pointer-events:none;z-index:0}
 .monster-card-header.has-monster-art::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(35,28,24,.65),rgba(35,28,24,.25) 70%,transparent);pointer-events:none;z-index:1}
 .monster-card-header.has-monster-art>.monster-number,.monster-card-header.has-monster-art>.monster-identity,.monster-card-header.has-monster-art>.monster-remove{position:relative;z-index:2}
+
+/* Nudge the monster removal control toward the header's upper edge. */
+.monster-card-header .monster-remove{align-self:flex-start;transform:translateY(-3px)}
+
+/* Make the current scenario easy to spot in the monster toolbar. */
+#scenario-select{border:1px solid #9c713e;background:linear-gradient(180deg,#edd5a2,#c49a5f);color:#3f291b;font-weight:800;box-shadow:inset 0 1px 0 #fff1c9,0 2px 4px #40271633}
+#scenario-select:hover{background:linear-gradient(180deg,#f5dfb2,#d2aa70)}
+#scenario-select:focus-visible{outline:3px solid #744626;outline-offset:2px}
+
+/* Place the remove icon at the top-right while retaining a 44px touch target. */
+.monster-card-header{padding-right:48px}
+.monster-card-header .monster-remove,.monster-card-header.has-monster-art>.monster-remove{position:absolute;top:0;right:0;z-index:3;display:flex;align-items:flex-start;justify-content:flex-end;width:44px;height:44px;min-width:44px;min-height:44px;padding:3px 7px 0 0;line-height:1;transform:none}
+
+/* Character illustrations supplied for the overview cards. */
+.overview-card-head::after{content:'';position:absolute;inset:0 0 0 auto;width:min(52%,260px);height:100%;opacity:.88;pointer-events:none;background-repeat:no-repeat;background-size:100% 100%,cover;background-position:center,center 55%;z-index:0}
+.class-hatchet .overview-card-head::after{background-image:linear-gradient(90deg,#243c46 0%,transparent 55%,#243c4626 100%),url('assets/characters/hatchet.png')}
+.class-redguard .overview-card-head::after{background-image:linear-gradient(90deg,#512825 0%,transparent 55%,#51282526 100%),url('assets/characters/redguard.png')}
+.class-demolitionist .overview-card-head::after{background-image:linear-gradient(90deg,#52402a 0%,transparent 55%,#52402a26 100%),url('assets/characters/demolitionist.png');background-position:center,center 72%}
+.class-voidwarden .overview-card-head::after{background-image:linear-gradient(90deg,#36313f 0%,transparent 55%,#36313f26 100%),url('assets/characters/voidwarden.png')}
+.overview-card-head .overview-identity,.overview-card-head .overview-detail{position:relative;z-index:1}
+
+/* Match the original class symbols across sidebar and character views. */
+.class-icon-image{display:block;width:70%;height:70%;object-fit:contain;filter:brightness(0) invert(.9);pointer-events:none}
+
+/* Keep artwork within the frame and fade it into the class header. */
+.overview-card-head::after{inset:5px 5px 3px auto;height:auto;border-radius:2px;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 42%);mask-image:linear-gradient(90deg,transparent 0%,#000 42%)}
+
+/* Show more of each portrait, including the top of the head. */
+.overview-card-head::after{background-size:100% 100%,80% auto;background-position:center,right 15%}
+.class-demolitionist .overview-card-head::after{background-position:center,right 45%}
+
+/* Character artwork in the detail header, matching the group cards. */
+#sheet>.heading{position:relative;isolation:isolate;z-index:2}
+#sheet>.heading::after{content:'';position:absolute;inset:5px 5px 3px auto;width:min(52%,260px);border-radius:2px;opacity:.82;pointer-events:none;background-repeat:no-repeat;background-size:100% 100%,80% auto;background-position:center,right 15%;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 42%);mask-image:linear-gradient(90deg,transparent 0%,#000 42%);z-index:0}
+#sheet[data-class="hatchet"]>.heading::after{background-image:linear-gradient(90deg,#243c46 0%,transparent 55%,#243c4626 100%),url('assets/characters/hatchet.png')}
+#sheet[data-class="redguard"]>.heading::after{background-image:linear-gradient(90deg,#512825 0%,transparent 55%,#51282526 100%),url('assets/characters/redguard.png')}
+#sheet[data-class="demolitionist"]>.heading::after{background-image:linear-gradient(90deg,#52402a 0%,transparent 55%,#52402a26 100%),url('assets/characters/demolitionist.png');background-position:center,right 45%}
+#sheet[data-class="voidwarden"]>.heading::after{background-image:linear-gradient(90deg,#36313f 0%,transparent 55%,#36313f26 100%),url('assets/characters/voidwarden.png')}
+#sheet>.heading>.sheet-heading-info,#sheet>.heading>.heading-actions{position:relative;z-index:1}
+/* Leave the controls clear and blend both edges of the portrait. */
+#sheet>.heading::after{right:225px;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 30%,#000 72%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0%,#000 30%,#000 72%,transparent 100%)}
+@media(max-width:900px){#sheet>.heading::after{right:190px;width:min(30%,220px)}}
+@media(max-width:700px){#sheet>.heading::after{display:none}}
