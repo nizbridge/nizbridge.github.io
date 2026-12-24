@@ -1082,6 +1082,9 @@ html.scroll-indicator-ready::-webkit-scrollbar{width:0;height:0}
 .overview-card-head::after{background-size:100% 100%,80% auto;background-position:center,right 15%}
 .class-demolitionist .overview-card-head::after{background-position:center,right 45%}
 
+/* Keep character portraits clear of the detail button. */
+.overview-card-head::after{right:70px;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 30%,#000 75%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0%,#000 30%,#000 75%,transparent 100%)}
+
 /* Character artwork in the detail header, matching the group cards. */
 #sheet>.heading{position:relative;isolation:isolate;z-index:2}
 #sheet>.heading::after{content:'';position:absolute;inset:5px 5px 3px auto;width:min(52%,260px);border-radius:2px;opacity:.82;pointer-events:none;background-repeat:no-repeat;background-size:100% 100%,80% auto;background-position:center,right 15%;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 42%);mask-image:linear-gradient(90deg,transparent 0%,#000 42%);z-index:0}
