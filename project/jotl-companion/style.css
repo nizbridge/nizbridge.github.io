@@ -983,3 +983,71 @@ html.scroll-indicator-ready::-webkit-scrollbar{width:0;height:0}
 .overview-stat{min-height:0}
 .overview-stat-value{margin-bottom:2px}
 .overview-grid-compact .overview-stat{min-height:0}
+
+/* Player conditions: manual toggles, independent of the physical health dial. */
+.player-conditions{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:0 12px 10px}
+.player-conditions .player-condition{min-width:0;min-height:48px;justify-content:center;padding:4px 1px;white-space:nowrap;font-size:12px;line-height:1.1;touch-action:manipulation}
+.player-conditions .condition-icon{height:17px;font-size:16px;line-height:1}
+.player-conditions .condition-strengthen.active{background:#527b9b;border-color:#355c78;color:#fff}
+.overview-grid-compact .player-conditions{margin:0 8px 8px}
+@container (max-width:450px){.player-conditions{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* Monster card base stats and Strengthen. */
+.monster-base-stats{display:flex;align-items:center;gap:6px;margin-top:8px;color:#604b38;font-size:12px;font-weight:700;line-height:1.35}
+.monster-base-stat{display:flex;align-items:center;justify-content:space-between;gap:6px;flex:1;min-width:0;padding:5px 8px;border:1px solid #bfa989;border-radius:3px;background:#eadcc4;color:#65492f}
+.monster-base-stat strong{color:#3f2a1f;font-size:14px;font-variant-numeric:tabular-nums}
+.monster-base-stat.monster-shield-active{border-color:#835332;background:#69422f;color:#fff2dc;box-shadow:inset 0 0 0 1px #dfbb7d}
+.monster-base-stat.monster-shield-active strong{color:#ffe3a3}
+.condition-strengthen.active{background:#527b9b;border-color:#355c78;color:#fff}
+.monster-conditions{grid-template-columns:repeat(7,minmax(0,1fr))}
+@container (max-width:450px){.monster-conditions{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.monster-base-stat{flex-wrap:wrap}
+.monster-base-stat strong{overflow-wrap:anywhere}
+.monster-health-correction{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:8px;padding:7px 9px;border:1px solid #b57754;border-radius:4px;background:#fae6d3;color:#703a27;font-size:12px;font-weight:800}
+.monster-health-correction button{min-height:40px;padding:6px 9px;border:1px solid #a46b4e;border-radius:4px;background:#fff8eb;color:#703a27;font-size:12px;font-weight:800}
+
+/* Monster queue in the add dialog. */
+#monster-dialog .monster-queue-add,#monster-dialog .monster-queue{grid-column:1/-1}
+#monster-dialog .monster-queue-add button{width:100%;min-height:48px;font-weight:800}
+.monster-queue{padding:12px;border:1px solid #bea889;border-radius:5px;background:#e5d7bf}
+.monster-queue-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#523a29}
+.monster-queue-heading span{font-size:12px;font-weight:800;color:#745234}
+.monster-queue p{margin:10px 0 0;font-size:13px;color:#705d49}
+.monster-queue p[hidden]{display:none}
+.monster-queue ul{display:grid;gap:6px;max-height:210px;overflow:auto;list-style:none;margin:10px 0 0;padding:0}
+.monster-queue ul:empty{display:none}
+.monster-queue-row{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:4px 6px 4px 10px;border:1px solid #ccb798;border-radius:4px;background:#f9f2e6;color:#473328;font-size:14px;font-weight:700}
+.monster-queue-row span{min-width:0;overflow-wrap:anywhere}
+.monster-queue-remove{flex:none;width:40px;height:40px;border:1px solid #c8b399;border-radius:4px;background:#f1e5d2;color:#704533;font-size:24px;line-height:1}
+
+/* Keep the add-monster dialog compact and use a single scrolling area. */
+#monster-dialog{width:min(820px,94vw);max-height:min(90dvh,850px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#9f8059 #e5d7bf}
+#monster-dialog .monster-form{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 14px}
+#monster-dialog .monster-dialog-header{position:sticky;top:-1px;z-index:2;align-self:start}
+#monster-dialog .monster-queue ul{grid-template-columns:repeat(2,minmax(0,1fr));max-height:none;overflow:visible}
+@media(max-width:600px){
+  #monster-dialog .monster-form{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #monster-dialog .monster-dialog-header,#monster-dialog .dialog-actions{grid-column:1/-1}
+  #monster-dialog .monster-queue ul{grid-template-columns:1fr}
+}
+
+/* Permanent attack effects from the monster stat card. */
+.monster-attack-effects{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:8px;padding:6px 8px;border:1px solid #bc9771;border-radius:4px;background:#ead9be;color:#63402b;font-size:12px;font-weight:800}
+.monster-attack-effects-label{margin-right:2px}
+.monster-attack-effect{display:inline-flex;align-items:center;min-height:25px;padding:3px 9px;border:1px solid #7b4936;border-radius:3px;background:#724231;color:#fff6e7;font-size:13px;font-weight:800;line-height:1.2}
+
+.monster-death-effect{margin-top:8px;padding:7px 8px;border:1px solid #b87a55;border-radius:4px;background:#f5dfca;color:#753923;font-size:12px;font-weight:800;line-height:1.4}
+.monster-defeated-effect{max-width:90%;padding:8px 10px;border:1px solid #e5b982;border-radius:4px;background:#633c2f;color:#fff3dc;font-size:14px;font-weight:800;line-height:1.4;text-align:center}
+
+.monster-attack-effects{min-height:39px}
+.monster-attack-effect-empty{color:#765d49;font-size:13px;font-weight:700}
+
+
+/* Keep all group header actions aligned at the same touch-friendly height. */
+.group-heading-actions button{box-sizing:border-box;height:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;line-height:1.2}
+
+/* Rotate only the card illustration; controls and text stay upright. */
+.monster-card-header.has-monster-art{overflow:hidden}
+.monster-card-art{position:absolute;right:3px;top:50%;width:100px;height:100px;background-position:center;background-repeat:no-repeat;background-size:320px 320px;transform:translateY(-50%) rotate(-90deg);opacity:.72;pointer-events:none;z-index:0}
+.monster-card-header.has-monster-art::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(35,28,24,.65),rgba(35,28,24,.25) 70%,transparent);pointer-events:none;z-index:1}
+.monster-card-header.has-monster-art>.monster-number,.monster-card-header.has-monster-art>.monster-identity,.monster-card-header.has-monster-art>.monster-remove{position:relative;z-index:2}

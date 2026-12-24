@@ -1,5 +1,6 @@
 'use strict';
 const KEY = 'jotl-character-journal-v1';
+const playerConditionKeys = ['poison','wound','stun','disarm','muddle','immobilize','strengthen'];
 const classes = {
   hatchet: {name:'도끼투척수', en:'Hatchet', symbol:'⚒', description:'멀리서 날리는 날카로운 한 방.', hp:8},
   redguard: {name:'적위병', en:'Red Guard', symbol:'✥', description:'동료를 지키며 전장을 이끄는 방패.', hp:10},
@@ -54,6 +55,8 @@ function createItemSlotIcon(id) {
 }
 function normalize(c) {
   if (typeof c.resting !== 'boolean') c.resting = false;
+  if (!Array.isArray(c.playerConditions)) c.playerConditions = [];
+  c.playerConditions = [...new Set(c.playerConditions.filter(key => playerConditionKeys.includes(key)))];
   if (!Number.isInteger(c.bonusPerks) || c.bonusPerks < 0) c.bonusPerks = 0;
   if (!Array.isArray(c.selectedItems)) c.selectedItems = [];
   if (!Array.isArray(c.equippedItems)) c.equippedItems = [];
@@ -434,23 +437,50 @@ function monsterTypeColor(name) {
   for (const character of key) hash = (hash * 31 + character.codePointAt(0)) >>> 0;
   return 'hsl(' + (hash % 360) + ' 28% 86%)';
 }
+// Card artwork is displayed from the user-referenced Gloomhaven Cards site.
+const monsterArtworkSlugs = {
+  '버믈링 강습병':'vermling-raider', '버믈링 정찰병':'vermling-scout', '추종자':'zealot',
+  '거대 독사':'giant-viper', '돌 골렘':'stone-golem', '혼돈 악마':'chaos-demon',
+  '핏빛 변이체':'blood-monstrosity', '쥐 변이체':'rat-monstrosity', '검은 찌꺼기':'black-sludge',
+  '검은 임프':'black-imp', '핏빛 임프':'blood-imp', '살아있는 시체':'living-corpse',
+  '살아있는 영혼':'living-spirit', '핏빛 종양':'blood-tumor', '핏빛 공포':'blood-horror',
+  '교단의 수장':'first-of-the-order'
+};
+function monsterArtwork(name) {
+  const slug = monsterArtworkSlugs[monsterNameKey(name)];
+  return slug ? 'https://raw.githubusercontent.com/cmlenius/gloomhaven-card-browser/images/images/monster-stat-cards/jaws-of-the-lion/jl-' + slug + '-0.png' : '';
+}
+const scenario22Golem = '돌 골렘 (22번 보스)'; // 기존 저장 데이터의 내부 식별자
+function isSpecialGolem(name) { return name === scenario22Golem; }
+function isTrueBoss(name) { return Object.hasOwn(bossHealthPerCharacter, name) && !isSpecialGolem(name); }
+function monsterDisplayName(name) { return isSpecialGolem(name) ? '돌 골렘 (22번 특수)' : name; }
+function initialMonsterHealth(name, level, grade, playerCount) {
+  if (Object.hasOwn(bossHealthPerCharacter, name)) return bossHealthPerCharacter[name][level] * playerCount;
+  return monsterHealth[name]?.[level]?.[grade === 'elite' ? 1 : 0];
+}
 function selectedMonsterName() {
   return ($('monster-name').value === customMonster ? $('monster-custom-name').value : $('monster-name').value).trim().replace(/\s+/g, ' ');
 }
 function updateMonsterHealth() {
   const level = Number($('monster-level').value);
-  const grade = $('monster-grade').value;
   const name = selectedMonsterName();
-  const boss = Object.hasOwn(bossHealthPerCharacter, name);
-  const table = monsterHealth[name];
-  $('monster-grade').disabled = boss;
-  const hp = boss ? bossHealthPerCharacter[name][level] * state.groups.find(g => g.id === state.selectedGroup).playerCount : table && table[level] && table[level][grade === 'elite' ? 1 : 0];
+  const boss = isTrueBoss(name);
+  const specialGolem = isSpecialGolem(name);
+  if (specialGolem) $('monster-grade').value = 'elite';
+  const grade = boss ? 'boss' : $('monster-grade').value;
+  const group = state.groups.find(g => g.id === state.selectedGroup);
+  $('monster-grade').disabled = boss || specialGolem;
+  const hp = initialMonsterHealth(name, level, grade, group.playerCount);
   $('monster-max').value = hp || '';
+  const defaults = getMonsterBaseStats({name, level, grade, playerCountAtSpawn:group.playerCount >= 1 && group.playerCount <= 4 ? group.playerCount : undefined});
+  $('monster-attack').value = defaults && Number.isInteger(defaults.attack) ? defaults.attack : '';
+  $('monster-move').value = defaults && Number.isInteger(defaults.movement) ? defaults.movement : '';
 }
+let pendingMonsters = [];
 function updateMonsterNumbers() {
   const group = state.groups.find(g => g.id === state.selectedGroup);
   const name = selectedMonsterName();
-  const used = new Set(group.monsters.filter(m => monsterNameKey(m.name) === monsterNameKey(name)).map(m => m.number));
+  const used = new Set([...group.monsters, ...pendingMonsters].filter(m => monsterNameKey(m.name) === monsterNameKey(name)).map(m => m.number));
   const select = $('monster-number');
   const limit = name ? (monsterNumberLimit[name] || 10) : 0;
   const previous = select.value;
@@ -518,21 +548,23 @@ $('scenario-start').addEventListener('click', async () => {
   for (const entry of scenario.initial) {
     const grade = entry['player' + group.playerCount] || entry.type;
     if (!grade) continue;
-    const isBoss = grade === 'boss';
-    const hp = isBoss ? bossHealthPerCharacter[entry.name]?.[level] * group.playerCount : monsterHealth[entry.name]?.[level]?.[grade === 'elite' ? 1 : 0];
+    const isScaled = Object.hasOwn(bossHealthPerCharacter, entry.name);
+    const hp = initialMonsterHealth(entry.name, level, grade, group.playerCount);
     const used = new Set(created.filter(m => monsterNameKey(m.name) === monsterNameKey(entry.name)).map(m => m.number));
     const limit = monsterNumberLimit[entry.name] || 10;
     let number = 1; while (number <= limit && used.has(number)) number++;
     if (!Number.isInteger(hp) || hp < 1 || number > limit) { showNotice('시작 방의 몬스터 정보가 올바르지 않아 배치하지 못했습니다.'); return; }
-    created.push({id:'m-' + Date.now().toString(36) + Math.random().toString(36).slice(2), name:entry.name, grade, number, level, hp, maxHp:hp, conditions:[]});
+    created.push({id:'m-' + Date.now().toString(36) + Math.random().toString(36).slice(2), name:entry.name, grade, number, level, hp, maxHp:hp, conditions:[], ...(isScaled ? {playerCountAtSpawn:group.playerCount} : {})});
   }
   if (!await askConfirmation('시나리오 ' + id + '의 시작 방 몬스터 ' + created.length + '마리를 배치합니다.\n\n현재 그룹에 등록된 몬스터 ' + group.monsters.length + '마리는 삭제됩니다.\n계속할까요?')) return;
   group.monsters = created; group.scenarioId = id; group.scenarioSelection = id; group.settlementDone = false; save(); render();
 });
 const monsterConditions = [
   ['poison','☠','중독'], ['wound','✦','부상'], ['stun','✹','기절'],
-  ['disarm','⚔','무장해제'], ['muddle','？','혼란'], ['immobilize','⛓','이동불가']
+  ['disarm','⚔','무장해제'], ['muddle','？','혼란'], ['immobilize','⛓','이동불가'],
+  ['strengthen','✧','강화']
 ];
+const playerConditions = [...monsterConditions];
 const scenarioRules = [
   {gold:2, trap:2, xp:4}, {gold:2, trap:3, xp:6},
   {gold:3, trap:4, xp:8}, {gold:3, trap:5, xp:10},
@@ -541,6 +573,63 @@ const scenarioRules = [
 ];
 function scenarioBonusExperience(group, level) {
   return ['1','2'].includes(group.scenarioId) ? 0 : scenarioRules[level].xp;
+}
+function getMonsterBaseStats(monster) {
+  const table = monsterBaseStats[monster.name];
+  const specialGolem = isSpecialGolem(monster.name);
+  const gradeMatches = specialGolem ? ['elite','boss'].includes(monster.grade) : (monster.grade === 'boss') === isTrueBoss(monster.name);
+  const compatible = table && gradeMatches && Number.isInteger(monster.level) && table[monster.level];
+  const row = compatible ? table[monster.level][specialGolem ? 0 : monster.grade === 'elite' ? 1 : 0] : null;
+  const hasAttackOverride = Number.isInteger(monster.baseAttackOverride);
+  const hasMoveOverride = Number.isInteger(monster.baseMovementOverride);
+  if (!row && !hasAttackOverride && !hasMoveOverride) return null;
+  let movement = row ? row[0] : undefined;
+  let attack = row ? row[1] : undefined;
+  if (typeof attack === 'string' && /^C(?:[+-]\d+)?$/.test(attack)) {
+    const modifier = Number(attack.slice(1) || 0);
+    attack = Number.isInteger(monster.playerCountAtSpawn)
+      ? monster.playerCountAtSpawn + modifier
+      : '참여 인원' + (modifier > 0 ? '+' + modifier : modifier < 0 ? String(modifier) : '');
+  }
+  if (hasAttackOverride) attack = monster.baseAttackOverride;
+  if (hasMoveOverride) movement = monster.baseMovementOverride;
+  return {movement, attack};
+}
+function getMonsterBaseShield(monster) {
+  if (!Number.isInteger(monster.level) || monster.level < 0 || monster.level > 7 || !monsterBaseStats[monster.name]) return null;
+  const specialGolem = isSpecialGolem(monster.name);
+  if (specialGolem && !['elite', 'boss'].includes(monster.grade)) return null;
+  if (!specialGolem && !['normal', 'elite', 'boss'].includes(monster.grade)) return null;
+  const key = specialGolem ? '돌 골렘' : monster.name;
+  return monsterBaseShields[key]?.[monster.level]?.[specialGolem || monster.grade === 'elite' ? 1 : 0] ?? 0;
+}
+// Permanent attack conditions printed on Jaws of the Lion monster stat cards.
+function getMonsterAttackEffects(monster) {
+  const {name, level, grade} = monster;
+  if (!Number.isInteger(level) || level < 0 || level > 7 || !['normal', 'elite'].includes(grade)) return [];
+  const elite = grade === 'elite';
+  if (name === '거대 독사' || name === '거대 독사 (21번 특수)') return ['중독'];
+  if (name === '혼돈 악마') return ['혼란'];
+  if (name === '추종자' && level >= (elite ? 1 : 3)) return ['부상'];
+  if (name === '검은 찌꺼기' && level >= (elite ? 3 : 5)) return ['중독'];
+  if (name === '검은 임프' && level >= (elite ? 0 : 1)) return ['중독'];
+  if (name === '핏빛 임프' && level >= (elite ? 0 : 1)) return ['혼란'];
+  if (name === '살아있는 시체' && level >= (elite ? 4 : 6)) return ['중독'];
+  return [];
+}
+function getMonsterDeathEffect(monster) {
+  const {name, level, grade} = monster;
+  if (!Number.isInteger(level) || level < 0 || level > 7 || !['normal', 'elite'].includes(grade)) return '';
+  if (name === '쥐 변이체') {
+    const damage = (grade === 'elite' ? [1,2,2,2,3,3,3,4] : [1,1,1,2,2,2,3,3])[level];
+    return '처치 시 인접한 모든 캐릭터·몬스터에게 피해 ' + damage;
+  }
+  if (name === '쥐 변이체 (16번 특수 1)' || name === '쥐 변이체 (16번 특수 2)') return '처치 효과: 시나리오 16 특수 규칙 확인';
+  if (name === '핏빛 변이체') {
+    const damage = (grade === 'elite' ? [1,3,3,4,4,5,5,5] : [1,2,2,3,3,3,3,4])[level];
+    return '처치 시 인접한 모든 캐릭터·몬스터에게 피해 ' + damage;
+  }
+  return '';
 }
 function renderScenarioRules(level) {
   const rules = scenarioRules[level];
@@ -576,7 +665,7 @@ function renderMonsters(group) {
   select.replaceChildren();
   const placeholder = document.createElement('option'); placeholder.value = ''; placeholder.textContent = '몬스터 선택'; select.append(placeholder);
   const names = group.scenarioId ? scenarioData[group.scenarioId].monsters : [...new Set([...monsterCatalog, ...group.monsters.map(m => m.name)])];
-  names.forEach(name => { const option = document.createElement('option'); option.value = name; option.textContent = Object.hasOwn(bossHealthPerCharacter, name) ? '???' : name; select.append(option); });
+  names.forEach(name => { const option = document.createElement('option'); option.value = name; option.textContent = isTrueBoss(name) ? '???' : monsterDisplayName(name); select.append(option); });
   if (!group.scenarioId) { const custom = document.createElement('option'); custom.value = customMonster; custom.textContent = '직접 입력'; select.append(custom); }
   select.value = ((!group.scenarioId && previous === customMonster) || names.includes(previous)) ? previous : '';
   if (previousLevel !== String(group.monsterLevel) || previous !== select.value || (!isScenarioLevelLocked(group) && Object.hasOwn(bossHealthPerCharacter, select.value))) updateMonsterHealth();
@@ -588,11 +677,21 @@ function renderMonsters(group) {
   );
   sortedMonsters.forEach(monster => {
     const card = document.createElement('article');
-    card.className = 'monster-card ' + (monster.grade === 'boss' ? 'monster-boss' : monster.grade === 'elite' ? 'monster-elite' : 'monster-normal') + (monster.hp === 0 ? ' monster-defeated' : '');
+    const displayName = monsterDisplayName(monster.name);
+    const displayGrade = isSpecialGolem(monster.name) ? 'elite' : monster.grade;
+    card.className = 'monster-card ' + (displayGrade === 'boss' ? 'monster-boss' : displayGrade === 'elite' ? 'monster-elite' : 'monster-normal') + (monster.hp === 0 ? ' monster-defeated' : '');
     const header = document.createElement('div'); header.className = 'monster-card-header';
     header.style.backgroundColor = monsterTypeColor(monster.name);
+    const artwork = monsterArtwork(monster.name);
+    let artworkLayer = null;
+    if (artwork) {
+      artworkLayer = document.createElement('span'); artworkLayer.className = 'monster-card-art';
+      artworkLayer.setAttribute('aria-hidden', 'true');
+      artworkLayer.style.backgroundImage = 'url("' + artwork + '")';
+      header.classList.add('has-monster-art');
+    }
     const number = document.createElement('select'); number.className = 'monster-number monster-number-select';
-    number.setAttribute('aria-label', monster.name + ' 번호 변경');
+    number.setAttribute('aria-label', displayName + ' 번호 변경');
     number.title = '몬스터 번호 변경';
     const limit = monsterNumberLimit[monster.name] || 10;
     const usedNumbers = new Set(group.monsters.filter(m => m.id !== monster.id && monsterNameKey(m.name) === monsterNameKey(monster.name)).map(m => m.number));
@@ -610,10 +709,10 @@ function renderMonsters(group) {
       monster.number = value; save(); render();
     };
     const identity = document.createElement('div'); identity.className = 'monster-identity';
-    const name = document.createElement('strong'); name.textContent = monster.name;
+    const name = document.createElement('strong'); name.textContent = displayName;
     const badges = document.createElement('div'); badges.className = 'monster-badges';
     const grade = document.createElement('span'); grade.className = 'monster-grade-badge';
-    grade.textContent = monster.grade === 'boss' ? '보스' : monster.grade === 'elite' ? '정예' : '일반';
+    grade.textContent = displayGrade === 'boss' ? '보스' : displayGrade === 'elite' ? '정예' : '일반';
     badges.append(grade);
     if (Number.isInteger(monster.level)) {
       const level = document.createElement('span'); level.className = 'monster-level-badge';
@@ -621,26 +720,52 @@ function renderMonsters(group) {
       badges.append(level);
     }
     identity.append(name, badges);
-    const remove = document.createElement('button'); remove.type = 'button'; remove.className = 'monster-remove'; remove.textContent = '×'; remove.setAttribute('aria-label', monster.name + ' ' + monster.number + '번 삭제');
+    const remove = document.createElement('button'); remove.type = 'button'; remove.className = 'monster-remove'; remove.textContent = '×'; remove.setAttribute('aria-label', displayName + ' ' + monster.number + '번 삭제');
     remove.onclick = async () => {
-      if (!await askConfirmation(monster.name + ' ' + monster.number + '번을 목록에서 제거할까요?')) return;
+      if (!await askConfirmation(displayName + ' ' + monster.number + '번을 목록에서 제거할까요?')) return;
       group.monsters = group.monsters.filter(m => m.id !== monster.id); save(); render();
     };
     header.append(number, identity, remove);
+    if (artworkLayer) header.append(artworkLayer);
+    const baseStats = getMonsterBaseStats(monster);
+    const attributes = document.createElement('div'); attributes.className = 'monster-base-stats';
+    attributes.title = '몬스터의 기본 수치입니다. 실제 이동과 공격은 능력 카드의 행동 및 보정을 확인하세요.';
+    if (baseStats && typeof baseStats.attack === 'string') attributes.title += ' 참여 인원은 이 보스가 등장할 당시의 인원입니다.';
+    if (baseStats) {
+      const attack = document.createElement('span'); attack.className = 'monster-base-stat';
+      const attackLabel = document.createElement('span'); attackLabel.textContent = '공격';
+      const attackValue = document.createElement('strong'); attackValue.textContent = baseStats.attack === undefined ? '미입력' : baseStats.attack === null ? '—' : String(baseStats.attack);
+      attack.append(attackLabel, attackValue);
+      const movement = document.createElement('span'); movement.className = 'monster-base-stat';
+      const movementLabel = document.createElement('span'); movementLabel.textContent = '이동';
+      const movementValue = document.createElement('strong'); movementValue.textContent = baseStats.movement === undefined ? '미입력' : baseStats.movement === null ? '—' : String(baseStats.movement);
+      movement.append(movementLabel, movementValue);
+      const shield = document.createElement('span'); shield.className = 'monster-base-stat monster-shield-stat';
+      const shieldLabel = document.createElement('span'); shieldLabel.textContent = '방어';
+      const shieldValue = document.createElement('strong');
+      const shieldAmount = getMonsterBaseShield(monster);
+      if (shieldAmount > 0) shield.classList.add('monster-shield-active');
+      shieldValue.textContent = shieldAmount === null ? '—' : String(shieldAmount);
+      shield.title = '상시 방어. 공격 피해에 적용하며 함정과 부상 피해에는 적용하지 않습니다.';
+      shield.append(shieldLabel, shieldValue);
+      attributes.append(attack, movement, shield);
+    } else {
+      attributes.textContent = '공격·이동·방어: 실물 카드 확인';
+    }
     const health = document.createElement('div'); health.className = 'monster-health';
-    health.setAttribute('aria-label', monster.name + ' ' + monster.number + '번 생명력 ' + monster.hp + ' / ' + monster.maxHp);
-    const minus = document.createElement('button'); minus.type = 'button'; minus.textContent = '−1'; minus.setAttribute('aria-label', monster.name + ' ' + monster.number + '번 체력 1 감소');
+    health.setAttribute('aria-label', displayName + ' ' + monster.number + '번 생명력 ' + monster.hp + ' / ' + monster.maxHp);
+    const minus = document.createElement('button'); minus.type = 'button'; minus.textContent = '−1'; minus.setAttribute('aria-label', displayName + ' ' + monster.number + '번 체력 1 감소');
     minus.disabled = monster.hp === 0;
     enableHold(minus, () => { monster.hp = Math.max(0, monster.hp - 1); save(); render(); });
     const value = document.createElement('div'); value.className = 'monster-health-value' + (String(monster.hp).length + String(monster.maxHp).length > 5 ? ' monster-health-long' : '');
     const hp = document.createElement('strong'); hp.textContent = monster.hp;
     const maximum = document.createElement('span'); maximum.textContent = ' / ' + monster.maxHp;
     value.append(hp, maximum);
-    const plus = document.createElement('button'); plus.type = 'button'; plus.textContent = '+1'; plus.setAttribute('aria-label', monster.name + ' ' + monster.number + '번 체력 1 증가');
+    const plus = document.createElement('button'); plus.type = 'button'; plus.textContent = '+1'; plus.setAttribute('aria-label', displayName + ' ' + monster.number + '번 체력 1 증가');
     plus.disabled = monster.hp >= monster.maxHp;
     enableHold(plus, () => { monster.hp = Math.min(monster.maxHp, monster.hp + 1); save(); render(); });
     health.append(minus, value, plus);
-    const conditions = document.createElement('div'); conditions.className = 'monster-conditions'; conditions.setAttribute('aria-label', monster.name + ' ' + monster.number + '번 상태 이상');
+    const conditions = document.createElement('div'); conditions.className = 'monster-conditions'; conditions.setAttribute('aria-label', displayName + ' ' + monster.number + '번 상태 이상');
     const immunities = Object.hasOwn(bossImmunities, monster.name) ? bossImmunities[monster.name] : [];
     monsterConditions.forEach(([key, symbol, label]) => {
       const button = document.createElement('button'); button.type = 'button';
@@ -658,18 +783,68 @@ function renderMonsters(group) {
       };
       conditions.append(button);
     });
-    card.append(header, health, conditions);
+    card.append(header, attributes);
+    const attackEffects = getMonsterAttackEffects(monster);
+    if (monsterNameKey(monster.name) === '쥐 변이체' && monster.grade === 'elite' && Number.isInteger(monster.level) && monster.level >= 1 && monster.level <= 7) attackEffects.push('유리함');
+    const defenderDisadvantage = monster.name === '검은 임프' && monster.grade === 'elite' && Number.isInteger(monster.level) && monster.level >= 3 && monster.level <= 7;
+    const deathEffect = getMonsterDeathEffect(monster);
+    const deathBadge = monster.name === '쥐 변이체 (16번 특수 1)' || monster.name === '쥐 변이체 (16번 특수 2)' ? '처치 효과' : '처치피해';
+    {
+      const effects = document.createElement('div'); effects.className = 'monster-attack-effects';
+      const known = Object.hasOwn(monsterBaseStats, monster.name) && Number.isInteger(monster.level) && monster.level >= 0 && monster.level <= 7;
+      const value = [...attackEffects, ...(deathEffect ? [deathBadge] : []), ...(defenderDisadvantage ? ['이 몬스터를 공격할 때 불리함'] : [])].join(', ') || (known ? '없음' : '확인 필요');
+      effects.setAttribute('aria-label', '기본 공격 효과: ' + value);
+      const label = document.createElement('span'); label.className = 'monster-attack-effects-label'; label.textContent = '공격 효과';
+      effects.append(label);
+      if (!attackEffects.length && !deathEffect && !defenderDisadvantage) {
+        const empty = document.createElement('span'); empty.className = 'monster-attack-effect-empty'; empty.textContent = value; effects.append(empty);
+      }
+      attackEffects.forEach(effect => {
+        const badge = document.createElement('span'); badge.className = 'monster-attack-effect';
+        badge.textContent = effect; badge.title = '이 몬스터의 모든 공격에 적용'; effects.append(badge);
+      });
+      if (deathEffect) {
+        const badge = document.createElement('span'); badge.className = 'monster-attack-effect monster-death-badge';
+        badge.textContent = deathBadge; badge.title = deathEffect; effects.append(badge);
+      }
+      if (defenderDisadvantage) {
+        const badge = document.createElement('span'); badge.className = 'monster-attack-effect';
+        badge.textContent = '공격자 불리함'; badge.title = '이 몬스터를 공격하는 적은 불리함을 받습니다.'; effects.append(badge);
+      }
+      card.append(effects);
+    }
+    card.append(health, conditions);
+    if (monster.name === '살아있는 영혼' && monster.grade === 'elite' && monster.level === 6 && monster.maxHp === 11) {
+      const correction = document.createElement('div'); correction.className = 'monster-health-correction';
+      const message = document.createElement('span'); message.textContent = '정예 레벨 6 기본 최대 체력 13 · 현재 체력 확인';
+      const apply = document.createElement('button'); apply.type = 'button'; apply.textContent = '최대 13 적용';
+      apply.setAttribute('aria-label', displayName + ' ' + monster.number + '번의 기본 최대 체력 13 적용');
+      apply.onclick = () => { monster.maxHp = 13; monster.hp = Math.min(13, monster.hp + 2); save(); render(); };
+      correction.append(message, apply); card.append(correction);
+    }
+    if (monster.name === '거대 독사 (21번 특수)' && monster.maxHp !== 1) {
+      const correction = document.createElement('div'); correction.className = 'monster-health-correction';
+      const message = document.createElement('span'); message.textContent = '특수 독사 최대 체력 1 · 현재 체력 확인';
+      const apply = document.createElement('button'); apply.type = 'button'; apply.textContent = '최대 1 적용';
+      apply.setAttribute('aria-label', displayName + ' ' + monster.number + '번 최대 체력을 1로 적용');
+      apply.onclick = () => { monster.maxHp = 1; monster.hp = Math.min(monster.hp, 1); save(); render(); };
+      correction.append(message, apply); card.append(correction);
+    }
     if (monster.hp === 0) {
       Array.from(card.children).forEach(child => { child.inert = true; });
       const overlay = document.createElement('div'); overlay.className = 'monster-defeated-overlay';
       const label = document.createElement('strong'); label.textContent = '처치됨';
       const cancel = document.createElement('button'); cancel.type = 'button'; cancel.className = 'exhausted-cancel';
-      cancel.textContent = '×'; cancel.setAttribute('aria-label', monster.name + ' ' + monster.number + '번 처치 취소, 생명력 1로 복원');
+      cancel.textContent = '×'; cancel.setAttribute('aria-label', displayName + ' ' + monster.number + '번 처치 취소, 생명력 1로 복원');
       cancel.onclick = () => { monster.hp = 1; save(); render(); };
       const removeDefeated = document.createElement('button'); removeDefeated.type = 'button'; removeDefeated.className = 'monster-defeated-remove';
       removeDefeated.textContent = '목록에서 제거';
       removeDefeated.onclick = remove.onclick;
-      overlay.append(label, cancel, removeDefeated); card.append(overlay);
+      overlay.append(label);
+      if (deathEffect) {
+        const death = document.createElement('span'); death.className = 'monster-defeated-effect'; death.textContent = deathEffect; overlay.append(death);
+      }
+      overlay.append(cancel, removeDefeated); card.append(overlay);
     }
     list.append(card);
   });
@@ -767,13 +942,16 @@ function settlementPreview() {
   $('apply-settlement').disabled = !outcome || invalid || results.length === 0;
   return !outcome || invalid || results.length === 0 ? null : results;
 }
+function clearGroupPlayerConditions(groupId) {
+  state.characters.filter(character => character.groupId === groupId).forEach(character => { character.playerConditions = []; });
+}
 async function openSettlement() {
   const group = state.groups.find(g => g.id === state.selectedGroup);
   if (group.settlementDone) return;
   const characters = state.characters.filter(c => c.groupId === group.id);
   if (!characters.length) {
     if (!await askConfirmation('정산할 캐릭터가 없습니다. 현재 그룹의 몬스터를 모두 정리하고 시나리오를 종료할까요?')) return;
-    group.monsters = []; group.settlementDone = true; group.lastScenarioId = group.scenarioId; group.scenarioSelection = group.scenarioId || group.scenarioSelection || ''; group.scenarioId = null; group.difficultyChosen = false; save(); render(); return;
+    clearGroupPlayerConditions(group.id); group.monsters = []; group.settlementDone = true; group.lastScenarioId = group.scenarioId; group.scenarioSelection = group.scenarioId || group.scenarioSelection || ''; group.scenarioId = null; group.difficultyChosen = false; save(); render(); return;
   }
   settlementDraft = {group, level:group.monsterLevel, outcome:'', rows:[]};
   $('settlement-success').setAttribute('aria-pressed', 'false');
@@ -846,6 +1024,7 @@ $('settlement-form').addEventListener('submit', event => {
   if (settlementDraft.outcome === 'success' && settlementDraft.group.scenarioId && !settlementDraft.group.completedScenarios.includes(settlementDraft.group.scenarioId)) {
     settlementDraft.group.completedScenarios.push(settlementDraft.group.scenarioId);
   }
+  clearGroupPlayerConditions(settlementDraft.group.id);
   settlementDraft.group.monsters = [];
   settlementDraft.group.settlementDone = true;
   settlementDraft.group.lastScenarioId = settlementDraft.group.scenarioId;
@@ -865,15 +1044,49 @@ $('settlement-form').addEventListener('submit', event => {
     $('level-up-dialog').showModal();
   }
 });
-$('open-monster-dialog').onclick = () => { updateMonsterNumbers(); updateMonsterHealth(); $('monster-dialog').showModal(); };
+function renderPendingMonsters() {
+  const list = $('monster-queue-list'); list.replaceChildren();
+  $('monster-queue-count').textContent = pendingMonsters.length + '마리';
+  $('monster-queue-empty').hidden = pendingMonsters.length > 0;
+  $('confirm-monster-dialog').disabled = pendingMonsters.length === 0;
+  pendingMonsters.forEach(monster => {
+    const row = document.createElement('li'); row.className = 'monster-queue-row';
+    const label = document.createElement('span');
+    const grade = monster.grade === 'boss' ? '보스' : monster.grade === 'elite' ? '정예' : '일반';
+    label.textContent = monsterDisplayName(monster.name) + ' · ' + grade + ' · ' + monster.number + '번';
+    const remove = document.createElement('button'); remove.type = 'button'; remove.className = 'monster-queue-remove';
+    remove.textContent = '×'; remove.setAttribute('aria-label', label.textContent + ' 목록에서 삭제');
+    remove.onclick = () => { pendingMonsters = pendingMonsters.filter(item => item.id !== monster.id); renderPendingMonsters(); updateMonsterNumbers(); };
+    row.append(label, remove); list.append(row);
+  });
+}
+$('open-monster-dialog').onclick = () => { pendingMonsters = []; renderPendingMonsters(); updateMonsterNumbers(); updateMonsterHealth(); $('monster-dialog').showModal(); };
 $('close-monster-dialog').onclick = $('cancel-monster-dialog').onclick = () => $('monster-dialog').close();
+$('monster-dialog').addEventListener('close', () => { pendingMonsters = []; });
+$('confirm-monster-dialog').onclick = () => {
+  const group = state.groups.find(g => g.id === state.selectedGroup);
+  if (!pendingMonsters.length || !group) return;
+  const used = new Set(group.monsters.map(m => monsterNameKey(m.name) + ':' + m.number));
+  if (pendingMonsters.some(m => used.has(monsterNameKey(m.name) + ':' + m.number) || (group.scenarioId && !scenarioData[group.scenarioId].monsters.includes(m.name)))) {
+    showNotice('몬스터 목록이 변경되었습니다. 번호와 시나리오를 확인해 주세요.'); return;
+  }
+  group.monsters.push(...pendingMonsters); group.settlementDone = false;
+  pendingMonsters = []; save(); $('monster-dialog').close(); render();
+};
 $('monster-form').addEventListener('submit', event => {
   event.preventDefault();
   const name = selectedMonsterName();
-  const grade = Object.hasOwn(bossHealthPerCharacter, name) ? 'boss' : $('monster-grade').value;
+  const grade = isSpecialGolem(name) ? 'elite' : isTrueBoss(name) ? 'boss' : $('monster-grade').value;
   const number = Number($('monster-number').value);
   const level = Number($('monster-level').value);
   const maxHp = Number($('monster-max').value);
+  const attackInput = $('monster-attack').value;
+  const movementInput = $('monster-move').value;
+  const attack = attackInput === '' ? null : Number(attackInput);
+  const movement = movementInput === '' ? null : Number(movementInput);
+  if ([attack, movement].some(value => value !== null && (!Number.isInteger(value) || value < 0 || value > 9999))) {
+    showNotice('기본 공격력과 이동력은 0부터 9999까지 정수로 입력해 주세요.'); return;
+  }
   if (!name || name.length > 40 || !['normal','elite','boss'].includes(grade) || !Number.isInteger(number) || number < 1 || number > 10 || !Number.isInteger(level) || level < 0 || level > 7 || !Number.isInteger(maxHp) || maxHp < 1 || maxHp > 9999) {
     showNotice('몬스터 이름, 등급, 번호와 최대 체력을 확인해 주세요.'); return;
   }
@@ -882,12 +1095,15 @@ $('monster-form').addEventListener('submit', event => {
   if (number > (monsterNumberLimit[name] || 10)) {
     showNotice('이 몬스터 종류에서 사용할 수 없는 번호입니다.'); return;
   }
-  if (group.monsters.some(m => monsterNameKey(m.name) === monsterNameKey(name) && m.number === number)) {
+  if ([...group.monsters, ...pendingMonsters].some(m => monsterNameKey(m.name) === monsterNameKey(name) && m.number === number)) {
     showNotice('같은 이름과 번호의 몬스터가 이미 있습니다.'); return;
   }
-  group.settlementDone = false;
-  group.monsters.push({id:'m-' + Date.now().toString(36) + Math.random().toString(36).slice(2), name, grade, number, level, hp:maxHp, maxHp, conditions:[]});
-  save(); $('monster-dialog').close(); render();
+  const playerCountAtSpawn = group.playerCount >= 1 && group.playerCount <= 4 ? group.playerCount : null;
+  const defaults = getMonsterBaseStats({name, grade, level, playerCountAtSpawn});
+  const baseAttackOverride = attack !== null && (!defaults || defaults.attack !== attack) ? {baseAttackOverride:attack} : {};
+  const baseMovementOverride = movement !== null && (!defaults || defaults.movement !== movement) ? {baseMovementOverride:movement} : {};
+  pendingMonsters.push({id:'m-' + Date.now().toString(36) + Math.random().toString(36).slice(2), name, grade, number, level, hp:maxHp, maxHp, conditions:[], ...(Object.hasOwn(bossHealthPerCharacter, name) && playerCountAtSpawn !== null ? {playerCountAtSpawn} : {}), ...baseAttackOverride, ...baseMovementOverride});
+  renderPendingMonsters(); updateMonsterNumbers();
 });
 function makeOverviewCard(c) {
   const card = document.createElement('article'); card.className = 'overview-card class-' + c.classId;
@@ -922,6 +1138,24 @@ function makeOverviewCard(c) {
     stats.append(tile);
   });
   card.append(stats);
+  const conditions = document.createElement('div'); conditions.className = 'player-conditions';
+  conditions.setAttribute('role', 'group'); conditions.setAttribute('aria-label', c.name + ' 상태 이상');
+  playerConditions.forEach(([key, symbol, label]) => {
+    const active = c.playerConditions.includes(key);
+    const button = document.createElement('button'); button.type = 'button';
+    button.className = 'condition player-condition condition-' + key + (active ? ' active' : '');
+    button.setAttribute('aria-label', c.name + ' ' + label);
+    button.setAttribute('aria-pressed', String(active));
+    const icon = document.createElement('span'); icon.className = 'condition-icon'; icon.setAttribute('aria-hidden', 'true'); icon.textContent = symbol;
+    const text = document.createElement('span'); text.textContent = label;
+    button.append(icon, text);
+    button.onclick = () => {
+      c.playerConditions = active ? c.playerConditions.filter(condition => condition !== key) : [...c.playerConditions, key];
+      save(); render();
+    };
+    conditions.append(button);
+  });
+  card.append(conditions);
   const healthWarning = document.createElement('div'); healthWarning.className = 'health-standard-warning overview-health-warning';
   renderHealthStandardWarning(healthWarning, c); card.append(healthWarning);
   const meta = document.createElement('div'); meta.className = 'overview-meta';
@@ -1220,6 +1454,7 @@ $('import-data').addEventListener('change', async e => {
     const valid = data && Array.isArray(data.characters) && data.characters.every(c => c && typeof c.id === 'string' && typeof c.name === 'string' && classes[c.classId] && ['level','health','maxHealth','xp','gold'].every(k => Number.isInteger(c[k]) && c[k] >= (['level','maxHealth'].includes(k) ? 1 : 0) && c[k] <= (k === 'level' ? 9 : 999999)) && Array.isArray(c.checks) && c.checks.length === 18 && c.checks.every(x => typeof x === 'boolean') && Array.isArray(c.perks) && c.perks.every(x => typeof x === 'string') && typeof c.items === 'string' && typeof c.notes === 'string');
     if (!valid || new Set(data.characters.map(c => c.id)).size !== data.characters.length || data.characters.some(c =>
       (c.resting !== undefined && typeof c.resting !== 'boolean') ||
+      (c.playerConditions !== undefined && (!Array.isArray(c.playerConditions) || c.playerConditions.some(key => !playerConditionKeys.includes(key)) || new Set(c.playerConditions).size !== c.playerConditions.length)) ||
       (c.bonusPerks !== undefined && (!Number.isInteger(c.bonusPerks) || c.bonusPerks < 0 || c.bonusPerks > 15)) ||
       (c.selectedItems !== undefined && (!Array.isArray(c.selectedItems) || c.selectedItems.some(id => !Number.isInteger(id) || id < 1 || id > 36) || new Set(c.selectedItems).size !== c.selectedItems.length)) ||
       (c.equippedItems !== undefined && (!Array.isArray(c.equippedItems) || c.equippedItems.some(id => !Number.isInteger(id) || !Array.isArray(c.selectedItems) || !c.selectedItems.includes(id)) || new Set(c.equippedItems).size !== c.equippedItems.length)) ||
@@ -1240,7 +1475,7 @@ $('import-data').addEventListener('change', async e => {
       data.groups.some(g => g.monsterLevel !== undefined && (!Number.isInteger(g.monsterLevel) || g.monsterLevel < 0 || g.monsterLevel > 7)) ||
       data.groups.some(g => g.monsters !== undefined && (!Array.isArray(g.monsters) || g.monsters.some(m =>
         !m || typeof m.id !== 'string' || !m.id || typeof m.name !== 'string' || !m.name.trim() || m.name.length > 40 ||
-        !['normal','elite','boss'].includes(m.grade) || (m.level !== undefined && (!Number.isInteger(m.level) || m.level < 0 || m.level > 7)) || !Number.isInteger(m.number) || m.number < 1 || m.number > 10 ||
+        !['normal','elite','boss'].includes(m.grade) || (m.level !== undefined && (!Number.isInteger(m.level) || m.level < 0 || m.level > 7)) || (m.playerCountAtSpawn !== undefined && (!Number.isInteger(m.playerCountAtSpawn) || m.playerCountAtSpawn < 1 || m.playerCountAtSpawn > 4)) || (m.baseAttackOverride !== undefined && (!Number.isInteger(m.baseAttackOverride) || m.baseAttackOverride < 0 || m.baseAttackOverride > 9999)) || (m.baseMovementOverride !== undefined && (!Number.isInteger(m.baseMovementOverride) || m.baseMovementOverride < 0 || m.baseMovementOverride > 9999)) || !Number.isInteger(m.number) || m.number < 1 || m.number > 10 ||
         !Number.isInteger(m.maxHp) || m.maxHp < 1 || m.maxHp > 9999 || !Number.isInteger(m.hp) || m.hp < 0 || m.hp > m.maxHp ||
         (m.turnActive !== undefined && typeof m.turnActive !== 'boolean') || (m.turnConditions !== undefined && (!Array.isArray(m.turnConditions) || m.turnConditions.some(key => !['stun','disarm','muddle','immobilize'].includes(key)))) || !Array.isArray(m.conditions) || m.conditions.some(key => !monsterConditions.some(condition => condition[0] === key)) || new Set(m.conditions).size !== m.conditions.length
       ) || new Set(g.monsters.map(m => m.id)).size !== g.monsters.length || new Set(g.monsters.map(m => monsterNameKey(m.name) + ':' + m.number)).size !== g.monsters.length)) ||
